@@ -47,44 +47,52 @@
     (greaterThanOrEqualTo ?Y 1)
     (thresholdIndicator (RemainderFn ?Y 4) 1 ?B4)
     (thresholdIndicator (RemainderFn ?Y 100) 1 ?B100)
-    (thresholdIndicator (RemainderFn ?Y 400) 1 ?B400)
-    (equal ?V1
+    (thresholdIndicator (RemainderFn ?Y 400) 1 ?B400))
+  (gregorianYearSpanDays ?Y 1
+    (FloorFn
       (SubtractionFn 366
         (AdditionFn ?B4
           (MultiplicationFn
             (SubtractionFn 1 ?B4)
-            (SubtractionFn (SubtractionFn 1 ?B100) (SubtractionFn 1 ?B400)))))))
-  (gregorianYearSpanDays ?Y 1 ?V1))
+            (SubtractionFn (SubtractionFn 1 ?B100) (SubtractionFn 1 ?B400))))))))
 
 (=>
   (and
     (greaterThanOrEqualTo ?Y 1)
-    (thresholdIndicator (RemainderFn ?V1 100) 96 ?B100)
-    (thresholdIndicator (RemainderFn ?V2 400) 396 ?B400)
-    (equal ?V1 (SubtractionFn ?Y 1))
-    (equal ?V2 (SubtractionFn ?Y 1))
-    (equal ?V3 (AdditionFn 1461 (SubtractionFn ?B400 ?B100))))
-  (gregorianYearSpanDays ?Y 4 ?V3))
+    (thresholdIndicator
+      (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 100)
+      96
+      ?B100)
+    (thresholdIndicator
+      (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400)
+      396
+      ?B400))
+  (gregorianYearSpanDays ?Y 4
+    (FloorFn (AdditionFn 1461 (SubtractionFn ?B400 ?B100)))))
 
 (=>
   (and
     (greaterThanOrEqualTo ?Y 1)
-    (thresholdIndicator (RemainderFn ?V1 4) 2 ?B4)
-    (thresholdIndicator (RemainderFn ?V2 100) 90 ?B100)
-    (thresholdIndicator (RemainderFn ?V3 400) 390 ?B400)
-    (equal ?V1 (SubtractionFn ?Y 1))
-    (equal ?V2 (SubtractionFn ?Y 1))
-    (equal ?V3 (SubtractionFn ?Y 1))
-    (equal ?V4 (AdditionFn 3652 (SubtractionFn (AdditionFn ?B4 ?B400) ?B100))))
-  (gregorianYearSpanDays ?Y 10 ?V4))
+    (thresholdIndicator (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 4) 2 ?B4)
+    (thresholdIndicator
+      (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 100)
+      90
+      ?B100)
+    (thresholdIndicator
+      (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400)
+      390
+      ?B400))
+  (gregorianYearSpanDays ?Y 10
+    (FloorFn (AdditionFn 3652 (SubtractionFn (AdditionFn ?B4 ?B400) ?B100)))))
 
 (=>
   (and
     (greaterThanOrEqualTo ?Y 1)
-    (thresholdIndicator (RemainderFn ?V1 400) 300 ?B400)
-    (equal ?V1 (SubtractionFn ?Y 1))
-    (equal ?V2 (AdditionFn 36524 ?B400)))
-  (gregorianYearSpanDays ?Y 100 ?V2))
+    (thresholdIndicator
+      (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400)
+      300
+      ?B400))
+  (gregorianYearSpanDays ?Y 100 (FloorFn (AdditionFn 36524 ?B400))))
 
 ;; The Gregorian calendar repeats every 400 years (146097 days).  (The guard
 ;; says ?Y >= 1.)
@@ -100,95 +108,110 @@
   (and
     (gregorianYearSpanDays ?Y 1 ?J)
     (greaterThanOrEqualTo ?D (AdditionFn ?J 1))
-    (gregorianDayIndexDate ?V1 1 ?V2 ?DAY)
-    (equal ?V1 (SubtractionFn ?D ?J))
-    (equal ?V2 (AdditionFn ?Y 1)))
+    (gregorianDayIndexDate
+      (FloorFn (SubtractionFn ?D ?J))
+      1
+      (FloorFn (AdditionFn ?Y 1))
+      ?DAY))
   (gregorianDayIndexDate ?D 1 ?Y ?DAY))
 
 (=>
   (and
     (lessThanOrEqualTo ?D 0)
-    (gregorianYearSpanDays ?V1 1 ?J)
-    (gregorianDayIndexDate ?V2 1 ?V3 ?DAY)
-    (equal ?V1 (SubtractionFn ?Y 1))
-    (equal ?V2 (AdditionFn ?D ?J))
-    (equal ?V3 (SubtractionFn ?Y 1)))
+    (gregorianYearSpanDays (FloorFn (SubtractionFn ?Y 1)) 1 ?J)
+    (gregorianDayIndexDate
+      (FloorFn (AdditionFn ?D ?J))
+      1
+      (FloorFn (SubtractionFn ?Y 1))
+      ?DAY))
   (gregorianDayIndexDate ?D 1 ?Y ?DAY))
 
 (=>
   (and
     (gregorianYearSpanDays ?Y 4 ?J)
     (greaterThanOrEqualTo ?D (AdditionFn ?J 1))
-    (gregorianDayIndexDate ?V1 1 ?V2 ?DAY)
-    (equal ?V1 (SubtractionFn ?D ?J))
-    (equal ?V2 (AdditionFn ?Y 4)))
+    (gregorianDayIndexDate
+      (FloorFn (SubtractionFn ?D ?J))
+      1
+      (FloorFn (AdditionFn ?Y 4))
+      ?DAY))
   (gregorianDayIndexDate ?D 1 ?Y ?DAY))
 
 (=>
   (and
     (lessThanOrEqualTo ?D 0)
-    (gregorianYearSpanDays ?V1 4 ?J)
-    (gregorianDayIndexDate ?V2 1 ?V3 ?DAY)
-    (equal ?V1 (SubtractionFn ?Y 4))
-    (equal ?V2 (AdditionFn ?D ?J))
-    (equal ?V3 (SubtractionFn ?Y 4)))
+    (gregorianYearSpanDays (FloorFn (SubtractionFn ?Y 4)) 4 ?J)
+    (gregorianDayIndexDate
+      (FloorFn (AdditionFn ?D ?J))
+      1
+      (FloorFn (SubtractionFn ?Y 4))
+      ?DAY))
   (gregorianDayIndexDate ?D 1 ?Y ?DAY))
 
 (=>
   (and
     (gregorianYearSpanDays ?Y 10 ?J)
     (greaterThanOrEqualTo ?D (AdditionFn ?J 1))
-    (gregorianDayIndexDate ?V1 1 ?V2 ?DAY)
-    (equal ?V1 (SubtractionFn ?D ?J))
-    (equal ?V2 (AdditionFn ?Y 10)))
+    (gregorianDayIndexDate
+      (FloorFn (SubtractionFn ?D ?J))
+      1
+      (FloorFn (AdditionFn ?Y 10))
+      ?DAY))
   (gregorianDayIndexDate ?D 1 ?Y ?DAY))
 
 (=>
   (and
     (lessThanOrEqualTo ?D 0)
-    (gregorianYearSpanDays ?V1 10 ?J)
-    (gregorianDayIndexDate ?V2 1 ?V3 ?DAY)
-    (equal ?V1 (SubtractionFn ?Y 10))
-    (equal ?V2 (AdditionFn ?D ?J))
-    (equal ?V3 (SubtractionFn ?Y 10)))
+    (gregorianYearSpanDays (FloorFn (SubtractionFn ?Y 10)) 10 ?J)
+    (gregorianDayIndexDate
+      (FloorFn (AdditionFn ?D ?J))
+      1
+      (FloorFn (SubtractionFn ?Y 10))
+      ?DAY))
   (gregorianDayIndexDate ?D 1 ?Y ?DAY))
 
 (=>
   (and
     (gregorianYearSpanDays ?Y 100 ?J)
     (greaterThanOrEqualTo ?D (AdditionFn ?J 1))
-    (gregorianDayIndexDate ?V1 1 ?V2 ?DAY)
-    (equal ?V1 (SubtractionFn ?D ?J))
-    (equal ?V2 (AdditionFn ?Y 100)))
+    (gregorianDayIndexDate
+      (FloorFn (SubtractionFn ?D ?J))
+      1
+      (FloorFn (AdditionFn ?Y 100))
+      ?DAY))
   (gregorianDayIndexDate ?D 1 ?Y ?DAY))
 
 (=>
   (and
     (lessThanOrEqualTo ?D 0)
-    (gregorianYearSpanDays ?V1 100 ?J)
-    (gregorianDayIndexDate ?V2 1 ?V3 ?DAY)
-    (equal ?V1 (SubtractionFn ?Y 100))
-    (equal ?V2 (AdditionFn ?D ?J))
-    (equal ?V3 (SubtractionFn ?Y 100)))
+    (gregorianYearSpanDays (FloorFn (SubtractionFn ?Y 100)) 100 ?J)
+    (gregorianDayIndexDate
+      (FloorFn (AdditionFn ?D ?J))
+      1
+      (FloorFn (SubtractionFn ?Y 100))
+      ?DAY))
   (gregorianDayIndexDate ?D 1 ?Y ?DAY))
 
 (=>
   (and
     (gregorianYearSpanDays ?Y 400 ?J)
     (greaterThanOrEqualTo ?D (AdditionFn ?J 1))
-    (gregorianDayIndexDate ?V1 1 ?V2 ?DAY)
-    (equal ?V1 (SubtractionFn ?D ?J))
-    (equal ?V2 (AdditionFn ?Y 400)))
+    (gregorianDayIndexDate
+      (FloorFn (SubtractionFn ?D ?J))
+      1
+      (FloorFn (AdditionFn ?Y 400))
+      ?DAY))
   (gregorianDayIndexDate ?D 1 ?Y ?DAY))
 
 (=>
   (and
     (lessThanOrEqualTo ?D 0)
-    (gregorianYearSpanDays ?V1 400 ?J)
-    (gregorianDayIndexDate ?V2 1 ?V3 ?DAY)
-    (equal ?V1 (SubtractionFn ?Y 400))
-    (equal ?V2 (AdditionFn ?D ?J))
-    (equal ?V3 (SubtractionFn ?Y 400)))
+    (gregorianYearSpanDays (FloorFn (SubtractionFn ?Y 400)) 400 ?J)
+    (gregorianDayIndexDate
+      (FloorFn (AdditionFn ?D ?J))
+      1
+      (FloorFn (SubtractionFn ?Y 400))
+      ?DAY))
   (gregorianDayIndexDate ?D 1 ?Y ?DAY))
 
 ;; ----------------------------------------------------------------------------

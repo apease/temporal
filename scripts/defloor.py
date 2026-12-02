@@ -53,6 +53,7 @@ def process(text):
         out.append(text[i]); i += 1
     return ''.join(out), n
 
-for fn in sys.argv[1:]:
-    new, n = process(open(fn).read())
-    open(fn, 'w').write(new); print(f'{fn}: rewrote {n} forms')
+if __name__ == '__main__':
+    for fn in sys.argv[1:]:
+        new, n = process(open(fn).read())
+        open(fn, 'w').write(new); print(f'{fn}: rewrote {n} forms')

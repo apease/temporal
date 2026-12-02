@@ -154,9 +154,11 @@ from 1 January of year ?Y + ?N.")
     (daysInGregorianMonth ?M ?Y ?L)
     (greaterThanOrEqualTo ?D (AdditionFn ?L 1))
     (lessThanOrEqualTo ?M 11)
-    (gregorianDayIndexDate ?V1 ?V2 ?Y ?DAY)
-    (equal ?V1 (SubtractionFn ?D ?L))
-    (equal ?V2 (AdditionFn ?M 1)))
+    (gregorianDayIndexDate
+      (FloorFn (SubtractionFn ?D ?L))
+      (FloorFn (AdditionFn ?M 1))
+      ?Y
+      ?DAY))
   (gregorianDayIndexDate ?D ?M ?Y ?DAY))
 
 ;; calc_date_fwd_year: past the end of December, count on in January.
@@ -164,9 +166,11 @@ from 1 January of year ?Y + ?N.")
   (and
     (daysInGregorianMonth 12 ?Y ?L)
     (greaterThanOrEqualTo ?D (AdditionFn ?L 1))
-    (gregorianDayIndexDate ?V1 1 ?V2 ?DAY)
-    (equal ?V1 (SubtractionFn ?D ?L))
-    (equal ?V2 (AdditionFn ?Y 1)))
+    (gregorianDayIndexDate
+      (FloorFn (SubtractionFn ?D ?L))
+      1
+      (FloorFn (AdditionFn ?Y 1))
+      ?DAY))
   (gregorianDayIndexDate ?D 12 ?Y ?DAY))
 
 ;; calc_date_back_month: an index <= 0 counts back into month ?M-1.
@@ -177,8 +181,7 @@ from 1 January of year ?Y + ?N.")
     (daysInGregorianMonth ?PREV ?Y ?L)
     (lessThanOrEqualTo ?PREV (SubtractionFn ?M 1))
     (greaterThanOrEqualTo ?PREV (SubtractionFn ?M 1))
-    (gregorianDayIndexDate ?V1 ?PREV ?Y ?DAY)
-    (equal ?V1 (AdditionFn ?D ?L)))
+    (gregorianDayIndexDate (FloorFn (AdditionFn ?D ?L)) ?PREV ?Y ?DAY))
   (gregorianDayIndexDate ?D ?M ?Y ?DAY))
 
 ;; calc_date_back_year: an index <= 0 in January counts back into December.
@@ -186,11 +189,12 @@ from 1 January of year ?Y + ?N.")
   (and
     (lessThanOrEqualTo ?D 0)
     (greaterThanOrEqualTo ?Y 2)
-    (daysInGregorianMonth 12 ?V1 ?L)
-    (gregorianDayIndexDate ?V2 12 ?V3 ?DAY)
-    (equal ?V1 (SubtractionFn ?Y 1))
-    (equal ?V2 (AdditionFn ?D ?L))
-    (equal ?V3 (SubtractionFn ?Y 1)))
+    (daysInGregorianMonth 12 (FloorFn (SubtractionFn ?Y 1)) ?L)
+    (gregorianDayIndexDate
+      (FloorFn (AdditionFn ?D ?L))
+      12
+      (FloorFn (SubtractionFn ?Y 1))
+      ?DAY))
   (gregorianDayIndexDate ?D 1 ?Y ?DAY))
 
 ;; calc_date_functional.
@@ -254,34 +258,34 @@ from 1 January of year ?Y + ?N.")
 (=>
   (and
     (greaterThanOrEqualTo ?T 1440)
-    (minuteOfDayDecomposition ?V1 ?H ?MIN ?DAYS)
-    (equal ?V1 (SubtractionFn ?T 1440))
-    (equal ?V2 (AdditionFn ?DAYS 1)))
-  (minuteOfDayDecomposition ?T ?H ?MIN ?V2))
+    (minuteOfDayDecomposition (FloorFn (SubtractionFn ?T 1440)) ?H ?MIN ?DAYS))
+  (minuteOfDayDecomposition ?T ?H ?MIN (FloorFn (AdditionFn ?DAYS 1))))
 
 (=>
   (and
     (greaterThanOrEqualTo ?T 1440)
-    (minuteOfDayDecomposition ?V1 ?H ?MIN ?V2)
-    (equal ?V1 (SubtractionFn ?T 1440))
-    (equal ?V2 (SubtractionFn ?DAYS 1)))
+    (minuteOfDayDecomposition
+      (FloorFn (SubtractionFn ?T 1440))
+      ?H
+      ?MIN
+      (FloorFn (SubtractionFn ?DAYS 1))))
   (minuteOfDayDecomposition ?T ?H ?MIN ?DAYS))
 
 ;; Borrowing whole days backward.
 (=>
   (and
     (lessThanOrEqualTo ?T -1)
-    (minuteOfDayDecomposition ?V1 ?H ?MIN ?DAYS)
-    (equal ?V1 (AdditionFn ?T 1440))
-    (equal ?V2 (SubtractionFn ?DAYS 1)))
-  (minuteOfDayDecomposition ?T ?H ?MIN ?V2))
+    (minuteOfDayDecomposition (FloorFn (AdditionFn ?T 1440)) ?H ?MIN ?DAYS))
+  (minuteOfDayDecomposition ?T ?H ?MIN (FloorFn (SubtractionFn ?DAYS 1))))
 
 (=>
   (and
     (lessThanOrEqualTo ?T -1)
-    (minuteOfDayDecomposition ?V1 ?H ?MIN ?V2)
-    (equal ?V1 (AdditionFn ?T 1440))
-    (equal ?V2 (AdditionFn ?DAYS 1)))
+    (minuteOfDayDecomposition
+      (FloorFn (AdditionFn ?T 1440))
+      ?H
+      ?MIN
+      (FloorFn (AdditionFn ?DAYS 1))))
   (minuteOfDayDecomposition ?T ?H ?MIN ?DAYS))
 
 (=>
@@ -295,12 +299,14 @@ from 1 January of year ?Y + ?N.")
 
 ;; time_normalization: ?SH:?SM plus ?AH hours and ?AM minutes.
 (=>
-  (and
-    (minuteOfDayDecomposition ?V1 ?EH ?EM ?DAYS)
-    (equal ?V1
+  (minuteOfDayDecomposition
+    (FloorFn
       (AdditionFn
         (MultiplicationFn 60 (AdditionFn ?SH ?AH))
-        (AdditionFn ?SM ?AM))))
+        (AdditionFn ?SM ?AM)))
+    ?EH
+    ?EM
+    ?DAYS)
   (clockTimeAddition
     (MinuteFn ?SM (HourFn ?SH Day))
     ?AH
@@ -331,9 +337,11 @@ from 1 January of year ?Y + ?N.")
       ?AM
       (MinuteFn ?EM (HourFn ?EH Day))
       ?CARRY)
-    (gregorianDayIndexDate ?V1 ?M ?Y
-      (DayFn ?RD (MonthFn ?RMONTH (YearFn ?RY))))
-    (equal ?V1 (AdditionFn ?D (AdditionFn ?AD ?CARRY))))
+    (gregorianDayIndexDate
+      (FloorFn (AdditionFn ?D (AdditionFn ?AD ?CARRY)))
+      ?M
+      ?Y
+      (DayFn ?RD (MonthFn ?RMONTH (YearFn ?RY)))))
   (dateTimeAddition
     (MinuteFn ?MIN (HourFn ?H (DayFn ?D (MonthFn ?MONTH (YearFn ?Y)))))
     ?AD
@@ -365,20 +373,18 @@ from 1 January of year ?Y + ?N.")
     (greaterThanOrEqualTo ?S 0)
     (lessThanOrEqualTo ?S 6)
     (greaterThanOrEqualTo ?T 0)
-    (lessThanOrEqualTo ?T 6)
-    (equal ?V1 (AdditionFn (SubtractionFn ?T ?S) 7)))
-  (weekdayOffset ?S ?T (RemainderFn ?V1 7)))
+    (lessThanOrEqualTo ?T 6))
+  (weekdayOffset ?S ?T
+    (RemainderFn (FloorFn (AdditionFn (SubtractionFn ?T ?S) 7)) 7)))
 
 (=>
-  (and
-    (weekdayOffset ?S ?T ?O)
-    (equal ?V1 (AdditionFn (SubtractionFn ?T ?S) 7)))
+  (weekdayOffset ?S ?T ?O)
   (and
     (greaterThan ?S -1)
     (lessThan ?S 7)
     (greaterThan ?T -1)
     (lessThan ?T 7)
-    (equal ?O (RemainderFn ?V1 7))))
+    (equal ?O (RemainderFn (FloorFn (AdditionFn (SubtractionFn ?T ?S) 7)) 7))))
 
 ;; nth_weekday_def, right to left, computing the day (the day index is
 ;; between 1 and the month length, so gregorianDayIndexDate names the day of
@@ -396,9 +402,13 @@ from 1 January of year ?Y + ?N.")
     (lessThanOrEqualTo
       (AdditionFn 1 (AdditionFn ?O (MultiplicationFn (SubtractionFn ?N 1) 7)))
       ?L)
-    (gregorianDayIndexDate ?V1 ?M ?Y ?DAY)
-    (equal ?V1
-      (AdditionFn 1 (AdditionFn ?O (MultiplicationFn (SubtractionFn ?N 1) 7)))))
+    (gregorianDayIndexDate
+      (FloorFn
+        (AdditionFn 1
+          (AdditionFn ?O (MultiplicationFn (SubtractionFn ?N 1) 7))))
+      ?M
+      ?Y
+      ?DAY))
   (nthWeekdayOfMonth ?N ?WEEKDAY (MonthFn ?MONTH (YearFn ?Y)) ?DAY))
 
 ;; ... and checking a supplied day.
@@ -509,8 +519,7 @@ from 1 January of year ?Y + ?N.")
     (weekdayZellerCode ?LASTDAY ?LI)
     (weekdayZellerCode ?WEEKDAY ?WI)
     (weekdayOffset ?WI ?LI ?O)
-    (gregorianDayIndexDate ?V1 ?M ?Y ?DAY)
-    (equal ?V1 (SubtractionFn ?L ?O)))
+    (gregorianDayIndexDate (FloorFn (SubtractionFn ?L ?O)) ?M ?Y ?DAY))
   (lastWeekdayOfMonth ?WEEKDAY (MonthFn ?MONTH (YearFn ?Y)) ?DAY))
 
 ;; last_weekday_functional.
@@ -535,33 +544,35 @@ from 1 January of year ?Y + ?N.")
       (AdditionFn
         (SubtractionFn
           (MultiplicationFn 100
-            (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V1 4)))
+            (SubtractionFn
+              (SubtractionFn ?Y 1)
+              (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 4)))
           (MultiplicationFn 4
-            (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V2 100))))
-        (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V3 400))))
+            (SubtractionFn
+              (SubtractionFn ?Y 1)
+              (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 100))))
+        (SubtractionFn
+          (SubtractionFn ?Y 1)
+          (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400))))
     (greaterThanOrEqualTo
       (MultiplicationFn 400 ?L)
       (AdditionFn
         (SubtractionFn
           (MultiplicationFn 100
-            (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V4 4)))
+            (SubtractionFn
+              (SubtractionFn ?Y 1)
+              (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 4)))
           (MultiplicationFn 4
-            (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V5 100))))
-        (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V6 400))))
-    (equal ?V1 (SubtractionFn ?Y 1))
-    (equal ?V2 (SubtractionFn ?Y 1))
-    (equal ?V3 (SubtractionFn ?Y 1))
-    (equal ?V4 (SubtractionFn ?Y 1))
-    (equal ?V5 (SubtractionFn ?Y 1))
-    (equal ?V6 (SubtractionFn ?Y 1)))
+            (SubtractionFn
+              (SubtractionFn ?Y 1)
+              (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 100))))
+        (SubtractionFn
+          (SubtractionFn ?Y 1)
+          (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400)))))
   (leapDaysBefore ?Y ?L))
 
 (=>
-  (and
-    (leapDaysBefore ?Y ?L)
-    (equal ?V1 (SubtractionFn ?Y 1))
-    (equal ?V2 (SubtractionFn ?Y 1))
-    (equal ?V3 (SubtractionFn ?Y 1)))
+  (leapDaysBefore ?Y ?L)
   (and
     (greaterThan ?Y 0)
     (equal
@@ -569,10 +580,16 @@ from 1 January of year ?Y + ?N.")
       (AdditionFn
         (SubtractionFn
           (MultiplicationFn 100
-            (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V1 4)))
+            (SubtractionFn
+              (SubtractionFn ?Y 1)
+              (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 4)))
           (MultiplicationFn 4
-            (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V2 100))))
-        (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V3 400))))))
+            (SubtractionFn
+              (SubtractionFn ?Y 1)
+              (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 100))))
+        (SubtractionFn
+          (SubtractionFn ?Y 1)
+          (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400))))))
 
 ;; year_span_days_def: ?DAYS = 365 ?N + L2 - L1, where L1 and L2 are the leap
 ;; days before ?Y and before ?Y + ?N.  Leap-day counts exist and are unique for
