@@ -1,4 +1,2 @@
-results/run-*/
-*.lmdb/
 __pycache__/
-*.pyc
+*.lmdb/

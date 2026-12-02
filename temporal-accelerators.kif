@@ -11,93 +11,105 @@
 ;; Every axiom here is a consequence of the core definitions.  The year jumps
 ;; need the length of a span of years; the core defines that length exactly
 ;; but not computationally (gregorianYearSpanDays), so the span lengths
-;; actually used are supplied by the closed-form lemmas below, which count the
-;; leap years in a span from the remainders of the first year.  The lemmas are
-;; checked against the core definition for every year from 1 to 20000 by
-;; scripts/verify_reformulations.py.
+;; actually used are supplied by the case lemmas below, which select the
+;; length from the remainders of the first year.  Scripts/verify_reformulations.py
+;; checks, for every year from 1 to 20000, that exactly one value is derivable
+;; for each span and that it equals the core definition.
 ;; ============================================================================
 
-(instance thresholdIndicator TernaryPredicate)
-(domain thresholdIndicator 1 Integer)
-(domain thresholdIndicator 2 Integer)
-(domain thresholdIndicator 3 Integer)
-(documentation thresholdIndicator EnglishWrittenLanguage "(&%thresholdIndicator ?X
-?T ?B) means that ?B is 1 if ?X >= ?T and 0 otherwise.")
-(termFormat EnglishWrittenLanguage thresholdIndicator "threshold indicator")
-
-(=>
-  (greaterThanOrEqualTo ?X ?T)
-  (thresholdIndicator ?X ?T 1))
-
-(=>
-  (lessThanOrEqualTo ?X (SubtractionFn ?T 1))
-  (thresholdIndicator ?X ?T 0))
-
 ;; ----------------------------------------------------------------------------
-;; Span lemmas.  One year: with B4, B100, B400 the indicators of "?Y is not
-;; divisible by 4, 100, 400", the year is common iff B4 = 1 or (B100 = 0 and
-;; B400 = 1); since B100 = 1 implies B400 = 1, that indicator equals
-;; B4 + (1-B4)((1-B100) - (1-B400)), and the year has 366 minus it days.  For a = ?Y - 1 >= 0 the number of multiples of k in the
-;; years ?Y .. ?Y+N-1 is floor(N/k) + [a mod k + N mod k >= k]; adding the
-;; multiples of 4 and 400 and subtracting those of 100 counts the leap years.
+;; Span lemmas.  Each lemma gives the length of a span of years as a constant,
+;; selected by the remainders of a = ?Y - 1, so that a prover reaches the
+;; length by evaluating comparisons rather than by solving for it.  A span of
+;; one year is the length of that year.  For the longer spans, the number of
+;; multiples of k among the years ?Y .. ?Y+N-1 is floor(N/k) + [a mod k >= k -
+;; N mod k]; adding the multiples of 4 and 400 and subtracting those of 100
+;; counts the leap days.  A multiple of 400 in the span implies a multiple of
+;; 100, which is why the cases below are exhaustive.
 ;; ----------------------------------------------------------------------------
 
 (=>
-  (and
-    (greaterThanOrEqualTo ?Y 1)
-    (thresholdIndicator (RemainderFn ?Y 4) 1 ?B4)
-    (thresholdIndicator (RemainderFn ?Y 100) 1 ?B100)
-    (thresholdIndicator (RemainderFn ?Y 400) 1 ?B400))
-  (gregorianYearSpanDays ?Y 1
-    (FloorFn
-      (SubtractionFn 366
-        (AdditionFn ?B4
-          (MultiplicationFn
-            (SubtractionFn 1 ?B4)
-            (SubtractionFn (SubtractionFn 1 ?B100) (SubtractionFn 1 ?B400))))))))
+  (daysInGregorianYear ?Y ?L)
+  (gregorianYearSpanDays ?Y 1 ?L))
 
 (=>
   (and
     (greaterThanOrEqualTo ?Y 1)
-    (thresholdIndicator
-      (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 100)
-      96
-      ?B100)
-    (thresholdIndicator
-      (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400)
-      396
-      ?B400))
-  (gregorianYearSpanDays ?Y 4
-    (FloorFn (AdditionFn 1461 (SubtractionFn ?B400 ?B100)))))
+    (lessThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 100) 95))
+  (gregorianYearSpanDays ?Y 4 1461))
 
 (=>
   (and
     (greaterThanOrEqualTo ?Y 1)
-    (thresholdIndicator (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 4) 2 ?B4)
-    (thresholdIndicator
-      (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 100)
-      90
-      ?B100)
-    (thresholdIndicator
-      (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400)
-      390
-      ?B400))
-  (gregorianYearSpanDays ?Y 10
-    (FloorFn (AdditionFn 3652 (SubtractionFn (AdditionFn ?B4 ?B400) ?B100)))))
+    (greaterThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400) 396))
+  (gregorianYearSpanDays ?Y 4 1461))
 
 (=>
   (and
     (greaterThanOrEqualTo ?Y 1)
-    (thresholdIndicator
-      (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400)
-      300
-      ?B400))
-  (gregorianYearSpanDays ?Y 100 (FloorFn (AdditionFn 36524 ?B400))))
+    (greaterThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 100) 96)
+    (lessThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400) 395))
+  (gregorianYearSpanDays ?Y 4 1460))
 
-;; The Gregorian calendar repeats every 400 years (146097 days).  (The guard
-;; says ?Y >= 1.)
 (=>
-  (thresholdIndicator ?Y 1 1)
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (lessThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 4) 1)
+    (lessThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 100) 89))
+  (gregorianYearSpanDays ?Y 10 3652))
+
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (lessThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 4) 1)
+    (greaterThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400) 390))
+  (gregorianYearSpanDays ?Y 10 3652))
+
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (lessThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 4) 1)
+    (greaterThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 100) 90)
+    (lessThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400) 389))
+  (gregorianYearSpanDays ?Y 10 3651))
+
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (greaterThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 4) 2)
+    (lessThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 100) 89))
+  (gregorianYearSpanDays ?Y 10 3653))
+
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (greaterThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 4) 2)
+    (greaterThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400) 390))
+  (gregorianYearSpanDays ?Y 10 3653))
+
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (greaterThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 4) 2)
+    (greaterThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 100) 90)
+    (lessThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400) 389))
+  (gregorianYearSpanDays ?Y 10 3652))
+
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (lessThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400) 299))
+  (gregorianYearSpanDays ?Y 100 36524))
+
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (greaterThanOrEqualTo (RemainderFn (FloorFn (SubtractionFn ?Y 1)) 400) 300))
+  (gregorianYearSpanDays ?Y 100 36525))
+
+;; The Gregorian calendar repeats every 400 years (146097 days).
+(=>
+  (greaterThanOrEqualTo ?Y 1)
   (gregorianYearSpanDays ?Y 400 146097))
 
 ;; ----------------------------------------------------------------------------
@@ -275,4 +287,3 @@
 ;; ----------------------------------------------------------------------------
 
 (relatedInternalConcept gregorianDayIndexDate gregorianYearSpanDays)
-(relatedInternalConcept gregorianYearSpanDays thresholdIndicator)

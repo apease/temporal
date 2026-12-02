@@ -8,8 +8,9 @@
 ;; temporal-structural.kif.  The writing conventions of that file apply here
 ;; (two implications per biconditional, non-strict comparisons in
 ;; antecedents, strict comparisons in consequents, no equations between
-;; arithmetic terms in antecedents).  Integer-valued arithmetic that must be
-;; passed to an Integer argument is named by a variable bound with equal.
+;; arithmetic terms in antecedents).  Integer-valued arithmetic passed to an
+;; Integer argument is wrapped in FloorFn, which is the identity on integers
+;; and makes the term an Integer for Sigma-rs's type checker.
 ;;
 ;; Several relations compute a value.  Each is given a rule whose conclusion
 ;; contains the computed term, so the value can be obtained, and where a

@@ -9,11 +9,13 @@
 # that strategy is too weak (it cannot unify through arithmetic), so this
 # wrapper keeps every argument Sigma-rs passes and changes only the strategy:
 #
-#   1. the first quarter of the time limit (at least 2 s) runs Vampire's
-#      ALASCA linear-arithmetic calculus (-alasca on -to lakbo), which proves
-#      most date computations in well under a second;
-#   2. the rest of the time runs Vampire's CASC portfolio (--mode casc),
-#      the configuration used for the original temporal_vampire experiments.
+#   1. four fifths of the time limit run Vampire's ALASCA linear-arithmetic
+#      calculus (-alasca on -to lakbo), which proves most date computations
+#      in a few seconds: one fifth on the problem as given and one fifth on
+#      each of three random shufflings of its clauses, because the search is
+#      sensitive to clause order;
+#   2. the last fifth runs Vampire's CASC portfolio (--mode casc), the
+#      configuration used for the original temporal_vampire experiments.
 #
 # The output of the run that decides the problem is printed unchanged.
 # Set VAMPIRE to the Vampire executable (default: `vampire` on PATH).
@@ -28,6 +30,7 @@ for a in "$@"; do
   case "$a" in
     --mode) next=mode ;;
     -t|--time_limit) next=t ;;
+    /dev/stdin|-) ;;                        # problem arrives on stdin
     *.p|*.tptp|*.tff|*.fof) if [ -f "$a" ]; then input="$a"; else args+=("$a"); fi ;;
     *) args+=("$a") ;;
   esac
@@ -40,11 +43,15 @@ fi
 trap '[ -n "$tmp" ] && rm -f "$tmp"' EXIT
 
 limit=${limit%%[!0-9]*}; [ -z "$limit" ] && limit=60
-t1=$(( limit / 4 )); [ "$t1" -lt 2 ] && t1=2
-t2=$(( limit - t1 )); [ "$t2" -lt 1 ] && t2=1
+slice=$(( limit / 5 )); [ "$slice" -lt 1 ] && slice=1
 
-out=$("$VAMPIRE" "${args[@]}" --mode vampire -alasca on -to lakbo -t "$t1" "$input" 2>&1)
-if printf '%s\n' "$out" | grep -qE 'SZS status (Theorem|Unsatisfiable|ContradictoryAxioms)'; then
-  printf '%s\n' "$out"; exit 0
-fi
-exec "$VAMPIRE" "${args[@]}" --mode casc -t "$t2" "$input"
+# ALASCA, first on the problem as given and then on three shufflings of it
+# (proof search in this calculus is sensitive to clause order), and finally
+# the CASC portfolio for whatever time remains.
+for extra in "" "-si on -rtra on --random_seed 1" "-si on -rtra on --random_seed 2" "-si on -rtra on --random_seed 3"; do
+  out=$("$VAMPIRE" "${args[@]}" --mode vampire -alasca on -to lakbo $extra -t "$slice" "$input" 2>&1)
+  if printf '%s\n' "$out" | grep -qE 'SZS status (Theorem|Unsatisfiable|ContradictoryAxioms)'; then
+    printf '%s\n' "$out"; exit 0
+  fi
+done
+exec "$VAMPIRE" "${args[@]}" --mode casc -t "$(( limit - 4 * slice > 1 ? limit - 4 * slice : 1 ))" "$input"

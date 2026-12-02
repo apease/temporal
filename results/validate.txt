@@ -1,0 +1,5509 @@
+[2026-12-02T21:13:42Z WARN] ingest: KB error: [parse/duplicate-formula] duplicate formula ignored; first occurrence at /mnt/user-data/uploads/workspace/sumo/Merge.kif:14871
+[2026-12-02T21:13:42Z WARN] ingest: KB error: [parse/duplicate-formula] duplicate formula ignored; first occurrence at /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:13273
+[2026-12-02T21:13:42Z WARN] ingest: KB error: [parse/duplicate-formula] duplicate formula ignored; first occurrence at /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:13733
+[2026-12-02T21:13:42Z WARN] ingest: KB error: [parse/duplicate-formula] duplicate formula ignored; first occurrence at /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:13744
+[2026-12-02T21:13:42Z WARN] ingest: KB error: [parse/duplicate-formula] duplicate formula ignored; first occurrence at /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:19126
+[2026-12-02T21:13:42Z WARN] ingest: KB error: [parse/duplicate-formula] duplicate formula ignored; first occurrence at /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:45936
+error[semantic/no-entity-ancestor]: symbol 'Paper' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:5354
+   |
+   | (documentation Paper EnglishWrittenLanguage "Paper is a flat sheet
+   | of fibers, usually produced by spreading a wet solution of
+   | wood particles on a flat surface and drying through heat and
+   | pressure.  The fibers can also be cotton or a synthetic,
+   | although typically the bulk of the substance is wood fibers.
+   | This includes all manner of paper products that may have
+   | varying thicknesses, colors or texture.  This is
+   | distinguished from flat wood products such as plywood and
+   | particle board which have a structural function in building
+   | construction.  Sheathing materials such as the paper affixed
+   | to sheetrock however, is paper.")
+   |
+
+error[semantic/domain-mismatch]: domain mismatch for 'material' argument #1: expected 'Substance'
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:5486
+   |
+   | (material Fabric ?S)
+   |           ^^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'Paper' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:5368
+   |
+   | (subclass Paper WoodenArtifact)
+   |           ^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'WoodenArtifact' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:5368
+   |
+   | (subclass Paper WoodenArtifact)
+   |                 ^^^^^^^^^^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'PurifiedWater' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:15888
+   |
+   | (instance ?WATER PurifiedWater)
+   |                  ^^^^^^^^^^^^^
+   |
+
+error[semantic/domain-mismatch]: domain mismatch for 'material' argument #1: expected 'Substance'
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:20973
+   |
+   | (material Paper ?C)
+   |           ^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'Paper' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:20973
+   |
+   | (material Paper ?C)
+   |           ^^^^^
+   |
+
+error[semantic/domain-mismatch]: domain mismatch for 'orientation' argument #3: expected 'PositionalAttribute'
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:6677
+   |
+   | (orientation ?WARP ?WEFT PerpendicularOrientation)
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'PerpendicularOrientation' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:6677
+   |
+   | (orientation ?WARP ?WEFT PerpendicularOrientation)
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+
+error[semantic/domain-mismatch]: domain mismatch for 'material' argument #1: expected 'Substance'
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:2279
+   |
+   | (material Fabric ?S)
+   |           ^^^^^^
+   |
+
+error[semantic/domain-mismatch]: domain mismatch for 'material' argument #1: expected 'Substance'
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:5893
+   |
+   | (material Fabric ?X)
+   |           ^^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'PressureMeasure' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:14801
+   |
+   | (instance ?PRESSURE PressureMeasure)
+   |                     ^^^^^^^^^^^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'Paper' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:6226
+   |
+   | (instance ?PART Paper)
+   |                 ^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'Paper' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:25663
+   |
+   | (instance ?PAPER Paper)
+   |                  ^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'Paper' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:5370
+   |
+   | (instance ?X Paper)
+   |              ^^^^^
+   |
+
+error[semantic/domain-mismatch]: domain mismatch for 'material' argument #1: expected 'Substance'
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:6085
+   |
+   | (material Fabric ?X)
+   |           ^^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'Paper' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:5382
+   |
+   | (instance ?PAPER Paper)
+   |                  ^^^^^
+   |
+
+error[semantic/domain-mismatch]: domain mismatch for 'roomTempState' argument #1: expected 'Substance'
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:44868
+   |
+   | (roomTempState PurifiedWater Liquid)
+   |                ^^^^^^^^^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'PurifiedWater' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:44868
+   |
+   | (roomTempState PurifiedWater Liquid)
+   |                ^^^^^^^^^^^^^
+   |
+
+error[semantic/domain-mismatch]: domain mismatch for 'material' argument #1: expected 'Substance'
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:37167
+   |
+   | (material Fabric ?SAIL)
+   |           ^^^^^^
+   |
+
+error[semantic/domain-mismatch]: domain mismatch for 'material' argument #1: expected 'Substance'
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:23872
+   |
+   | (material Paper ?C)
+   |           ^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'Paper' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:23872
+   |
+   | (material Paper ?C)
+   |           ^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'Paper' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:4765
+   |
+   | (instance ?P Paper)
+   |              ^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'Paper' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:5401
+   |
+   | (instance ?PAPER Paper)
+   |                  ^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'Paper' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:25674
+   |
+   | (instance ?PAPER Paper)
+   |                  ^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'PurifiedWater' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:11927
+   |
+   | (instance ?WATER PurifiedWater)
+   |                  ^^^^^^^^^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'PressureMeasure' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:14837
+   |
+   | (instance ?PRESSURE PressureMeasure)
+   |                     ^^^^^^^^^^^^^^^
+   |
+
+error[semantic/domain-mismatch]: domain mismatch for 'orientation' argument #3: expected 'PositionalAttribute'
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:36145
+   |
+   | (orientation ?PLANE ?L PerpendicularOrientation)
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+
+error[semantic/no-entity-ancestor]: symbol 'PerpendicularOrientation' must have a valid derivation to Entity
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:36145
+   |
+   | (orientation ?PLANE ?L PerpendicularOrientation)
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'SIDE' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:6491
+   |
+   | (=>
+   |   (instance ?BOX Box)
+   |   (equal
+   |     (CardinalityFn
+   |       (KappaFn ?SIDE
+   |                ^^^^^
+   |         (or
+   |           (top ?SIDE ?BOX)
+   |           (bottom ?SIDE ?BOX)
+   |           (side ?SIDE ?BOX)))) 6))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'MEM' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:32178
+   |
+   | (=>
+   |   (memberCount ?ORG ?NUM)
+   |   (equal ?NUM
+   |     (CardinalityFn
+   |       (KappaFn ?MEM
+   |                ^^^^
+   |         (member ?MEM ?ORG)))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'NOTPARTPROB' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:33472
+   |
+   | (forall (?PARTPROB ?NOTPARTPROB)
+   |                    ^^^^^^^^^^^^
+   |   (=>
+   |     (and
+   |       (typicallyContainsPart ?PART ?WHOLE)
+   |       (instance ?Y ?WHOLE))
+   |     (or
+   |       (not
+   |         (equal ?PARTPROB
+   |           (ProbabilityFn
+   |             (exists (?X1)
+   |               (and
+   |                 (instance ?X1 ?PART)
+   |                 (part ?X1 ?Y))))))
+   |       (not
+   |         (equal ?NOTPARTPROB
+   |           (ProbabilityFn
+   |             (not
+   |               (exists (?X2)
+   |                 (and
+   |                   (instance ?X2 ?PART)
+   |                   (part ?X2 ?Y)))))))
+   |       (greaterThan ?PARTPROB ?NOTPARTPROB))))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'PARTPROB' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:33472
+   |
+   | (forall (?PARTPROB ?NOTPARTPROB)
+   |          ^^^^^^^^^
+   |   (=>
+   |     (and
+   |       (typicallyContainsPart ?PART ?WHOLE)
+   |       (instance ?Y ?WHOLE))
+   |     (or
+   |       (not
+   |         (equal ?PARTPROB
+   |           (ProbabilityFn
+   |             (exists (?X1)
+   |               (and
+   |                 (instance ?X1 ?PART)
+   |                 (part ?X1 ?Y))))))
+   |       (not
+   |         (equal ?NOTPARTPROB
+   |           (ProbabilityFn
+   |             (not
+   |               (exists (?X2)
+   |                 (and
+   |                   (instance ?X2 ?PART)
+   |                   (part ?X2 ?Y)))))))
+   |       (greaterThan ?PARTPROB ?NOTPARTPROB))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'HEIGHT1' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:4308
+   |
+   | (=>
+   |   (attribute ?F Flat)
+   |   (exists (?S1 ?S2 ?HF ?H1 ?H2 ?U)
+   |     (and
+   |       (side ?S1 ?F)
+   |       (side ?S2 ?F)
+   |       (meetsSpatially ?S1 ?S2)
+   |       (not
+   |         (equal ?S1 ?S2))
+   |       (instance ?U UnitOfLength)
+   |       (instance ?HEIGHT1 LengthMeasure)
+   |                 ^^^^^^^^
+   |       (equal ?HEIGHT1
+   |         (MeasureFn ?HF ?U))
+   |       (height ?F ?HEIGHT1)
+   |       (instance ?HEIGHT2 LengthMeasure)
+   |       (equal ?HEIGHT2
+   |         (MeasureFn ?H1 ?U))
+   |       (height ?S1 ?HEIGHT2)
+   |       (instance ?HEIGHT3 LengthMeasure)
+   |       (equal ?HEIGHT3
+   |         (MeasureFn ?H2 ?U))
+   |       (height ?S2 ?HEIGHT3)
+   |       (greaterThan ?H1
+   |         (MultiplicationFn 2.0 ?HF))
+   |       (greaterThan ?H2
+   |         (MultiplicationFn 2.0 ?HF)))))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'HEIGHT2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:4308
+   |
+   | (=>
+   |   (attribute ?F Flat)
+   |   (exists (?S1 ?S2 ?HF ?H1 ?H2 ?U)
+   |     (and
+   |       (side ?S1 ?F)
+   |       (side ?S2 ?F)
+   |       (meetsSpatially ?S1 ?S2)
+   |       (not
+   |         (equal ?S1 ?S2))
+   |       (instance ?U UnitOfLength)
+   |       (instance ?HEIGHT1 LengthMeasure)
+   |       (equal ?HEIGHT1
+   |         (MeasureFn ?HF ?U))
+   |       (height ?F ?HEIGHT1)
+   |       (instance ?HEIGHT2 LengthMeasure)
+   |                 ^^^^^^^^
+   |       (equal ?HEIGHT2
+   |         (MeasureFn ?H1 ?U))
+   |       (height ?S1 ?HEIGHT2)
+   |       (instance ?HEIGHT3 LengthMeasure)
+   |       (equal ?HEIGHT3
+   |         (MeasureFn ?H2 ?U))
+   |       (height ?S2 ?HEIGHT3)
+   |       (greaterThan ?H1
+   |         (MultiplicationFn 2.0 ?HF))
+   |       (greaterThan ?H2
+   |         (MultiplicationFn 2.0 ?HF)))))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'HEIGHT3' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:4308
+   |
+   | (=>
+   |   (attribute ?F Flat)
+   |   (exists (?S1 ?S2 ?HF ?H1 ?H2 ?U)
+   |     (and
+   |       (side ?S1 ?F)
+   |       (side ?S2 ?F)
+   |       (meetsSpatially ?S1 ?S2)
+   |       (not
+   |         (equal ?S1 ?S2))
+   |       (instance ?U UnitOfLength)
+   |       (instance ?HEIGHT1 LengthMeasure)
+   |       (equal ?HEIGHT1
+   |         (MeasureFn ?HF ?U))
+   |       (height ?F ?HEIGHT1)
+   |       (instance ?HEIGHT2 LengthMeasure)
+   |       (equal ?HEIGHT2
+   |         (MeasureFn ?H1 ?U))
+   |       (height ?S1 ?HEIGHT2)
+   |       (instance ?HEIGHT3 LengthMeasure)
+   |                 ^^^^^^^^
+   |       (equal ?HEIGHT3
+   |         (MeasureFn ?H2 ?U))
+   |       (height ?S2 ?HEIGHT3)
+   |       (greaterThan ?H1
+   |         (MultiplicationFn 2.0 ?HF))
+   |       (greaterThan ?H2
+   |         (MultiplicationFn 2.0 ?HF)))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/single-use-variable]: variable 'SURF' is used only once -- likely a typo
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:1054
+   |
+   | (=>
+   |   (instance ?C Crater)
+   |   (exists (?HOST ?EVENT ?METEOR ?BOMB)
+   |     (and
+   |       (hole ?C ?HOST)
+   |       (superficialPart ?SURF
+   |                        ^^^^^
+   |         (HoleHostFn ?C))
+   |       (or
+   |         (and
+   |           (instance ?EVENT Impacting)
+   |           (instrument ?EVENT ?METEOR)
+   |           (instance ?METEOR Meteorite))
+   |         (and
+   |           (instance ?EVENT Explosion)
+   |           (instrument ?EVENT ?BOMB)
+   |           (instance ?BOMB Bomb))
+   |         (instance ?EVENT VolcanicEruption))
+   |       (result ?EVENT ?C))))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'SURF' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:1054
+   |
+   | (=>
+   |   (instance ?C Crater)
+   |   (exists (?HOST ?EVENT ?METEOR ?BOMB)
+   |     (and
+   |       (hole ?C ?HOST)
+   |       (superficialPart ?SURF
+   |                        ^^^^^
+   |         (HoleHostFn ?C))
+   |       (or
+   |         (and
+   |           (instance ?EVENT Impacting)
+   |           (instrument ?EVENT ?METEOR)
+   |           (instance ?METEOR Meteorite))
+   |         (and
+   |           (instance ?EVENT Explosion)
+   |           (instrument ?EVENT ?BOMB)
+   |           (instance ?BOMB Bomb))
+   |         (instance ?EVENT VolcanicEruption))
+   |       (result ?EVENT ?C))))
+   |
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'NUMBER' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:284
+   |
+   | (=>
+   |   (and
+   |     (equal ?LIST1 ?LIST2)
+   |     (equal ?LIST1
+   |       (ListFn @ROW1))
+   |     (equal ?LIST2
+   |       (ListFn @ROW2)))
+   |   (equal
+   |     (ListOrderFn
+   |       (ListFn @ROW1) ?NUMBER)
+   |                      ^^^^^^^
+   |     (ListOrderFn
+   |       (ListFn @ROW2) ?NUMBER)))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'LENGTH2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:18922
+   |
+   | (=>
+   |   (and
+   |     (instance ?LENGTH1 LengthMeasure)
+   |     (equal ?LENGTH1
+   |       (MeasureFn ?W ?U))
+   |     (defaultMinimumWidth ?OBJECT ?LENGTH1))
+   |   (modalAttribute
+   |     (exists (?INST ?WIDTH)
+   |       (and
+   |         (instance ?INST ?OBJECT)
+   |         (instance ?LENGTH2 LengthMeasure)
+   |                   ^^^^^^^^
+   |         (equal ?LENGTH2
+   |           (MeasureFn ?WIDTH ?U))
+   |         (width ?INST ?LENGTH2)
+   |         (lessThan ?WIDTH ?W))) Unlikely))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/single-use-variable]: variable 'Y' is used only once -- likely a typo
+  --> /home/user/temporal/temporal-structural.kif:272
+   |
+   | (<=>
+   |   (daysInGregorianMonth 10 ?Y ?L)
+   |                            ^^
+   |   (equal ?L 31))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'Y' in consequent is not bound by antecedent or quantifier
+  --> /home/user/temporal/temporal-structural.kif:272
+   |
+   | (<=>
+   |   (daysInGregorianMonth 10 ?Y ?L)
+   |                            ^^
+   |   (equal ?L 31))
+   |
+
+
+warning[semantic/single-use-variable]: variable 'Y' is used only once -- likely a typo
+  --> /home/user/temporal/temporal-structural.kif:268
+   |
+   | (<=>
+   |   (daysInGregorianMonth 6 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 30))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'Y' in consequent is not bound by antecedent or quantifier
+  --> /home/user/temporal/temporal-structural.kif:268
+   |
+   | (<=>
+   |   (daysInGregorianMonth 6 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 30))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'NOTPARTPROB' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:32422
+   |
+   | (=>
+   |   (and
+   |     (typicallyContainsTemporalPart ?PART ?WHOLE)
+   |     (instance ?Y ?WHOLE))
+   |   (or
+   |     (not
+   |       (equal ?PARTPROB
+   |         (ProbabilityFn
+   |           (exists (?X1)
+   |             (and
+   |               (instance ?X1 ?PART)
+   |               (temporalPart ?X1 ?Y))))))
+   |     (not
+   |       (equal ?NOTPARTPROB
+   |              ^^^^^^^^^^^^
+   |         (ProbabilityFn
+   |           (not
+   |             (exists (?X2)
+   |               (and
+   |                 (instance ?X2 ?PART)
+   |                 (temporalPart ?X2 ?Y)))))))
+   |     (greaterThan ?PARTPROB ?NOTPARTPROB)))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'PARTPROB' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:32422
+   |
+   | (=>
+   |   (and
+   |     (typicallyContainsTemporalPart ?PART ?WHOLE)
+   |     (instance ?Y ?WHOLE))
+   |   (or
+   |     (not
+   |       (equal ?PARTPROB
+   |              ^^^^^^^^^
+   |         (ProbabilityFn
+   |           (exists (?X1)
+   |             (and
+   |               (instance ?X1 ?PART)
+   |               (temporalPart ?X1 ?Y))))))
+   |     (not
+   |       (equal ?NOTPARTPROB
+   |         (ProbabilityFn
+   |           (not
+   |             (exists (?X2)
+   |               (and
+   |                 (instance ?X2 ?PART)
+   |                 (temporalPart ?X2 ?Y)))))))
+   |     (greaterThan ?PARTPROB ?NOTPARTPROB)))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'MEASURE2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:19229
+   |
+   | (=>
+   |   (and
+   |     (instance ?UNIT CompositeUnitOfMeasure)
+   |     (instance ?MEASURE1 PhysicalQuantity)
+   |     (equal ?MEASURE1
+   |       (MeasureFn ?Q ?UNIT))
+   |     (defaultMeasure ?OBJECT ?MEASURE1))
+   |   (modalAttribute
+   |     (exists (?INST ?QUANTITY)
+   |       (and
+   |         (instance ?INST ?OBJECT)
+   |         (instance ?MEASURE2 PhysicalQuantity)
+   |                   ^^^^^^^^^
+   |         (equal ?MEASURE2
+   |           (MeasureFn ?QUANTITY ?UNIT))
+   |         (measure ?INST ?MEASURE2)
+   |         (greaterThan ?QUANTITY
+   |           (MultiplicationFn ?Q 1.5)))) Unlikely))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'CAM' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:37978
+   |
+   | (=>
+   |   (and
+   |     (instance ?X SurveillanceSystem)
+   |     (member ?X ?VIDEO)
+   |     (member ?X ?DISPLAY)
+   |     (located ?VIDEO ?LOC1)
+   |     (instance ?VIDEO Camera)
+   |     (located ?DISPLAY ?LOC2)
+   |     (not
+   |       (equal ?LOC1 ?LOC2))
+   |     (instance ?DISPLAY VideoDisplay))
+   |   (hasPurpose ?X
+   |     (exists (?PROC ?VID ?RL ?CAPTURE)
+   |       (and
+   |         (instance ?PROC Process)
+   |         (eventLocated ?PROC ?LOC1)
+   |         (represents ?VID ?PROC)
+   |         (instance ?CAM Camera)
+   |                   ^^^^
+   |         (instrument ?CAPTURE ?CAM)
+   |         (result ?CAPTURE ?VID)
+   |         (instance ?RL RadiatingLight)
+   |         (instrument ?RL ?DISPLAY)
+   |         (patient ?RL ?VID)
+   |         (before
+   |           (BeginFn ?PROC)
+   |           (BeginFn ?CAPTURE))
+   |         (before
+   |           (BeginFn ?CAPTURE)
+   |           (BeginFn ?RL))))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'DEPTH1' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:24854
+   |
+   | (=>
+   |   (and
+   |     (instance ?F Flooding)
+   |     (eventLocated ?F ?P))
+   |   (exists (?L1 ?L2 ?U)
+   |     (and
+   |       (instance ?U UnitOfLength)
+   |       (instance ?DEPTH1 LengthMeasure)
+   |                 ^^^^^^^
+   |       (equal ?DEPTH1
+   |         (MeasureFn ?L1 ?U))
+   |       (instance ?DEPTH2 LengthMeasure)
+   |       (equal ?DEPTH2
+   |         (MeasureFn ?L2 ?U))
+   |       (holdsDuring
+   |         (BeginFn
+   |           (WhenFn ?F))
+   |         (waterDepth ?P ?DEPTH1))
+   |       (holdsDuring
+   |         (EndFn
+   |           (WhenFn ?F))
+   |         (waterDepth ?P ?DEPTH2))
+   |       (greaterThan ?L2 ?L1))))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'DEPTH2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:24854
+   |
+   | (=>
+   |   (and
+   |     (instance ?F Flooding)
+   |     (eventLocated ?F ?P))
+   |   (exists (?L1 ?L2 ?U)
+   |     (and
+   |       (instance ?U UnitOfLength)
+   |       (instance ?DEPTH1 LengthMeasure)
+   |       (equal ?DEPTH1
+   |         (MeasureFn ?L1 ?U))
+   |       (instance ?DEPTH2 LengthMeasure)
+   |                 ^^^^^^^
+   |       (equal ?DEPTH2
+   |         (MeasureFn ?L2 ?U))
+   |       (holdsDuring
+   |         (BeginFn
+   |           (WhenFn ?F))
+   |         (waterDepth ?P ?DEPTH1))
+   |       (holdsDuring
+   |         (EndFn
+   |           (WhenFn ?F))
+   |         (waterDepth ?P ?DEPTH2))
+   |       (greaterThan ?L2 ?L1))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/single-use-variable]: variable 'Y' is used only once -- likely a typo
+  --> /home/user/temporal/temporal-structural.kif:273
+   |
+   | (<=>
+   |   (daysInGregorianMonth 11 ?Y ?L)
+   |                            ^^
+   |   (equal ?L 30))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'Y' in consequent is not bound by antecedent or quantifier
+  --> /home/user/temporal/temporal-structural.kif:273
+   |
+   | (<=>
+   |   (daysInGregorianMonth 11 ?Y ?L)
+   |                            ^^
+   |   (equal ?L 30))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'SIDE' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:7250
+   |
+   | (=>
+   |   (attribute ?QUAD Quadrilateral)
+   |   (equal
+   |     (CardinalityFn
+   |       (KappaFn ?SIDE
+   |                ^^^^^
+   |         (sideOfFigure ?SIDE ?QUAD))) 4))
+   |
+
+
+
+
+
+
+warning[semantic/single-use-variable]: variable 'Y' is used only once -- likely a typo
+  --> /home/user/temporal/temporal-structural.kif:265
+   |
+   | (<=>
+   |   (daysInGregorianMonth 3 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 31))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'Y' in consequent is not bound by antecedent or quantifier
+  --> /home/user/temporal/temporal-structural.kif:265
+   |
+   | (<=>
+   |   (daysInGregorianMonth 3 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 31))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'ATTR' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:45122
+   |
+   | (=>
+   |   (instance ?PHYSICAL Physical)
+   |   (exists (?LIFESPAN ?ENDMOMENT ?MORIBUNDDURATION)
+   |     (and
+   |       (equal ?LIFESPAN
+   |         (WhenFn ?PHYSICAL))
+   |       (equal ?ENDMOMENT
+   |         (EndFn ?LIFESPAN))
+   |       (equal ?MORIBUNDDURATION
+   |         (ImmediatePastFn ?ENDMOMENT))
+   |       (instance ?ATTR Moribund)
+   |                 ^^^^^
+   |       (holdsDuring ?MORIBUNDDURATION
+   |         (attribute ?PHYSICAL ?ATTR)))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/single-use-variable]: variable 'N' is used only once -- likely a typo
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:6389
+   |
+   | (=>
+   |   (instance ?UNIT CompositeUnitOfMeasure)
+   |   (instance
+   |     (MeasureFn ?N ?UNIT) FunctionQuantity))
+   |                ^^
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'N' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:6389
+   |
+   | (=>
+   |   (instance ?UNIT CompositeUnitOfMeasure)
+   |   (instance
+   |     (MeasureFn ?N ?UNIT) FunctionQuantity))
+   |                ^^
+   |
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'ATTR' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:45097
+   |
+   | (=>
+   |   (instance ?PHYSICAL Physical)
+   |   (exists (?LIFESPAN ?BEGINMOMENT ?NASCENTDURATION)
+   |     (and
+   |       (equal ?LIFESPAN
+   |         (WhenFn ?PHYSICAL))
+   |       (equal ?BEGINMOMENT
+   |         (BeginFn ?LIFESPAN))
+   |       (equal ?NASCENTDURATION
+   |         (ImmediateFutureFn ?BEGINMOMENT))
+   |       (instance ?ATTR Nascent)
+   |                 ^^^^^
+   |       (holdsDuring ?NASCENTDURATION
+   |         (attribute ?PHYSICAL ?ATTR)))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/single-use-variable]: variable 'Y' is used only once -- likely a typo
+  --> /home/user/temporal/temporal-structural.kif:264
+   |
+   | (<=>
+   |   (daysInGregorianMonth 1 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 31))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'Y' in consequent is not bound by antecedent or quantifier
+  --> /home/user/temporal/temporal-structural.kif:264
+   |
+   | (<=>
+   |   (daysInGregorianMonth 1 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 31))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/single-use-variable]: variable 'Y' is used only once -- likely a typo
+  --> /home/user/temporal/temporal-structural.kif:267
+   |
+   | (<=>
+   |   (daysInGregorianMonth 5 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 31))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'Y' in consequent is not bound by antecedent or quantifier
+  --> /home/user/temporal/temporal-structural.kif:267
+   |
+   | (<=>
+   |   (daysInGregorianMonth 5 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 31))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'LENGTH2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:18860
+   |
+   | (=>
+   |   (and
+   |     (instance ?LENGTH1 LengthMeasure)
+   |     (equal ?LENGTH1
+   |       (MeasureFn ?H ?U))
+   |     (defaultMinimumHeight ?OBJECT ?LENGTH1))
+   |   (modalAttribute
+   |     (exists (?INST ?HEIGHT)
+   |       (and
+   |         (instance ?INST ?OBJECT)
+   |         (instance ?LENGTH2 LengthMeasure)
+   |                   ^^^^^^^^
+   |         (equal ?LENGTH2
+   |           (MeasureFn ?HEIGHT ?U))
+   |         (height ?INST ?LENGTH2)
+   |         (lessThan ?HEIGHT ?H))) Unlikely))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'GEO' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:5231
+   |
+   | (=>
+   |   (instance ?X LandVehicle)
+   |   (hasPurpose ?X
+   |     (exists (?EV ?SURF)
+   |       (and
+   |         (instance ?GEO GeographicArea)
+   |                   ^^^^
+   |         (surface ?SURF ?GEO)
+   |         (instance ?EV Transportation)
+   |         (holdsDuring
+   |           (WhenFn ?EV)
+   |           (meetsSpatially ?X ?SURF))))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'ATTR' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:14118
+   |
+   | (=>
+   |   (instance ?AP Antipsychotic)
+   |   (hasPurpose ?AP
+   |     (exists (?I ?H)
+   |       (and
+   |         (instance ?I Ingesting)
+   |         (objectTransferred ?I ?AP)
+   |         (agent ?AP ?H)
+   |         (instance ?ATTR Psychosis)
+   |                   ^^^^^
+   |         (holdsDuring
+   |           (FutureFn
+   |             (WhenFn ?I))
+   |           (not
+   |             (attribute ?H ?ATTR)))))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/single-use-variable]: variable 'Y' is used only once -- likely a typo
+  --> /home/user/temporal/temporal-structural.kif:274
+   |
+   | (<=>
+   |   (daysInGregorianMonth 12 ?Y ?L)
+   |                            ^^
+   |   (equal ?L 31))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'Y' in consequent is not bound by antecedent or quantifier
+  --> /home/user/temporal/temporal-structural.kif:274
+   |
+   | (<=>
+   |   (daysInGregorianMonth 12 ?Y ?L)
+   |                            ^^
+   |   (equal ?L 31))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'F' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:7098
+   |
+   | (=>
+   |   (attribute ?C Cube)
+   |   (equal
+   |     (CardinalityFn
+   |       (KappaFn ?F
+   |                ^^
+   |         (faceOfFigure ?F ?C))) 6))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'LENGTH2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:18953
+   |
+   | (=>
+   |   (and
+   |     (instance ?LENGTH1 LengthMeasure)
+   |     (equal ?LENGTH1
+   |       (MeasureFn ?W ?U))
+   |     (defaultMaximumWidth ?OBJECT ?LENGTH1))
+   |   (modalAttribute
+   |     (exists (?INST ?WIDTH)
+   |       (and
+   |         (instance ?INST ?OBJECT)
+   |         (instance ?LENGTH2 LengthMeasure)
+   |                   ^^^^^^^^
+   |         (equal ?LENGTH2
+   |           (MeasureFn ?WIDTH ?U))
+   |         (width ?INST ?LENGTH2)
+   |         (greaterThan ?WIDTH ?W))) Unlikely))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'MEASURE2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:19126
+   |
+   | (=>
+   |   (and
+   |     (instance ?UNIT CompositeUnitOfMeasure)
+   |     (instance ?MEASURE1 PhysicalQuantity)
+   |     (equal ?MEASURE1
+   |       (MeasureFn ?Q ?UNIT))
+   |     (defaultMinimumMeasure ?OBJECT ?MEASURE1))
+   |   (modalAttribute
+   |     (exists (?INST ?QUANTITY)
+   |       (and
+   |         (instance ?INST ?OBJECT)
+   |         (instance ?MEASURE2 PhysicalQuantity)
+   |                   ^^^^^^^^^
+   |         (equal ?MEASURE2
+   |           (MeasureFn ?QUANTITY ?UNIT))
+   |         (measure ?INST ?MEASURE2)
+   |         (lessThan ?QUANTITY ?Q))) Unlikely))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'PROTON' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:14781
+   |
+   | (=>
+   |   (atomicNumber ?TYPE ?NUMBER)
+   |   (=>
+   |     (and
+   |       (instance ?SUBSTANCE ?TYPE)
+   |       (part ?ATOM ?SUBSTANCE)
+   |       (instance ?ATOM Atom))
+   |     (equal ?NUMBER
+   |       (CardinalityFn
+   |         (KappaFn ?PROTON
+   |                  ^^^^^^^
+   |           (and
+   |             (part ?PROTON ?ATOM)
+   |             (instance ?PROTON Proton)))))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'F' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:7078
+   |
+   | (=>
+   |   (attribute ?P SquarePyramid)
+   |   (equal
+   |     (CardinalityFn
+   |       (KappaFn ?F
+   |                ^^
+   |         (faceOfFigure ?F ?P))) 4))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'BRONCH' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:9059
+   |
+   | (=>
+   |   (attribute ?H Bronchitis)
+   |   (exists (?I)
+   |     (and
+   |       (instance ?BRONCH BronchialDuct)
+   |                 ^^^^^^^
+   |       (instance ?I ?BRONCH)
+   |       (experiencer ?I ?H))))
+   |
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'LENGTH1' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:4348
+   |
+   | (=>
+   |   (attribute ?F LongAndThin)
+   |   (exists (?S1 ?S2 ?HF ?H1 ?H2 ?U)
+   |     (and
+   |       (side ?S1 ?F)
+   |       (side ?S2 ?F)
+   |       (meetsSpatially ?S1 ?S2)
+   |       (not
+   |         (equal ?S1 ?S2))
+   |       (instance ?U UnitOfLength)
+   |       (instance ?LENGTH1 LengthMeasure)
+   |                 ^^^^^^^^
+   |       (equal ?LENGTH1
+   |         (MeasureFn ?HF ?U))
+   |       (length ?F ?LENGTH1)
+   |       (instance ?LENGTH2 LengthMeasure)
+   |       (equal ?LENGTH2
+   |         (MeasureFn ?H1 ?U))
+   |       (length ?S1 ?LENGTH2)
+   |       (instance ?LENGTH3 LengthMeasure)
+   |       (equal ?LENGTH3
+   |         (MeasureFn ?H2 ?U))
+   |       (length ?S2 ?LENGTH3)
+   |       (lessThan ?H1
+   |         (MultiplicationFn 3.0 ?HF))
+   |       (lessThan ?H2
+   |         (MultiplicationFn 3.0 ?HF)))))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'LENGTH2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:4348
+   |
+   | (=>
+   |   (attribute ?F LongAndThin)
+   |   (exists (?S1 ?S2 ?HF ?H1 ?H2 ?U)
+   |     (and
+   |       (side ?S1 ?F)
+   |       (side ?S2 ?F)
+   |       (meetsSpatially ?S1 ?S2)
+   |       (not
+   |         (equal ?S1 ?S2))
+   |       (instance ?U UnitOfLength)
+   |       (instance ?LENGTH1 LengthMeasure)
+   |       (equal ?LENGTH1
+   |         (MeasureFn ?HF ?U))
+   |       (length ?F ?LENGTH1)
+   |       (instance ?LENGTH2 LengthMeasure)
+   |                 ^^^^^^^^
+   |       (equal ?LENGTH2
+   |         (MeasureFn ?H1 ?U))
+   |       (length ?S1 ?LENGTH2)
+   |       (instance ?LENGTH3 LengthMeasure)
+   |       (equal ?LENGTH3
+   |         (MeasureFn ?H2 ?U))
+   |       (length ?S2 ?LENGTH3)
+   |       (lessThan ?H1
+   |         (MultiplicationFn 3.0 ?HF))
+   |       (lessThan ?H2
+   |         (MultiplicationFn 3.0 ?HF)))))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'LENGTH3' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:4348
+   |
+   | (=>
+   |   (attribute ?F LongAndThin)
+   |   (exists (?S1 ?S2 ?HF ?H1 ?H2 ?U)
+   |     (and
+   |       (side ?S1 ?F)
+   |       (side ?S2 ?F)
+   |       (meetsSpatially ?S1 ?S2)
+   |       (not
+   |         (equal ?S1 ?S2))
+   |       (instance ?U UnitOfLength)
+   |       (instance ?LENGTH1 LengthMeasure)
+   |       (equal ?LENGTH1
+   |         (MeasureFn ?HF ?U))
+   |       (length ?F ?LENGTH1)
+   |       (instance ?LENGTH2 LengthMeasure)
+   |       (equal ?LENGTH2
+   |         (MeasureFn ?H1 ?U))
+   |       (length ?S1 ?LENGTH2)
+   |       (instance ?LENGTH3 LengthMeasure)
+   |                 ^^^^^^^^
+   |       (equal ?LENGTH3
+   |         (MeasureFn ?H2 ?U))
+   |       (length ?S2 ?LENGTH3)
+   |       (lessThan ?H1
+   |         (MultiplicationFn 3.0 ?HF))
+   |       (lessThan ?H2
+   |         (MultiplicationFn 3.0 ?HF)))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'NOTPPROB' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:32467
+   |
+   | (=>
+   |   (and
+   |     (typicalAction ?PROCESS ?AGENT)
+   |     (instance ?A ?AGENT))
+   |   (or
+   |     (not
+   |       (equal ?PPROB
+   |         (ProbabilityFn
+   |           (exists (?X)
+   |             (and
+   |               (instance ?X ?PROCESS)
+   |               (agent ?X ?A))))))
+   |     (not
+   |       (equal ?NOTPPROB
+   |              ^^^^^^^^^
+   |         (ProbabilityFn
+   |           (not
+   |             (exists (?Y)
+   |               (and
+   |                 (instance ?Y ?PROCESS)
+   |                 (agent ?Y ?A)))))))
+   |     (greaterThan ?PPROB ?NOTPPROB)))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'PPROB' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:32467
+   |
+   | (=>
+   |   (and
+   |     (typicalAction ?PROCESS ?AGENT)
+   |     (instance ?A ?AGENT))
+   |   (or
+   |     (not
+   |       (equal ?PPROB
+   |              ^^^^^^
+   |         (ProbabilityFn
+   |           (exists (?X)
+   |             (and
+   |               (instance ?X ?PROCESS)
+   |               (agent ?X ?A))))))
+   |     (not
+   |       (equal ?NOTPPROB
+   |         (ProbabilityFn
+   |           (not
+   |             (exists (?Y)
+   |               (and
+   |                 (instance ?Y ?PROCESS)
+   |                 (agent ?Y ?A)))))))
+   |     (greaterThan ?PPROB ?NOTPPROB)))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'AUTO' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:31695
+   |
+   | (=>
+   |   (and
+   |     (instance ?OCCD OccupationalDomain)
+   |     (instance ?X
+   |       (AttrFn CognitiveAgent ?OCCD)))
+   |   (exists (?PCLASS)
+   |     (and
+   |       (instance ?AUTO AutonomousAgent)
+   |                 ^^^^^
+   |       (equal ?AUTO
+   |         (AttrFn CognitiveAgent ?OCCD))
+   |       (typicalAction ?PCLASS ?AUTO)
+   |       (hasPurpose ?X
+   |         (exists (?P)
+   |           (and
+   |             (instance ?P ?PCLASS)
+   |             (agent ?X ?P)))))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'MEASURE2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:19198
+   |
+   | (=>
+   |   (and
+   |     (subclass ?UNITCLASS NonCompositeUnitOfMeasure)
+   |     (instance ?UNIT1 ?UNITCLASS)
+   |     (instance ?MEASURE1 PhysicalQuantity)
+   |     (equal ?MEASURE1
+   |       (MeasureFn ?Q ?UNIT1))
+   |     (defaultMaximumMeasure ?OBJECT ?MEASURE1))
+   |   (modalAttribute
+   |     (exists (?INST ?QUANTITY ?UNIT2)
+   |       (and
+   |         (instance ?INST ?OBJECT)
+   |         (instance ?UNIT2 ?UNITCLASS)
+   |         (instance ?MEASURE2 PhysicalQuantity)
+   |                   ^^^^^^^^^
+   |         (equal ?MEASURE2
+   |           (MeasureFn ?QUANTITY ?UNIT2))
+   |         (measure ?INST ?MEASURE2)
+   |         (greaterThan ?MEASURE2 ?MEASURE1))) Unlikely))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'LENGTH2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:19015
+   |
+   | (=>
+   |   (and
+   |     (instance ?LENGTH1 LengthMeasure)
+   |     (equal ?LENGTH1
+   |       (MeasureFn ?L ?U))
+   |     (defaultMaximumLength ?O ?LENGTH1))
+   |   (modalAttribute
+   |     (exists (?INST ?LENGTH)
+   |       (and
+   |         (instance ?INST ?O)
+   |         (instance ?LENGTH2 LengthMeasure)
+   |                   ^^^^^^^^
+   |         (equal ?LENGTH2
+   |           (MeasureFn ?LENGTH ?U))
+   |         (length ?INST ?LENGTH2)
+   |         (greaterThan ?LENGTH ?L))) Unlikely))
+   |
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'LENGTH2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:19061
+   |
+   | (=>
+   |   (and
+   |     (instance ?LENGTH1 LengthMeasure)
+   |     (equal ?LENGTH1
+   |       (MeasureFn ?R ?U))
+   |     (defaultMinimumSphereRadius ?OBJECT ?LENGTH1)
+   |     (instance ?INST ?OBJECT)
+   |     (attribute ?INST Sphere))
+   |   (modalAttribute
+   |     (exists (?RADIUS)
+   |       (and
+   |         (instance ?LENGTH2 LengthMeasure)
+   |                   ^^^^^^^^
+   |         (equal ?LENGTH2
+   |           (MeasureFn ?RADIUS ?U))
+   |         (sphereRadius ?INST ?LENGTH2)
+   |         (lessThan ?RADIUS ?R))) Unlikely))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'ATTR' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:37398
+   |
+   | (=>
+   |   (instance ?X GrabBar)
+   |   (modalAttribute
+   |     (exists (?HUMAN)
+   |       (and
+   |         (instance ?ATTR PhysicalDisability)
+   |                   ^^^^^
+   |         (attribute ?HUMAN ?ATTR)
+   |         (inScopeOfInterest ?HUMAN ?X))) Likely))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/single-use-variable]: variable 'Y' is used only once -- likely a typo
+  --> /home/user/temporal/temporal-structural.kif:266
+   |
+   | (<=>
+   |   (daysInGregorianMonth 4 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 30))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'Y' in consequent is not bound by antecedent or quantifier
+  --> /home/user/temporal/temporal-structural.kif:266
+   |
+   | (<=>
+   |   (daysInGregorianMonth 4 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 30))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'N1' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:13372
+   |
+   | (=>
+   |   (and
+   |     (instance ?B Bending)
+   |     (patient ?B ?O))
+   |   (exists (?P1 ?P2 ?DISTANCE1 ?DISTANCE2)
+   |     (and
+   |       (instance ?DISTANCE1 LengthMeasure)
+   |       (equal ?DISTANCE1
+   |         (MeasureFn ?N1 ?U))
+   |                    ^^^
+   |       (instance ?DISTANCE2 LengthMeasure)
+   |       (equal ?DISTANCE2
+   |         (MeasureFn ?N2 ?U))
+   |       (holdsDuring
+   |         (BeginFn
+   |           (WhenFn ?B))
+   |         (and
+   |           (distance ?P1 ?P2 ?DISTANCE1)
+   |           (part ?P1 ?O)
+   |           (part ?P2 ?O)))
+   |       (holdsDuring
+   |         (EndFn
+   |           (WhenFn ?B))
+   |         (and
+   |           (distance ?P1 ?P2 ?DISTANCE2)
+   |           (part ?P1 ?O)
+   |           (part ?P2 ?O)))
+   |       (not
+   |         (equal ?N1 ?N2)))))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'N2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:13372
+   |
+   | (=>
+   |   (and
+   |     (instance ?B Bending)
+   |     (patient ?B ?O))
+   |   (exists (?P1 ?P2 ?DISTANCE1 ?DISTANCE2)
+   |     (and
+   |       (instance ?DISTANCE1 LengthMeasure)
+   |       (equal ?DISTANCE1
+   |         (MeasureFn ?N1 ?U))
+   |       (instance ?DISTANCE2 LengthMeasure)
+   |       (equal ?DISTANCE2
+   |         (MeasureFn ?N2 ?U))
+   |                    ^^^
+   |       (holdsDuring
+   |         (BeginFn
+   |           (WhenFn ?B))
+   |         (and
+   |           (distance ?P1 ?P2 ?DISTANCE1)
+   |           (part ?P1 ?O)
+   |           (part ?P2 ?O)))
+   |       (holdsDuring
+   |         (EndFn
+   |           (WhenFn ?B))
+   |         (and
+   |           (distance ?P1 ?P2 ?DISTANCE2)
+   |           (part ?P1 ?O)
+   |           (part ?P2 ?O)))
+   |       (not
+   |         (equal ?N1 ?N2)))))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'U' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:13372
+   |
+   | (=>
+   |   (and
+   |     (instance ?B Bending)
+   |     (patient ?B ?O))
+   |   (exists (?P1 ?P2 ?DISTANCE1 ?DISTANCE2)
+   |     (and
+   |       (instance ?DISTANCE1 LengthMeasure)
+   |       (equal ?DISTANCE1
+   |         (MeasureFn ?N1 ?U))
+   |                        ^^
+   |       (instance ?DISTANCE2 LengthMeasure)
+   |       (equal ?DISTANCE2
+   |         (MeasureFn ?N2 ?U))
+   |       (holdsDuring
+   |         (BeginFn
+   |           (WhenFn ?B))
+   |         (and
+   |           (distance ?P1 ?P2 ?DISTANCE1)
+   |           (part ?P1 ?O)
+   |           (part ?P2 ?O)))
+   |       (holdsDuring
+   |         (EndFn
+   |           (WhenFn ?B))
+   |         (and
+   |           (distance ?P1 ?P2 ?DISTANCE2)
+   |           (part ?P1 ?O)
+   |           (part ?P2 ?O)))
+   |       (not
+   |         (equal ?N1 ?N2)))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/single-use-variable]: variable 'LENGTH' is used only once -- likely a typo
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:7274
+   |
+   | (=>
+   |   (sideOfFigure ?SIDE Square)
+   |   (lineMeasure ?SIDE ?LENGTH))
+   |                      ^^^^^^^
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'LENGTH' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:7274
+   |
+   | (=>
+   |   (sideOfFigure ?SIDE Square)
+   |   (lineMeasure ?SIDE ?LENGTH))
+   |                      ^^^^^^^
+   |
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'MEASURE2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:19251
+   |
+   | (=>
+   |   (and
+   |     (instance ?UNIT CompositeUnitOfMeasure)
+   |     (instance ?MEASURE1 PhysicalQuantity)
+   |     (equal ?MEASURE1
+   |       (MeasureFn ?Q ?UNIT))
+   |     (defaultMeasure ?OBJECT ?MEASURE1))
+   |   (modalAttribute
+   |     (exists (?INST ?QUANTITY)
+   |       (and
+   |         (instance ?INST ?OBJECT)
+   |         (instance ?MEASURE2 PhysicalQuantity)
+   |                   ^^^^^^^^^
+   |         (equal ?MEASURE2
+   |           (MeasureFn ?QUANTITY ?UNIT))
+   |         (measure ?INST ?MEASURE2)
+   |         (lessThan ?QUANTITY
+   |           (MultiplicationFn ?Q 0.5)))) Unlikely))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'PART' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:13250
+   |
+   | (=>
+   |   (orientation ?THING ?O Inside)
+   |   (and
+   |     (interiorPart ?PART ?O)
+   |                   ^^^^^
+   |     (located ?THING ?PART)))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'MEASURE2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:19178
+   |
+   | (=>
+   |   (and
+   |     (instance ?UNIT CompositeUnitOfMeasure)
+   |     (instance ?MEASURE1 PhysicalQuantity)
+   |     (equal ?MEASURE1
+   |       (MeasureFn ?Q ?UNIT))
+   |     (defaultMaximumMeasure ?OBJECT ?MEASURE1))
+   |   (modalAttribute
+   |     (exists (?INST ?QUANTITY)
+   |       (and
+   |         (instance ?INST ?OBJECT)
+   |         (instance ?MEASURE2 PhysicalQuantity)
+   |                   ^^^^^^^^^
+   |         (equal ?MEASURE2
+   |           (MeasureFn ?QUANTITY ?UNIT))
+   |         (measure ?INST ?MEASURE2)
+   |         (greaterThan ?QUANTITY ?Q))) Unlikely))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'F' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:6976
+   |
+   | (=>
+   |   (attribute ?P Polyhedron)
+   |   (greaterThanOrEqualTo
+   |     (CardinalityFn
+   |       (KappaFn ?F
+   |                ^^
+   |         (faceOfFigure ?F ?P))) 4))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/single-use-variable]: variable 'Y' is used only once -- likely a typo
+  --> /home/user/temporal/temporal-structural.kif:269
+   |
+   | (<=>
+   |   (daysInGregorianMonth 7 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 31))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'Y' in consequent is not bound by antecedent or quantifier
+  --> /home/user/temporal/temporal-structural.kif:269
+   |
+   | (<=>
+   |   (daysInGregorianMonth 7 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 31))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/single-use-variable]: variable 'Y' is used only once -- likely a typo
+  --> /home/user/temporal/temporal-structural.kif:271
+   |
+   | (<=>
+   |   (daysInGregorianMonth 9 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 30))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'Y' in consequent is not bound by antecedent or quantifier
+  --> /home/user/temporal/temporal-structural.kif:271
+   |
+   | (<=>
+   |   (daysInGregorianMonth 9 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 30))
+   |
+
+
+
+
+
+
+
+
+
+warning[semantic/single-use-variable]: variable 'Y' is used only once -- likely a typo
+  --> /home/user/temporal/temporal-structural.kif:270
+   |
+   | (<=>
+   |   (daysInGregorianMonth 8 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 31))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'Y' in consequent is not bound by antecedent or quantifier
+  --> /home/user/temporal/temporal-structural.kif:270
+   |
+   | (<=>
+   |   (daysInGregorianMonth 8 ?Y ?L)
+   |                           ^^
+   |   (equal ?L 31))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'LENGTH2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:18891
+   |
+   | (=>
+   |   (and
+   |     (instance ?LENGTH1 LengthMeasure)
+   |     (equal ?LENGTH1
+   |       (MeasureFn ?H ?U))
+   |     (defaultMaximumHeight ?OBJECT ?LENGTH1))
+   |   (modalAttribute
+   |     (exists (?INST ?HEIGHT)
+   |       (and
+   |         (instance ?INST ?OBJECT)
+   |         (instance ?LENGTH2 LengthMeasure)
+   |                   ^^^^^^^^
+   |         (equal ?LENGTH2
+   |           (MeasureFn ?HEIGHT ?U))
+   |         (height ?INST ?LENGTH2)
+   |         (greaterThan ?HEIGHT ?H))) Unlikely))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'NOTPARTPROB' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:33423
+   |
+   | (=>
+   |   (and
+   |     (typicalPart ?PART ?WHOLE)
+   |     (instance ?X ?PART))
+   |   (or
+   |     (not
+   |       (equal ?PARTPROB
+   |         (ProbabilityFn
+   |           (exists (?Y)
+   |             (and
+   |               (instance ?Y ?WHOLE)
+   |               (part ?X ?Y))))))
+   |     (not
+   |       (equal ?NOTPARTPROB
+   |              ^^^^^^^^^^^^
+   |         (ProbabilityFn
+   |           (not
+   |             (exists (?Z)
+   |               (and
+   |                 (instance ?Z ?WHOLE)
+   |                 (part ?X ?Z)))))))
+   |     (greaterThan ?PARTPROB ?NOTPARTPROB)))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'PARTPROB' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:33423
+   |
+   | (=>
+   |   (and
+   |     (typicalPart ?PART ?WHOLE)
+   |     (instance ?X ?PART))
+   |   (or
+   |     (not
+   |       (equal ?PARTPROB
+   |              ^^^^^^^^^
+   |         (ProbabilityFn
+   |           (exists (?Y)
+   |             (and
+   |               (instance ?Y ?WHOLE)
+   |               (part ?X ?Y))))))
+   |     (not
+   |       (equal ?NOTPARTPROB
+   |         (ProbabilityFn
+   |           (not
+   |             (exists (?Z)
+   |               (and
+   |                 (instance ?Z ?WHOLE)
+   |                 (part ?X ?Z)))))))
+   |     (greaterThan ?PARTPROB ?NOTPARTPROB)))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/single-use-variable]: variable 'N' is used only once -- likely a typo
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:6394
+   |
+   | (=>
+   |   (instance ?UNIT NonCompositeUnitOfMeasure)
+   |   (instance
+   |     (MeasureFn ?N ?UNIT) ConstantQuantity))
+   |                ^^
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'N' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Merge.kif:6394
+   |
+   | (=>
+   |   (instance ?UNIT NonCompositeUnitOfMeasure)
+   |   (instance
+   |     (MeasureFn ?N ?UNIT) ConstantQuantity))
+   |                ^^
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'CURR' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:11585
+   |
+   | (=>
+   |   (and
+   |     (instance ?SALE BargainSale)
+   |     (patient ?SALE ?OBJ)
+   |     (instance ?OBJ Object))
+   |   (exists (?PRICE1 ?PRICE2 ?AGENT1 ?AGENT2 ?U)
+   |     (and
+   |       (instance ?U UnitOfCurrency)
+   |       (instance ?CURR CurrencyMeasure)
+   |                 ^^^^^
+   |       (equal ?CURR
+   |         (MeasureFn ?PRICE1 ?U))
+   |       (instance ?CURR2 CurrencyMeasure)
+   |       (equal ?CURR2
+   |         (MeasureFn ?PRICE2 ?U))
+   |       (holdsDuring
+   |         (ImmediatePastFn
+   |           (WhenFn ?SALE))
+   |         (price ?OBJ ?CURR ?AGENT1))
+   |       (holdsDuring
+   |         (WhenFn ?SALE)
+   |         (price ?OBJ ?CURR2 ?AGENT2))
+   |       (lessThan ?PRICE2 ?PRICE1))))
+   |
+
+warning[semantic/free-var-in-consequent]: variable 'CURR2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:11585
+   |
+   | (=>
+   |   (and
+   |     (instance ?SALE BargainSale)
+   |     (patient ?SALE ?OBJ)
+   |     (instance ?OBJ Object))
+   |   (exists (?PRICE1 ?PRICE2 ?AGENT1 ?AGENT2 ?U)
+   |     (and
+   |       (instance ?U UnitOfCurrency)
+   |       (instance ?CURR CurrencyMeasure)
+   |       (equal ?CURR
+   |         (MeasureFn ?PRICE1 ?U))
+   |       (instance ?CURR2 CurrencyMeasure)
+   |                 ^^^^^^
+   |       (equal ?CURR2
+   |         (MeasureFn ?PRICE2 ?U))
+   |       (holdsDuring
+   |         (ImmediatePastFn
+   |           (WhenFn ?SALE))
+   |         (price ?OBJ ?CURR ?AGENT1))
+   |       (holdsDuring
+   |         (WhenFn ?SALE)
+   |         (price ?OBJ ?CURR2 ?AGENT2))
+   |       (lessThan ?PRICE2 ?PRICE1))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'ATTR' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:30719
+   |
+   | (=>
+   |   (instance ?Z Colloid)
+   |   (exists (?P ?S ?DIAMETER)
+   |     (and
+   |       (part ?P ?Z)
+   |       (instance ?ATTR Insoluble)
+   |                 ^^^^^
+   |       (attribute ?P ?ATTR)
+   |       (instance ?DIAMETER LengthMeasure)
+   |       (equal ?DIAMETER
+   |         (MeasureFn ?S Nanometer))
+   |       (approximateDiameter ?P ?DIAMETER)
+   |       (greaterThan 977.0 ?S)
+   |       (greaterThan ?S 0.95))))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+warning[semantic/free-var-in-consequent]: variable 'LENGTH2' in consequent is not bound by antecedent or quantifier
+  --> /mnt/user-data/uploads/workspace/sumo/Mid-level-ontology.kif:18984
+   |
+   | (=>
+   |   (and
+   |     (instance ?LENGTH1 LengthMeasure)
+   |     (equal ?LENGTH1
+   |       (MeasureFn ?L ?U))
+   |     (defaultMinimumLength ?OBJECT ?LENGTH1))
+   |   (modalAttribute
+   |     (exists (?INST ?LENGTH)
+   |       (and
+   |         (instance ?INST ?OBJECT)
+   |         (instance ?LENGTH2 LengthMeasure)
+   |                   ^^^^^^^^
+   |         (equal ?LENGTH2
+   |           (MeasureFn ?LENGTH ?U))
+   |         (length ?INST ?LENGTH2)
+   |         (lessThan ?LENGTH ?L))) Unlikely))
+   |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Validated 6 constituents: 29 errors, 3880 warnings

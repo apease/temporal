@@ -53,15 +53,24 @@ print("[OK] 400*leapDaysBefore identity and leap count, years 1-20000")
 # --- 3. year-span closed forms (accelerator lemmas) -------------------------
 def span(y, n): return 365 * n + ldb(y + n) - ldb(y)
 ind = lambda c: 1 if c else 0
-for y in range(1, 20001):
+def case_lemmas(y):
+    """The span lemmas of temporal-accelerators.kif, as written: every case
+    whose condition holds, with the constant it gives."""
     r4, r100, r400 = rem(y - 1, 4), rem(y - 1, 100), rem(y - 1, 400)
-    assert span(y, 1) == (366 if leap(y) else 365)
-    assert span(y, 4) == 1461 - ind(r100 >= 96) + ind(r400 >= 396), y
-    assert span(y, 10) == 3652 + ind(r4 >= 2) - ind(r100 >= 90) + ind(r400 >= 390), y
-    assert span(y, 100) == 36524 + ind(r400 >= 300), y
-    assert span(y, 400) == 146097, y
-    b4, b100, b400 = ind(rem(y, 4) >= 1), ind(rem(y, 100) >= 1), ind(rem(y, 400) >= 1)
-    assert span(y, 1) == 366 - (b4 + (1 - b4) * ((1 - b100) - (1 - b400))), y
+    out = {1: {366 if leap(y) else 365}, 4: set(), 10: set(), 100: set(), 400: {146097}}
+    if r100 <= 95: out[4].add(1461)
+    if r400 >= 396: out[4].add(1461)
+    if r100 >= 96 and r400 <= 395: out[4].add(1460)
+    for c4, base in ((r4 <= 1, 3652), (r4 >= 2, 3653)):
+        if not c4: continue
+        if r100 <= 89: out[10].add(base)
+        if r400 >= 390: out[10].add(base)
+        if r100 >= 90 and r400 <= 389: out[10].add(base - 1)
+    out[100].add(36525 if r400 >= 300 else 36524)
+    return out
+for y in range(1, 20001):
+    for n, vals in case_lemmas(y).items():
+        assert vals == {span(y, n)}, (y, n, vals)      # exhaustive and exact
     assert span(y, 4) == (datetime.date(y + 4, 1, 1) - datetime.date(y, 1, 1)).days if y + 4 < 10000 else True
 print("[OK] year-span lemmas for N = 1, 4, 10, 100, 400, years 1-20000")
 
