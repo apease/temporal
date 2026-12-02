@@ -1,0 +1,15 @@
+;; Converted from pstanica/temporal_vampire ground_200_corrected.tff
+;; tff(test_sch_4th_sat_nov, conjecture, ?[D:$int]: (nth_weekday_date(4, saturday, 11, 2025, ymd(2025, 11, D)) & D=22 & valid_day(D))).
+(note test_sch_4th_sat_nov)
+(time 60)
+(query
+  (exists (?D)
+    (and
+      (nthWeekdayOfMonth
+        4
+        Saturday
+        (MonthFn November (YearFn 2025))
+        (DayFn ?D (MonthFn November (YearFn 2025))))
+      (equal ?D 22)
+      (instance ?D DayOfMonthNumber))))
+(answer yes)

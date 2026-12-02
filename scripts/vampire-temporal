@@ -1,0 +1,50 @@
+#!/bin/bash
+# vampire-temporal -- Vampire wrapper for Sigma-rs's subprocess backend:
+#
+#     sumo --kb temporal test --backend subprocess \
+#          --vampire /path/to/vampire-temporal --lang tff tests/ground
+#
+# Sigma-rs runs Vampire with `--mode vampire` (one default strategy), exactly
+# as its embedded backend does.  For the integer arithmetic of this theory
+# that strategy is too weak (it cannot unify through arithmetic), so this
+# wrapper keeps every argument Sigma-rs passes and changes only the strategy:
+#
+#   1. the first quarter of the time limit (at least 2 s) runs Vampire's
+#      ALASCA linear-arithmetic calculus (-alasca on -to lakbo), which proves
+#      most date computations in well under a second;
+#   2. the rest of the time runs Vampire's CASC portfolio (--mode casc),
+#      the configuration used for the original temporal_vampire experiments.
+#
+# The output of the run that decides the problem is printed unchanged.
+# Set VAMPIRE to the Vampire executable (default: `vampire` on PATH).
+VAMPIRE="${VAMPIRE:-vampire}"
+
+args=(); limit=60; next=""; input=""
+for a in "$@"; do
+  case "$next" in
+    mode) next=""; continue ;;           # drop the mode value
+    t)    next=""; limit="$a"; continue ;;
+  esac
+  case "$a" in
+    --mode) next=mode ;;
+    -t|--time_limit) next=t ;;
+    *.p|*.tptp|*.tff|*.fof) if [ -f "$a" ]; then input="$a"; else args+=("$a"); fi ;;
+    *) args+=("$a") ;;
+  esac
+done
+
+tmp=""
+if [ -z "$input" ]; then               # Sigma-rs pipes the problem on stdin
+  tmp=$(mktemp /tmp/vampire-temporal.XXXXXX.p); cat > "$tmp"; input="$tmp"
+fi
+trap '[ -n "$tmp" ] && rm -f "$tmp"' EXIT
+
+limit=${limit%%[!0-9]*}; [ -z "$limit" ] && limit=60
+t1=$(( limit / 4 )); [ "$t1" -lt 2 ] && t1=2
+t2=$(( limit - t1 )); [ "$t2" -lt 1 ] && t2=1
+
+out=$("$VAMPIRE" "${args[@]}" --mode vampire -alasca on -to lakbo -t "$t1" "$input" 2>&1)
+if printf '%s\n' "$out" | grep -qE 'SZS status (Theorem|Unsatisfiable|ContradictoryAxioms)'; then
+  printf '%s\n' "$out"; exit 0
+fi
+exec "$VAMPIRE" "${args[@]}" --mode casc -t "$t2" "$input"

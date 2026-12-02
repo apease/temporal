@@ -1,0 +1,255 @@
+;; ============================================================================
+;; temporal-accelerators.kif
+;;
+;; Gregorian calendar arithmetic for SUMO -- Tier 2 accelerators.  The seven
+;; sound accelerator components of T2_full_sound.tff
+;; (https://github.com/pstanica/temporal_vampire): exact year jumps of 1, 4,
+;; 10, 100 and 400 years for day-index normalization, the month-start
+;; weekday hopper, and the 400-year weekday cycle.  Requires
+;; temporal-structural.kif and temporal-core.kif.
+;;
+;; Every axiom here is a consequence of the core definitions.  The year jumps
+;; need the length of a span of years; the core defines that length exactly
+;; but not computationally (gregorianYearSpanDays), so the span lengths
+;; actually used are supplied by the closed-form lemmas below, which count the
+;; leap years in a span from the remainders of the first year.  The lemmas are
+;; checked against the core definition for every year from 1 to 20000 by
+;; scripts/verify_reformulations.py.
+;; ============================================================================
+
+(instance thresholdIndicator TernaryPredicate)
+(domain thresholdIndicator 1 Integer)
+(domain thresholdIndicator 2 Integer)
+(domain thresholdIndicator 3 Integer)
+(documentation thresholdIndicator EnglishWrittenLanguage "(&%thresholdIndicator ?X
+?T ?B) means that ?B is 1 if ?X >= ?T and 0 otherwise.")
+(termFormat EnglishWrittenLanguage thresholdIndicator "threshold indicator")
+
+(=>
+  (greaterThanOrEqualTo ?X ?T)
+  (thresholdIndicator ?X ?T 1))
+
+(=>
+  (lessThanOrEqualTo ?X (SubtractionFn ?T 1))
+  (thresholdIndicator ?X ?T 0))
+
+;; ----------------------------------------------------------------------------
+;; Span lemmas.  One year: with B4, B100, B400 the indicators of "?Y is not
+;; divisible by 4, 100, 400", the year is common iff B4 = 1 or (B100 = 0 and
+;; B400 = 1); since B100 = 1 implies B400 = 1, that indicator equals
+;; B4 + (1-B4)((1-B100) - (1-B400)), and the year has 366 minus it days.  For a = ?Y - 1 >= 0 the number of multiples of k in the
+;; years ?Y .. ?Y+N-1 is floor(N/k) + [a mod k + N mod k >= k]; adding the
+;; multiples of 4 and 400 and subtracting those of 100 counts the leap years.
+;; ----------------------------------------------------------------------------
+
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (thresholdIndicator (RemainderFn ?Y 4) 1 ?B4)
+    (thresholdIndicator (RemainderFn ?Y 100) 1 ?B100)
+    (thresholdIndicator (RemainderFn ?Y 400) 1 ?B400)
+    (equal ?V1
+      (SubtractionFn 366
+        (AdditionFn ?B4
+          (MultiplicationFn
+            (SubtractionFn 1 ?B4)
+            (SubtractionFn (SubtractionFn 1 ?B100) (SubtractionFn 1 ?B400)))))))
+  (gregorianYearSpanDays ?Y 1 ?V1))
+
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (thresholdIndicator (RemainderFn ?V1 100) 96 ?B100)
+    (thresholdIndicator (RemainderFn ?V2 400) 396 ?B400)
+    (equal ?V1 (SubtractionFn ?Y 1))
+    (equal ?V2 (SubtractionFn ?Y 1))
+    (equal ?V3 (AdditionFn 1461 (SubtractionFn ?B400 ?B100))))
+  (gregorianYearSpanDays ?Y 4 ?V3))
+
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (thresholdIndicator (RemainderFn ?V1 4) 2 ?B4)
+    (thresholdIndicator (RemainderFn ?V2 100) 90 ?B100)
+    (thresholdIndicator (RemainderFn ?V3 400) 390 ?B400)
+    (equal ?V1 (SubtractionFn ?Y 1))
+    (equal ?V2 (SubtractionFn ?Y 1))
+    (equal ?V3 (SubtractionFn ?Y 1))
+    (equal ?V4 (AdditionFn 3652 (SubtractionFn (AdditionFn ?B4 ?B400) ?B100))))
+  (gregorianYearSpanDays ?Y 10 ?V4))
+
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (thresholdIndicator (RemainderFn ?V1 400) 300 ?B400)
+    (equal ?V1 (SubtractionFn ?Y 1))
+    (equal ?V2 (AdditionFn 36524 ?B400)))
+  (gregorianYearSpanDays ?Y 100 ?V2))
+
+;; The Gregorian calendar repeats every 400 years (146097 days).  (The guard
+;; says ?Y >= 1.)
+(=>
+  (thresholdIndicator ?Y 1 1)
+  (gregorianYearSpanDays ?Y 400 146097))
+
+;; ----------------------------------------------------------------------------
+;; Year jumps for day-index normalization (accel_fwd_Ny / accel_back_Ny)
+;; ----------------------------------------------------------------------------
+
+(=>
+  (and
+    (gregorianYearSpanDays ?Y 1 ?J)
+    (greaterThanOrEqualTo ?D (AdditionFn ?J 1))
+    (gregorianDayIndexDate ?V1 1 ?V2 ?DAY)
+    (equal ?V1 (SubtractionFn ?D ?J))
+    (equal ?V2 (AdditionFn ?Y 1)))
+  (gregorianDayIndexDate ?D 1 ?Y ?DAY))
+
+(=>
+  (and
+    (lessThanOrEqualTo ?D 0)
+    (gregorianYearSpanDays ?V1 1 ?J)
+    (gregorianDayIndexDate ?V2 1 ?V3 ?DAY)
+    (equal ?V1 (SubtractionFn ?Y 1))
+    (equal ?V2 (AdditionFn ?D ?J))
+    (equal ?V3 (SubtractionFn ?Y 1)))
+  (gregorianDayIndexDate ?D 1 ?Y ?DAY))
+
+(=>
+  (and
+    (gregorianYearSpanDays ?Y 4 ?J)
+    (greaterThanOrEqualTo ?D (AdditionFn ?J 1))
+    (gregorianDayIndexDate ?V1 1 ?V2 ?DAY)
+    (equal ?V1 (SubtractionFn ?D ?J))
+    (equal ?V2 (AdditionFn ?Y 4)))
+  (gregorianDayIndexDate ?D 1 ?Y ?DAY))
+
+(=>
+  (and
+    (lessThanOrEqualTo ?D 0)
+    (gregorianYearSpanDays ?V1 4 ?J)
+    (gregorianDayIndexDate ?V2 1 ?V3 ?DAY)
+    (equal ?V1 (SubtractionFn ?Y 4))
+    (equal ?V2 (AdditionFn ?D ?J))
+    (equal ?V3 (SubtractionFn ?Y 4)))
+  (gregorianDayIndexDate ?D 1 ?Y ?DAY))
+
+(=>
+  (and
+    (gregorianYearSpanDays ?Y 10 ?J)
+    (greaterThanOrEqualTo ?D (AdditionFn ?J 1))
+    (gregorianDayIndexDate ?V1 1 ?V2 ?DAY)
+    (equal ?V1 (SubtractionFn ?D ?J))
+    (equal ?V2 (AdditionFn ?Y 10)))
+  (gregorianDayIndexDate ?D 1 ?Y ?DAY))
+
+(=>
+  (and
+    (lessThanOrEqualTo ?D 0)
+    (gregorianYearSpanDays ?V1 10 ?J)
+    (gregorianDayIndexDate ?V2 1 ?V3 ?DAY)
+    (equal ?V1 (SubtractionFn ?Y 10))
+    (equal ?V2 (AdditionFn ?D ?J))
+    (equal ?V3 (SubtractionFn ?Y 10)))
+  (gregorianDayIndexDate ?D 1 ?Y ?DAY))
+
+(=>
+  (and
+    (gregorianYearSpanDays ?Y 100 ?J)
+    (greaterThanOrEqualTo ?D (AdditionFn ?J 1))
+    (gregorianDayIndexDate ?V1 1 ?V2 ?DAY)
+    (equal ?V1 (SubtractionFn ?D ?J))
+    (equal ?V2 (AdditionFn ?Y 100)))
+  (gregorianDayIndexDate ?D 1 ?Y ?DAY))
+
+(=>
+  (and
+    (lessThanOrEqualTo ?D 0)
+    (gregorianYearSpanDays ?V1 100 ?J)
+    (gregorianDayIndexDate ?V2 1 ?V3 ?DAY)
+    (equal ?V1 (SubtractionFn ?Y 100))
+    (equal ?V2 (AdditionFn ?D ?J))
+    (equal ?V3 (SubtractionFn ?Y 100)))
+  (gregorianDayIndexDate ?D 1 ?Y ?DAY))
+
+(=>
+  (and
+    (gregorianYearSpanDays ?Y 400 ?J)
+    (greaterThanOrEqualTo ?D (AdditionFn ?J 1))
+    (gregorianDayIndexDate ?V1 1 ?V2 ?DAY)
+    (equal ?V1 (SubtractionFn ?D ?J))
+    (equal ?V2 (AdditionFn ?Y 400)))
+  (gregorianDayIndexDate ?D 1 ?Y ?DAY))
+
+(=>
+  (and
+    (lessThanOrEqualTo ?D 0)
+    (gregorianYearSpanDays ?V1 400 ?J)
+    (gregorianDayIndexDate ?V2 1 ?V3 ?DAY)
+    (equal ?V1 (SubtractionFn ?Y 400))
+    (equal ?V2 (AdditionFn ?D ?J))
+    (equal ?V3 (SubtractionFn ?Y 400)))
+  (gregorianDayIndexDate ?D 1 ?Y ?DAY))
+
+;; ----------------------------------------------------------------------------
+;; Weekday hoppers (accel_weekday_month_hop, accel_weekday_year_hop,
+;; accel_weekday_400y).  Conclusions name the later day with plain variables;
+;; the earlier day and the new weekday code are related to them by
+;; comparisons, so that tables are consulted with plain variables only.
+;; ----------------------------------------------------------------------------
+
+;; The first of month ?M2 > 1 falls (length of month ?M2-1) days after the
+;; first of month ?M2-1.
+(=>
+  (and
+    (gregorianMonthNumber ?MONTH2 ?M2)
+    (gregorianMonthNumber ?MONTH1 ?M1)
+    (lessThanOrEqualTo ?M1 (SubtractionFn ?M2 1))
+    (greaterThanOrEqualTo ?M1 (SubtractionFn ?M2 1))
+    (dayOfWeek (DayFn 1 (MonthFn ?MONTH1 (YearFn ?Y))) ?WEEKDAY1)
+    (daysInGregorianMonth ?M1 ?Y ?L)
+    (weekdayZellerCode ?WEEKDAY1 ?C1)
+    (weekdayZellerCode ?WEEKDAY2 ?C2)
+    (equal ?S (AdditionFn ?C1 ?L))
+    (lessThanOrEqualTo ?C2 (RemainderFn ?S 7))
+    (greaterThanOrEqualTo ?C2 (RemainderFn ?S 7)))
+  (dayOfWeek (DayFn 1 (MonthFn ?MONTH2 (YearFn ?Y))) ?WEEKDAY2))
+
+;; The first of January falls 31 days after the first of the previous December.
+(=>
+  (and
+    (lessThanOrEqualTo ?Y1 (SubtractionFn ?Y2 1))
+    (greaterThanOrEqualTo ?Y1 (SubtractionFn ?Y2 1))
+    (dayOfWeek (DayFn 1 (MonthFn December (YearFn ?Y1))) ?WEEKDAY1)
+    (daysInGregorianMonth 12 ?Y1 ?L)
+    (weekdayZellerCode ?WEEKDAY1 ?C1)
+    (weekdayZellerCode ?WEEKDAY2 ?C2)
+    (equal ?S (AdditionFn ?C1 ?L))
+    (lessThanOrEqualTo ?C2 (RemainderFn ?S 7))
+    (greaterThanOrEqualTo ?C2 (RemainderFn ?S 7)))
+  (dayOfWeek (DayFn 1 (MonthFn January (YearFn ?Y2))) ?WEEKDAY2))
+
+;; A date and the same date 400 years earlier fall on the same weekday.
+(=>
+  (and
+    (lessThanOrEqualTo ?Y1 (SubtractionFn ?Y2 400))
+    (greaterThanOrEqualTo ?Y1 (SubtractionFn ?Y2 400))
+    (validGregorianDate ?Y1 ?M ?D)
+    (validGregorianDate ?Y2 ?M ?D)
+    (gregorianMonthNumber ?MONTH ?M)
+    (dayOfWeek (DayFn ?D (MonthFn ?MONTH (YearFn ?Y1))) ?WEEKDAY))
+  (dayOfWeek (DayFn ?D (MonthFn ?MONTH (YearFn ?Y2))) ?WEEKDAY))
+
+;; ----------------------------------------------------------------------------
+;; Related concepts (see temporal-structural.kif)
+;;
+;; &%relatedInternalConcept is an &%EquivalenceRelation in Merge.kif.  Each
+;; statement below records that the first concept is defined in terms of the
+;; second.  Relevance-filtering provers (SInE, as used by Sigma-rs) select
+;; facts of a transitive relation through their first argument, so a query
+;; about a concept of this module brings in exactly the definitions it
+;; depends on.
+;; ----------------------------------------------------------------------------
+
+(relatedInternalConcept gregorianDayIndexDate gregorianYearSpanDays)
+(relatedInternalConcept gregorianYearSpanDays thresholdIndicator)

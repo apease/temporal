@@ -1,0 +1,14 @@
+#!/bin/bash
+# Wrapper used as `sumo ... --backend subprocess --vampire vampire-casc`.
+# Sigma-rs invokes Vampire with `--mode vampire` (one default strategy); the
+# original temporal_vampire experiments used Vampire's CASC portfolio
+# (`--mode casc`).  This wrapper passes every argument through unchanged
+# except the mode.  Set VAMPIRE to the Vampire executable (default: vampire).
+VAMPIRE="${VAMPIRE:-vampire}"
+args=(); next_is_mode=0
+for a in "$@"; do
+  if [ "$next_is_mode" = 1 ]; then args+=("casc"); next_is_mode=0; continue; fi
+  if [ "$a" = "--mode" ]; then args+=("--mode"); next_is_mode=1; continue; fi
+  args+=("$a")
+done
+exec "$VAMPIRE" "${args[@]}"

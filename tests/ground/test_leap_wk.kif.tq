@@ -1,0 +1,10 @@
+;; Converted from pstanica/temporal_vampire ground_200_corrected.tff
+;; tff(test_leap_wk, conjecture, ?[N:day_name]: (weekday(ymd(2024, 2, 29), N) & N=thursday)).
+(note test_leap_wk)
+(time 60)
+(query
+  (exists (?N)
+    (and
+      (dayOfWeek (DayFn 29 (MonthFn February (YearFn 2024))) ?N)
+      (equal ?N Thursday))))
+(answer yes)

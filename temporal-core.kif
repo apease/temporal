@@ -1,0 +1,667 @@
+;; ============================================================================
+;; temporal-core.kif
+;;
+;; Gregorian calendar arithmetic for SUMO -- Tier 2 core: date normalization,
+;; clock-time and date-time arithmetic, weekday scheduling, and exact
+;; Gregorian year spans.  Converted from T2_core_no_accel.tff of
+;; https://github.com/pstanica/temporal_vampire.  Requires
+;; temporal-structural.kif.  The writing conventions of that file apply here
+;; (two implications per biconditional, non-strict comparisons in
+;; antecedents, strict comparisons in consequents, no equations between
+;; arithmetic terms in antecedents).  Integer-valued arithmetic that must be
+;; passed to an Integer argument is named by a variable bound with equal.
+;;
+;; Several relations compute a value.  Each is given a rule whose conclusion
+;; contains the computed term, so the value can be obtained, and where a
+;; query may also supply the value, an equivalent rule that checks a supplied
+;; value with a pair of comparisons.  Both are sound; together they make the
+;; relation usable in either direction.
+;; ============================================================================
+
+;; ----------------------------------------------------------------------------
+;; Signatures
+;; ----------------------------------------------------------------------------
+
+(instance gregorianDayIndexDate QuaternaryPredicate)
+(domain gregorianDayIndexDate 1 Integer)
+(domain gregorianDayIndexDate 2 Integer)
+(domain gregorianDayIndexDate 3 Integer)
+(domainSubclass gregorianDayIndexDate 4 Day)
+(documentation gregorianDayIndexDate EnglishWrittenLanguage "(&%gregorianDayIndexDate
+?I ?M ?Y ?DAY) means that day index ?I, counted from month number ?M of Gregorian
+year ?Y, is the calendar day ?DAY.  Index 1 is the first day of the month, index
+0 the last day of the preceding month, index 32 of a 31-day month the first day of
+the following month, and so on in either direction.")
+(termFormat EnglishWrittenLanguage gregorianDayIndexDate "Gregorian day index date")
+(format EnglishWrittenLanguage gregorianDayIndexDate "day %1 counted from month %2 of year %3 is %4")
+
+(instance hourBeginsAtMinute BinaryPredicate)
+(domain hourBeginsAtMinute 1 Integer)
+(domain hourBeginsAtMinute 2 Integer)
+(documentation hourBeginsAtMinute EnglishWrittenLanguage "(&%hourBeginsAtMinute ?H
+?MIN) means that hour ?H (0 through 23) of a &%Day begins ?MIN minutes after
+midnight, i.e. ?MIN = 60 * ?H.")
+(termFormat EnglishWrittenLanguage hourBeginsAtMinute "hour begins at minute")
+
+(instance minuteOfDayDecomposition QuaternaryPredicate)
+(domain minuteOfDayDecomposition 1 Integer)
+(domain minuteOfDayDecomposition 2 Integer)
+(domain minuteOfDayDecomposition 3 Integer)
+(domain minuteOfDayDecomposition 4 Integer)
+(documentation minuteOfDayDecomposition EnglishWrittenLanguage
+"(&%minuteOfDayDecomposition ?T ?H ?MIN ?DAYS) means that ?T minutes after the
+midnight that starts some day is minute ?MIN of hour ?H on the day ?DAYS days
+later: ?T = 1440 * ?DAYS + 60 * ?H + ?MIN with 0 <= ?H < 24 and 0 <= ?MIN < 60
+(Euclidean mixed-radix decomposition; ?T and ?DAYS may be negative).")
+(termFormat EnglishWrittenLanguage minuteOfDayDecomposition "minute of day decomposition")
+
+(instance clockTimeAddition QuintaryPredicate)
+(domainSubclass clockTimeAddition 1 Minute)
+(domain clockTimeAddition 2 Integer)
+(domain clockTimeAddition 3 Integer)
+(domainSubclass clockTimeAddition 4 Minute)
+(domain clockTimeAddition 5 Integer)
+(documentation clockTimeAddition EnglishWrittenLanguage "(&%clockTimeAddition
+(&%MinuteFn ?SM (&%HourFn ?SH &%Day)) ?AH ?AM (&%MinuteFn ?EM (&%HourFn ?EH &%Day))
+?DAYS) means that adding ?AH hours and ?AM minutes (either may be negative) to the
+clock time ?SH:?SM gives the clock time ?EH:?EM, ?DAYS days later (earlier if
+negative).  Clock times are SUMO's recurrent minute classes, e.g. (&%MinuteFn 30
+(&%HourFn 17 &%Day)) is every 17:30.  This is time_normalization of the original.")
+(termFormat EnglishWrittenLanguage clockTimeAddition "clock time addition")
+(format EnglishWrittenLanguage clockTimeAddition "%1 plus %2 hours and %3 minutes is %4, %5 days later")
+
+(instance dateTimeAddition QuintaryPredicate)
+(domainSubclass dateTimeAddition 1 Minute)
+(domain dateTimeAddition 2 Integer)
+(domain dateTimeAddition 3 Integer)
+(domain dateTimeAddition 4 Integer)
+(domainSubclass dateTimeAddition 5 Minute)
+(documentation dateTimeAddition EnglishWrittenLanguage "(&%dateTimeAddition ?START
+?AD ?AH ?AM ?END) means that the calendar minute ?END, a class such as (&%MinuteFn 0
+(&%HourFn 1 (&%DayFn 2 (&%MonthFn &%January (&%YearFn 2025))))), lies ?AD days, ?AH
+hours and ?AM minutes after the calendar minute ?START (calc_datetime of the
+original).")
+(termFormat EnglishWrittenLanguage dateTimeAddition "date time addition")
+(format EnglishWrittenLanguage dateTimeAddition "%1 plus %2 days, %3 hours and %4 minutes is %5")
+
+(instance weekdayOffset TernaryPredicate)
+(domain weekdayOffset 1 Integer)
+(domain weekdayOffset 2 Integer)
+(domain weekdayOffset 3 Integer)
+(documentation weekdayOffset EnglishWrittenLanguage "(&%weekdayOffset ?S ?T ?O) means
+that ?S and ?T are Zeller weekday codes (0 through 6) and ?O = (?T - ?S) mod 7 is
+the number of days from a day with code ?S forward to the next day with code ?T.")
+(termFormat EnglishWrittenLanguage weekdayOffset "weekday offset")
+
+(instance nthWeekdayOfMonth QuaternaryPredicate)
+(domain nthWeekdayOfMonth 1 Integer)
+(domainSubclass nthWeekdayOfMonth 2 Day)
+(domainSubclass nthWeekdayOfMonth 3 Month)
+(domainSubclass nthWeekdayOfMonth 4 Day)
+(documentation nthWeekdayOfMonth EnglishWrittenLanguage "(&%nthWeekdayOfMonth ?N
+?WEEKDAY (&%MonthFn ?MONTH (&%YearFn ?Y)) ?DAY) means that ?DAY is the ?N-th day of
+weekday class ?WEEKDAY (1 <= ?N <= 5) in that month, e.g. the second &%Thursday of
+November 2025 is (&%DayFn 13 (&%MonthFn &%November (&%YearFn 2025))).")
+(termFormat EnglishWrittenLanguage nthWeekdayOfMonth "nth weekday of month")
+(format EnglishWrittenLanguage nthWeekdayOfMonth "%4 is %2 number %1 of %3")
+
+(instance lastWeekdayOfMonth TernaryPredicate)
+(domainSubclass lastWeekdayOfMonth 1 Day)
+(domainSubclass lastWeekdayOfMonth 2 Month)
+(domainSubclass lastWeekdayOfMonth 3 Day)
+(documentation lastWeekdayOfMonth EnglishWrittenLanguage "(&%lastWeekdayOfMonth
+?WEEKDAY (&%MonthFn ?MONTH (&%YearFn ?Y)) ?DAY) means that ?DAY is the last day of
+weekday class ?WEEKDAY in that month.")
+(termFormat EnglishWrittenLanguage lastWeekdayOfMonth "last weekday of month")
+(format EnglishWrittenLanguage lastWeekdayOfMonth "%3 is the last %1 of %2")
+
+(instance leapDaysBefore BinaryPredicate)
+(domain leapDaysBefore 1 Integer)
+(domain leapDaysBefore 2 Integer)
+(documentation leapDaysBefore EnglishWrittenLanguage "(&%leapDaysBefore ?Y ?L) means
+that ?L is the number of Gregorian leap years from year 1 up to, but not
+including, positive year ?Y, i.e. ?L = floor((?Y-1)/4) - floor((?Y-1)/100) +
+floor((?Y-1)/400).")
+(termFormat EnglishWrittenLanguage leapDaysBefore "leap days before")
+
+(instance gregorianYearSpanDays TernaryPredicate)
+(domain gregorianYearSpanDays 1 Integer)
+(domain gregorianYearSpanDays 2 Integer)
+(domain gregorianYearSpanDays 3 Integer)
+(documentation gregorianYearSpanDays EnglishWrittenLanguage "(&%gregorianYearSpanDays
+?Y ?N ?DAYS) means that the ?N consecutive Gregorian years beginning with positive
+year ?Y contain ?DAYS days in total, i.e. ?DAYS days separate 1 January of year ?Y
+from 1 January of year ?Y + ?N.")
+(termFormat EnglishWrittenLanguage gregorianYearSpanDays "Gregorian year span days")
+(format EnglishWrittenLanguage gregorianYearSpanDays "the %2 years from year %1 have %3 days")
+
+;; ----------------------------------------------------------------------------
+;; Day-index normalization (calc_date)
+;; ----------------------------------------------------------------------------
+
+;; calc_date_base: an index within the month is the day of that number.
+(=>
+  (and
+    (daysInGregorianMonth ?M ?Y ?L)
+    (greaterThanOrEqualTo ?D 1)
+    (lessThanOrEqualTo ?D ?L)
+    (gregorianMonthNumber ?MONTH ?M))
+  (gregorianDayIndexDate ?D ?M ?Y (DayFn ?D (MonthFn ?MONTH (YearFn ?Y)))))
+
+;; calc_date_fwd_month: past the end of month ?M < 12, count on in month ?M+1.
+(=>
+  (and
+    (daysInGregorianMonth ?M ?Y ?L)
+    (greaterThanOrEqualTo ?D (AdditionFn ?L 1))
+    (lessThanOrEqualTo ?M 11)
+    (gregorianDayIndexDate ?V1 ?V2 ?Y ?DAY)
+    (equal ?V1 (SubtractionFn ?D ?L))
+    (equal ?V2 (AdditionFn ?M 1)))
+  (gregorianDayIndexDate ?D ?M ?Y ?DAY))
+
+;; calc_date_fwd_year: past the end of December, count on in January.
+(=>
+  (and
+    (daysInGregorianMonth 12 ?Y ?L)
+    (greaterThanOrEqualTo ?D (AdditionFn ?L 1))
+    (gregorianDayIndexDate ?V1 1 ?V2 ?DAY)
+    (equal ?V1 (SubtractionFn ?D ?L))
+    (equal ?V2 (AdditionFn ?Y 1)))
+  (gregorianDayIndexDate ?D 12 ?Y ?DAY))
+
+;; calc_date_back_month: an index <= 0 counts back into month ?M-1.
+(=>
+  (and
+    (lessThanOrEqualTo ?D 0)
+    (greaterThanOrEqualTo ?M 2)
+    (daysInGregorianMonth ?PREV ?Y ?L)
+    (lessThanOrEqualTo ?PREV (SubtractionFn ?M 1))
+    (greaterThanOrEqualTo ?PREV (SubtractionFn ?M 1))
+    (gregorianDayIndexDate ?V1 ?PREV ?Y ?DAY)
+    (equal ?V1 (AdditionFn ?D ?L)))
+  (gregorianDayIndexDate ?D ?M ?Y ?DAY))
+
+;; calc_date_back_year: an index <= 0 in January counts back into December.
+(=>
+  (and
+    (lessThanOrEqualTo ?D 0)
+    (greaterThanOrEqualTo ?Y 2)
+    (daysInGregorianMonth 12 ?V1 ?L)
+    (gregorianDayIndexDate ?V2 12 ?V3 ?DAY)
+    (equal ?V1 (SubtractionFn ?Y 1))
+    (equal ?V2 (AdditionFn ?D ?L))
+    (equal ?V3 (SubtractionFn ?Y 1)))
+  (gregorianDayIndexDate ?D 1 ?Y ?DAY))
+
+;; calc_date_functional.
+(=>
+  (and
+    (gregorianDayIndexDate ?D ?M ?Y ?DAY1)
+    (gregorianDayIndexDate ?D ?M ?Y ?DAY2))
+  (equal ?DAY1 ?DAY2))
+
+;; ----------------------------------------------------------------------------
+;; Clock-time arithmetic (time_normalization)
+;; ----------------------------------------------------------------------------
+
+(hourBeginsAtMinute 0 0)
+(hourBeginsAtMinute 1 60)
+(hourBeginsAtMinute 2 120)
+(hourBeginsAtMinute 3 180)
+(hourBeginsAtMinute 4 240)
+(hourBeginsAtMinute 5 300)
+(hourBeginsAtMinute 6 360)
+(hourBeginsAtMinute 7 420)
+(hourBeginsAtMinute 8 480)
+(hourBeginsAtMinute 9 540)
+(hourBeginsAtMinute 10 600)
+(hourBeginsAtMinute 11 660)
+(hourBeginsAtMinute 12 720)
+(hourBeginsAtMinute 13 780)
+(hourBeginsAtMinute 14 840)
+(hourBeginsAtMinute 15 900)
+(hourBeginsAtMinute 16 960)
+(hourBeginsAtMinute 17 1020)
+(hourBeginsAtMinute 18 1080)
+(hourBeginsAtMinute 19 1140)
+(hourBeginsAtMinute 20 1200)
+(hourBeginsAtMinute 21 1260)
+(hourBeginsAtMinute 22 1320)
+(hourBeginsAtMinute 23 1380)
+
+;; Within one day (0 <= ?T < 1440): hour and minute of the day.
+(=>
+  (and
+    (greaterThanOrEqualTo ?T 0)
+    (lessThanOrEqualTo ?T 1439)
+    (hourBeginsAtMinute ?H ?HM)
+    (lessThanOrEqualTo ?HM (SubtractionFn ?T (RemainderFn ?T 60)))
+    (greaterThanOrEqualTo ?HM (SubtractionFn ?T (RemainderFn ?T 60))))
+  (minuteOfDayDecomposition ?T ?H (RemainderFn ?T 60) 0))
+
+(=>
+  (and
+    (greaterThanOrEqualTo ?T 0)
+    (lessThanOrEqualTo ?T 1439)
+    (hourBeginsAtMinute ?H ?HM)
+    (lessThanOrEqualTo ?HM (SubtractionFn ?T (RemainderFn ?T 60)))
+    (greaterThanOrEqualTo ?HM (SubtractionFn ?T (RemainderFn ?T 60)))
+    (lessThanOrEqualTo ?MIN (RemainderFn ?T 60))
+    (greaterThanOrEqualTo ?MIN (RemainderFn ?T 60)))
+  (minuteOfDayDecomposition ?T ?H ?MIN 0))
+
+;; Carrying whole days forward.
+(=>
+  (and
+    (greaterThanOrEqualTo ?T 1440)
+    (minuteOfDayDecomposition ?V1 ?H ?MIN ?DAYS)
+    (equal ?V1 (SubtractionFn ?T 1440))
+    (equal ?V2 (AdditionFn ?DAYS 1)))
+  (minuteOfDayDecomposition ?T ?H ?MIN ?V2))
+
+(=>
+  (and
+    (greaterThanOrEqualTo ?T 1440)
+    (minuteOfDayDecomposition ?V1 ?H ?MIN ?V2)
+    (equal ?V1 (SubtractionFn ?T 1440))
+    (equal ?V2 (SubtractionFn ?DAYS 1)))
+  (minuteOfDayDecomposition ?T ?H ?MIN ?DAYS))
+
+;; Borrowing whole days backward.
+(=>
+  (and
+    (lessThanOrEqualTo ?T -1)
+    (minuteOfDayDecomposition ?V1 ?H ?MIN ?DAYS)
+    (equal ?V1 (AdditionFn ?T 1440))
+    (equal ?V2 (SubtractionFn ?DAYS 1)))
+  (minuteOfDayDecomposition ?T ?H ?MIN ?V2))
+
+(=>
+  (and
+    (lessThanOrEqualTo ?T -1)
+    (minuteOfDayDecomposition ?V1 ?H ?MIN ?V2)
+    (equal ?V1 (AdditionFn ?T 1440))
+    (equal ?V2 (AdditionFn ?DAYS 1)))
+  (minuteOfDayDecomposition ?T ?H ?MIN ?DAYS))
+
+(=>
+  (and
+    (minuteOfDayDecomposition ?T ?H1 ?MIN1 ?DAYS1)
+    (minuteOfDayDecomposition ?T ?H2 ?MIN2 ?DAYS2))
+  (and
+    (equal ?H1 ?H2)
+    (equal ?MIN1 ?MIN2)
+    (equal ?DAYS1 ?DAYS2)))
+
+;; time_normalization: ?SH:?SM plus ?AH hours and ?AM minutes.
+(=>
+  (and
+    (minuteOfDayDecomposition ?V1 ?EH ?EM ?DAYS)
+    (equal ?V1
+      (AdditionFn
+        (MultiplicationFn 60 (AdditionFn ?SH ?AH))
+        (AdditionFn ?SM ?AM))))
+  (clockTimeAddition
+    (MinuteFn ?SM (HourFn ?SH Day))
+    ?AH
+    ?AM
+    (MinuteFn ?EM (HourFn ?EH Day))
+    ?DAYS))
+
+;; time_normalization_functional.
+(=>
+  (and
+    (clockTimeAddition ?START ?AH ?AM (MinuteFn ?M1 (HourFn ?H1 Day)) ?DAYS1)
+    (clockTimeAddition ?START ?AH ?AM (MinuteFn ?M2 (HourFn ?H2 Day)) ?DAYS2))
+  (and
+    (equal ?H1 ?H2)
+    (equal ?M1 ?M2)
+    (equal ?DAYS1 ?DAYS2)))
+
+;; ----------------------------------------------------------------------------
+;; Date-time arithmetic (datetime_composition)
+;; ----------------------------------------------------------------------------
+
+(=>
+  (and
+    (gregorianMonthNumber ?MONTH ?M)
+    (clockTimeAddition
+      (MinuteFn ?MIN (HourFn ?H Day))
+      ?AH
+      ?AM
+      (MinuteFn ?EM (HourFn ?EH Day))
+      ?CARRY)
+    (gregorianDayIndexDate ?V1 ?M ?Y
+      (DayFn ?RD (MonthFn ?RMONTH (YearFn ?RY))))
+    (equal ?V1 (AdditionFn ?D (AdditionFn ?AD ?CARRY))))
+  (dateTimeAddition
+    (MinuteFn ?MIN (HourFn ?H (DayFn ?D (MonthFn ?MONTH (YearFn ?Y)))))
+    ?AD
+    ?AH
+    ?AM
+    (MinuteFn ?EM (HourFn ?EH (DayFn ?RD (MonthFn ?RMONTH (YearFn ?RY)))))))
+
+;; datetime_functional (stated on the coordinates of the resulting minute).
+(=>
+  (and
+    (dateTimeAddition ?START ?AD ?AH ?AM
+      (MinuteFn ?M1 (HourFn ?H1 (DayFn ?D1 (MonthFn ?MONTH1 (YearFn ?Y1))))))
+    (dateTimeAddition ?START ?AD ?AH ?AM
+      (MinuteFn ?M2 (HourFn ?H2 (DayFn ?D2 (MonthFn ?MONTH2 (YearFn ?Y2)))))))
+  (and
+    (equal ?M1 ?M2)
+    (equal ?H1 ?H2)
+    (equal ?D1 ?D2)
+    (equal ?MONTH1 ?MONTH2)
+    (equal ?Y1 ?Y2)))
+
+;; ----------------------------------------------------------------------------
+;; Weekday scheduling (calc_nth_offset, nth_weekday_date, last_weekday_date)
+;; ----------------------------------------------------------------------------
+
+;; nth_offset_def.
+(=>
+  (and
+    (greaterThanOrEqualTo ?S 0)
+    (lessThanOrEqualTo ?S 6)
+    (greaterThanOrEqualTo ?T 0)
+    (lessThanOrEqualTo ?T 6)
+    (equal ?V1 (AdditionFn (SubtractionFn ?T ?S) 7)))
+  (weekdayOffset ?S ?T (RemainderFn ?V1 7)))
+
+(=>
+  (and
+    (weekdayOffset ?S ?T ?O)
+    (equal ?V1 (AdditionFn (SubtractionFn ?T ?S) 7)))
+  (and
+    (greaterThan ?S -1)
+    (lessThan ?S 7)
+    (greaterThan ?T -1)
+    (lessThan ?T 7)
+    (equal ?O (RemainderFn ?V1 7))))
+
+;; nth_weekday_def, right to left, computing the day (the day index is
+;; between 1 and the month length, so gregorianDayIndexDate names the day of
+;; that number in the same month) ...
+(=>
+  (and
+    (greaterThanOrEqualTo ?N 1)
+    (lessThanOrEqualTo ?N 5)
+    (gregorianMonthNumber ?MONTH ?M)
+    (daysInGregorianMonth ?M ?Y ?L)
+    (dayOfWeek (DayFn 1 (MonthFn ?MONTH (YearFn ?Y))) ?FIRST)
+    (weekdayZellerCode ?FIRST ?SI)
+    (weekdayZellerCode ?WEEKDAY ?TI)
+    (weekdayOffset ?SI ?TI ?O)
+    (lessThanOrEqualTo
+      (AdditionFn 1 (AdditionFn ?O (MultiplicationFn (SubtractionFn ?N 1) 7)))
+      ?L)
+    (gregorianDayIndexDate ?V1 ?M ?Y ?DAY)
+    (equal ?V1
+      (AdditionFn 1 (AdditionFn ?O (MultiplicationFn (SubtractionFn ?N 1) 7)))))
+  (nthWeekdayOfMonth ?N ?WEEKDAY (MonthFn ?MONTH (YearFn ?Y)) ?DAY))
+
+;; ... and checking a supplied day.
+(=>
+  (and
+    (greaterThanOrEqualTo ?N 1)
+    (lessThanOrEqualTo ?N 5)
+    (gregorianMonthNumber ?MONTH ?M)
+    (daysInGregorianMonth ?M ?Y ?L)
+    (dayOfWeek (DayFn 1 (MonthFn ?MONTH (YearFn ?Y))) ?FIRST)
+    (weekdayZellerCode ?FIRST ?SI)
+    (weekdayZellerCode ?WEEKDAY ?TI)
+    (weekdayOffset ?SI ?TI ?O)
+    (lessThanOrEqualTo ?D
+      (AdditionFn 1 (AdditionFn ?O (MultiplicationFn (SubtractionFn ?N 1) 7))))
+    (greaterThanOrEqualTo ?D
+      (AdditionFn 1 (AdditionFn ?O (MultiplicationFn (SubtractionFn ?N 1) 7))))
+    (greaterThanOrEqualTo ?D 1)
+    (lessThanOrEqualTo ?D ?L))
+  (nthWeekdayOfMonth ?N ?WEEKDAY (MonthFn ?MONTH (YearFn ?Y))
+    (DayFn ?D (MonthFn ?MONTH (YearFn ?Y)))))
+
+;; nth_weekday_def, left to right.  Stated without existential witnesses:
+;; the month, its length, the weekday of its first day, the two weekday codes
+;; and their offset are each unique when they exist, so it suffices to say
+;; that they exist and what holds of them.
+(=>
+  (nthWeekdayOfMonth ?N ?WEEKDAY (MonthFn ?MONTH (YearFn ?Y))
+    (DayFn ?D (MonthFn ?MONTH (YearFn ?Y))))
+  (and
+    (greaterThan ?N 0)
+    (lessThan ?N 6)
+    (greaterThan ?D 0)
+    (exists (?M) (gregorianMonthNumber ?MONTH ?M))
+    (exists (?FIRST) (dayOfWeek (DayFn 1 (MonthFn ?MONTH (YearFn ?Y))) ?FIRST))
+    (exists (?TI) (weekdayZellerCode ?WEEKDAY ?TI))))
+
+(=>
+  (and
+    (nthWeekdayOfMonth ?N ?WEEKDAY (MonthFn ?MONTH (YearFn ?Y))
+      (DayFn ?D (MonthFn ?MONTH (YearFn ?Y))))
+    (gregorianMonthNumber ?MONTH ?M)
+    (daysInGregorianMonth ?M ?Y ?L)
+    (dayOfWeek (DayFn 1 (MonthFn ?MONTH (YearFn ?Y))) ?FIRST)
+    (weekdayZellerCode ?FIRST ?SI)
+    (weekdayZellerCode ?WEEKDAY ?TI)
+    (weekdayOffset ?SI ?TI ?O))
+  (and
+    (equal ?D
+      (AdditionFn 1 (AdditionFn ?O (MultiplicationFn (SubtractionFn ?N 1) 7))))
+    (lessThan ?D (AdditionFn ?L 1))))
+
+;; nth_weekday_functional.
+(=>
+  (and
+    (nthWeekdayOfMonth ?N ?WEEKDAY ?MONTHOFYEAR ?DAY1)
+    (nthWeekdayOfMonth ?N ?WEEKDAY ?MONTHOFYEAR ?DAY2))
+  (equal ?DAY1 ?DAY2))
+
+;; last_weekday_def, right to left: a day of the right weekday within the
+;; last seven days of the month (valid_date stated through the month length).
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (gregorianMonthNumber ?MONTH ?M)
+    (daysInGregorianMonth ?M ?Y ?L)
+    (greaterThanOrEqualTo ?D 1)
+    (lessThanOrEqualTo ?D ?L)
+    (dayOfWeek (DayFn ?D (MonthFn ?MONTH (YearFn ?Y))) ?WEEKDAY)
+    (greaterThanOrEqualTo (AdditionFn ?D 7) (AdditionFn ?L 1)))
+  (lastWeekdayOfMonth ?WEEKDAY (MonthFn ?MONTH (YearFn ?Y))
+    (DayFn ?D (MonthFn ?MONTH (YearFn ?Y)))))
+
+;; last_weekday_def, left to right (without existential witnesses).
+(=>
+  (lastWeekdayOfMonth ?WEEKDAY (MonthFn ?MONTH (YearFn ?Y))
+    (DayFn ?D (MonthFn ?MONTH (YearFn ?Y))))
+  (and
+    (exists (?M) (gregorianMonthNumber ?MONTH ?M))
+    (dayOfWeek (DayFn ?D (MonthFn ?MONTH (YearFn ?Y))) ?WEEKDAY)))
+
+(=>
+  (lastWeekdayOfMonth ?WEEKDAY (MonthFn ?MONTH (YearFn ?Y))
+    (DayFn ?D (MonthFn ?MONTH (YearFn ?Y))))
+  (and
+    (greaterThan ?Y 0)
+    (greaterThan ?D 0)))
+
+(=>
+  (and
+    (lastWeekdayOfMonth ?WEEKDAY (MonthFn ?MONTH (YearFn ?Y))
+      (DayFn ?D (MonthFn ?MONTH (YearFn ?Y))))
+    (gregorianMonthNumber ?MONTH ?M)
+    (daysInGregorianMonth ?M ?Y ?L))
+  (and
+    (lessThan ?D (AdditionFn ?L 1))
+    (greaterThan (AdditionFn ?D 7) ?L)))
+
+;; Computing the last weekday: count back from the last day of the month by
+;; the weekday offset from ?WEEKDAY to the weekday of that last day.  (Sound
+;; consequence of last_weekday_def; it lets the day be computed.)
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (gregorianMonthNumber ?MONTH ?M)
+    (daysInGregorianMonth ?M ?Y ?L)
+    (dayOfWeek (DayFn ?L (MonthFn ?MONTH (YearFn ?Y))) ?LASTDAY)
+    (weekdayZellerCode ?LASTDAY ?LI)
+    (weekdayZellerCode ?WEEKDAY ?WI)
+    (weekdayOffset ?WI ?LI ?O)
+    (gregorianDayIndexDate ?V1 ?M ?Y ?DAY)
+    (equal ?V1 (SubtractionFn ?L ?O)))
+  (lastWeekdayOfMonth ?WEEKDAY (MonthFn ?MONTH (YearFn ?Y)) ?DAY))
+
+;; last_weekday_functional.
+(=>
+  (and
+    (lastWeekdayOfMonth ?WEEKDAY ?MONTHOFYEAR ?DAY1)
+    (lastWeekdayOfMonth ?WEEKDAY ?MONTHOFYEAR ?DAY2))
+  (equal ?DAY1 ?DAY2))
+
+;; ----------------------------------------------------------------------------
+;; Exact Gregorian year spans (leaps_before_def, year_span_days_def)
+;; ----------------------------------------------------------------------------
+
+;; With X = ?Y - 1 >= 0, ?L = floor(X/4) - floor(X/100) + floor(X/400).  Each
+;; quotient floor(X/k) equals (X - X mod k)/k exactly, so multiplying through
+;; by 400 gives the division-free definition below.
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (lessThanOrEqualTo
+      (MultiplicationFn 400 ?L)
+      (AdditionFn
+        (SubtractionFn
+          (MultiplicationFn 100
+            (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V1 4)))
+          (MultiplicationFn 4
+            (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V2 100))))
+        (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V3 400))))
+    (greaterThanOrEqualTo
+      (MultiplicationFn 400 ?L)
+      (AdditionFn
+        (SubtractionFn
+          (MultiplicationFn 100
+            (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V4 4)))
+          (MultiplicationFn 4
+            (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V5 100))))
+        (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V6 400))))
+    (equal ?V1 (SubtractionFn ?Y 1))
+    (equal ?V2 (SubtractionFn ?Y 1))
+    (equal ?V3 (SubtractionFn ?Y 1))
+    (equal ?V4 (SubtractionFn ?Y 1))
+    (equal ?V5 (SubtractionFn ?Y 1))
+    (equal ?V6 (SubtractionFn ?Y 1)))
+  (leapDaysBefore ?Y ?L))
+
+(=>
+  (and
+    (leapDaysBefore ?Y ?L)
+    (equal ?V1 (SubtractionFn ?Y 1))
+    (equal ?V2 (SubtractionFn ?Y 1))
+    (equal ?V3 (SubtractionFn ?Y 1)))
+  (and
+    (greaterThan ?Y 0)
+    (equal
+      (MultiplicationFn 400 ?L)
+      (AdditionFn
+        (SubtractionFn
+          (MultiplicationFn 100
+            (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V1 4)))
+          (MultiplicationFn 4
+            (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V2 100))))
+        (SubtractionFn (SubtractionFn ?Y 1) (RemainderFn ?V3 400))))))
+
+;; year_span_days_def: ?DAYS = 365 ?N + L2 - L1, where L1 and L2 are the leap
+;; days before ?Y and before ?Y + ?N.  Leap-day counts exist and are unique for
+;; every positive year (400 L is a definite integer multiple of 400 above), so
+;; the original's existential witnesses can be stated as conditions.
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (greaterThanOrEqualTo ?N 1)
+    (leapDaysBefore ?Y ?L1)
+    (leapDaysBefore ?YN ?L2)
+    (lessThanOrEqualTo ?YN (AdditionFn ?Y ?N))
+    (greaterThanOrEqualTo ?YN (AdditionFn ?Y ?N))
+    (lessThanOrEqualTo ?DAYS
+      (AdditionFn (MultiplicationFn 365 ?N) (SubtractionFn ?L2 ?L1)))
+    (greaterThanOrEqualTo ?DAYS
+      (AdditionFn (MultiplicationFn 365 ?N) (SubtractionFn ?L2 ?L1))))
+  (gregorianYearSpanDays ?Y ?N ?DAYS))
+
+(=>
+  (gregorianYearSpanDays ?Y ?N ?DAYS)
+  (and
+    (greaterThan ?Y 0)
+    (greaterThan ?N 0)))
+
+(=>
+  (and
+    (gregorianYearSpanDays ?Y ?N ?DAYS)
+    (leapDaysBefore ?Y ?L1)
+    (leapDaysBefore ?YN ?L2)
+    (lessThanOrEqualTo ?YN (AdditionFn ?Y ?N))
+    (greaterThanOrEqualTo ?YN (AdditionFn ?Y ?N)))
+  (equal ?DAYS
+    (AdditionFn (MultiplicationFn 365 ?N) (SubtractionFn ?L2 ?L1))))
+
+;; ----------------------------------------------------------------------------
+;; Bridges to SUMO's temporal relations
+;;
+;; The original theory has no ordering relation between dates.  Ordering is
+;; expressed here with SUMO's own temporal relations on the time intervals
+;; that instantiate calendar days: counted from the same month, a larger day
+;; index names a later day (&%earlier), and consecutive indices name days
+;; that meet (&%meetsTemporally), across month and year boundaries as well as
+;; within a month (cf. the DayFn axiom of Merge.kif).
+;; ----------------------------------------------------------------------------
+
+(=>
+  (and
+    (gregorianDayIndexDate ?D1 ?M ?Y ?DAY1)
+    (gregorianDayIndexDate ?D2 ?M ?Y ?DAY2)
+    (greaterThanOrEqualTo ?D2 (AdditionFn ?D1 1))
+    (instance ?I1 ?DAY1)
+    (instance ?I2 ?DAY2))
+  (earlier ?I1 ?I2))
+
+(=>
+  (and
+    (gregorianDayIndexDate ?D1 ?M ?Y ?DAY1)
+    (gregorianDayIndexDate ?D2 ?M ?Y ?DAY2)
+    (lessThanOrEqualTo ?D2 (AdditionFn ?D1 1))
+    (greaterThanOrEqualTo ?D2 (AdditionFn ?D1 1))
+    (instance ?I1 ?DAY1)
+    (instance ?I2 ?DAY2))
+  (meetsTemporally ?I1 ?I2))
+
+;; ----------------------------------------------------------------------------
+;; Related concepts (see temporal-structural.kif)
+;;
+;; &%relatedInternalConcept is an &%EquivalenceRelation in Merge.kif.  Each
+;; statement below records that the first concept is defined in terms of the
+;; second.  Relevance-filtering provers (SInE, as used by Sigma-rs) select
+;; facts of a transitive relation through their first argument, so a query
+;; about a concept of this module brings in exactly the definitions it
+;; depends on.
+;; ----------------------------------------------------------------------------
+
+(relatedInternalConcept gregorianDayIndexDate daysInGregorianMonth)
+(relatedInternalConcept gregorianDayIndexDate gregorianMonthNumber)
+(relatedInternalConcept clockTimeAddition minuteOfDayDecomposition)
+(relatedInternalConcept minuteOfDayDecomposition hourBeginsAtMinute)
+(relatedInternalConcept dateTimeAddition clockTimeAddition)
+(relatedInternalConcept dateTimeAddition gregorianDayIndexDate)
+(relatedInternalConcept dateTimeAddition gregorianMonthNumber)
+(relatedInternalConcept nthWeekdayOfMonth dayOfWeek)
+(relatedInternalConcept nthWeekdayOfMonth weekdayOffset)
+(relatedInternalConcept nthWeekdayOfMonth gregorianDayIndexDate)
+(relatedInternalConcept lastWeekdayOfMonth dayOfWeek)
+(relatedInternalConcept lastWeekdayOfMonth weekdayOffset)
+(relatedInternalConcept lastWeekdayOfMonth gregorianDayIndexDate)
+(relatedInternalConcept lastWeekdayOfMonth daysInGregorianMonth)
+(relatedInternalConcept gregorianYearSpanDays leapDaysBefore)
+(relatedInternalConcept gregorianYearSpanDays daysInGregorianYear)

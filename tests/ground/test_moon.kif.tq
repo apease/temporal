@@ -1,0 +1,10 @@
+;; Converted from pstanica/temporal_vampire ground_200_corrected.tff
+;; tff(test_moon, conjecture, ?[N:day_name]: (weekday(ymd(1969, 7, 20), N) & N=sunday)).
+(note test_moon)
+(time 60)
+(query
+  (exists (?N)
+    (and
+      (dayOfWeek (DayFn 20 (MonthFn July (YearFn 1969))) ?N)
+      (equal ?N Sunday))))
+(answer yes)

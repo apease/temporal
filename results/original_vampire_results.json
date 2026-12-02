@@ -1,0 +1,1238 @@
+{
+ "q1_exists_friday13_2026": {
+  "T1": "THEOREM",
+  "T3": "THEOREM",
+  "T3_s": 1.291836,
+  "any_theory": "THEOREM"
+ },
+ "q2_first_friday13_month_2026": {
+  "T1": "THEOREM",
+  "T3": "THEOREM",
+  "T3_s": 56.780418,
+  "any_theory": "THEOREM"
+ },
+ "q3_month_length_unique": {
+  "T1": "THEOREM",
+  "T3": "THEOREM",
+  "T3_s": 2.018743,
+  "any_theory": "THEOREM"
+ },
+ "q4_weekday_unique": {
+  "T1": "THEOREM",
+  "T3": "THEOREM",
+  "T3_s": 0.067513,
+  "any_theory": "THEOREM"
+ },
+ "q5_feb1900_is_28": {
+  "T1": "THEOREM",
+  "T3": "THEOREM",
+  "T3_s": 0.170291,
+  "any_theory": "THEOREM"
+ },
+ "q6_feb2000_is_29": {
+  "T1": "THEOREM",
+  "T3": "THEOREM",
+  "T3_s": 0.165809,
+  "any_theory": "THEOREM"
+ },
+ "test_1600": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.773624,
+  "any_theory": "THEOREM"
+ },
+ "test_1776": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.881973,
+  "any_theory": "THEOREM"
+ },
+ "test_1900": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.243196,
+  "any_theory": "THEOREM"
+ },
+ "test_2000": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.943584,
+  "any_theory": "THEOREM"
+ },
+ "test_2030": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.773759,
+  "any_theory": "THEOREM"
+ },
+ "test_2yr_jump": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.271034,
+  "any_theory": "THEOREM"
+ },
+ "test_4th_friday": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.008102,
+  "any_theory": "UNKNOWN"
+ },
+ "test_accel_back_century": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.884554,
+  "any_theory": "THEOREM"
+ },
+ "test_accel_back_decade": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 59.995066,
+  "any_theory": "THEOREM"
+ },
+ "test_accel_century_r": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.290007,
+  "any_theory": "THEOREM"
+ },
+ "test_accel_decade_r": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.263143,
+  "any_theory": "THEOREM"
+ },
+ "test_accel_leap_skip": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.257752,
+  "any_theory": "THEOREM"
+ },
+ "test_accel_mix_leap": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 9.728035,
+  "any_theory": "THEOREM"
+ },
+ "test_accel_mix_norm": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 59.987776,
+  "any_theory": "THEOREM"
+ },
+ "test_accel_quad_r": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.250659,
+  "any_theory": "THEOREM"
+ },
+ "test_accel_year_r": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.267574,
+  "any_theory": "THEOREM"
+ },
+ "test_add_week": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.872409,
+  "any_theory": "THEOREM"
+ },
+ "test_april_minus_10": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.249768,
+  "any_theory": "THEOREM"
+ },
+ "test_aug_sept_boundary": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.245136,
+  "any_theory": "THEOREM"
+ },
+ "test_back_M10_N5": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.24237,
+  "any_theory": "THEOREM"
+ },
+ "test_back_M11_N5": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.240449,
+  "any_theory": "THEOREM"
+ },
+ "test_back_M2_N5": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.250899,
+  "any_theory": "THEOREM"
+ },
+ "test_back_M3_N5": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.244629,
+  "any_theory": "THEOREM"
+ },
+ "test_back_M4_N5": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.241986,
+  "any_theory": "THEOREM"
+ },
+ "test_back_M5_N5": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.241352,
+  "any_theory": "THEOREM"
+ },
+ "test_back_M6_N5": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.249115,
+  "any_theory": "THEOREM"
+ },
+ "test_back_M7_N5": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.243717,
+  "any_theory": "THEOREM"
+ },
+ "test_back_M8_N5": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.241899,
+  "any_theory": "THEOREM"
+ },
+ "test_back_M9_N5": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.243602,
+  "any_theory": "THEOREM"
+ },
+ "test_back_leap": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.250939,
+  "any_theory": "THEOREM"
+ },
+ "test_big_jump": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.25994,
+  "any_theory": "THEOREM"
+ },
+ "test_bttf": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.773524,
+  "any_theory": "THEOREM"
+ },
+ "test_cent_100_fwd": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.893021,
+  "any_theory": "THEOREM"
+ },
+ "test_cent_100_plus_1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.241915,
+  "any_theory": "THEOREM"
+ },
+ "test_cent_400_minus_1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.261963,
+  "any_theory": "THEOREM"
+ },
+ "test_cent_4_minus_1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.972927,
+  "any_theory": "THEOREM"
+ },
+ "test_cent_4_plus_1": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.004698,
+  "any_theory": "THEOREM"
+ },
+ "test_comb_back_dt": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 2.009022,
+  "any_theory": "THEOREM"
+ },
+ "test_comb_date_wk_back": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.884223,
+  "any_theory": "THEOREM"
+ },
+ "test_comb_date_wk_fwd": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.298224,
+  "any_theory": "THEOREM"
+ },
+ "test_comb_jan_back_dt": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.073585,
+  "any_theory": "UNKNOWN"
+ },
+ "test_comb_leap_dt": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 59.992139,
+  "any_theory": "UNKNOWN"
+ },
+ "test_comb_sch_1": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.030848,
+  "any_theory": "UNKNOWN"
+ },
+ "test_comb_sch_2": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.007486,
+  "any_theory": "UNKNOWN"
+ },
+ "test_comb_sch_4th_fri_feb_end": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 5.495111,
+  "any_theory": "THEOREM"
+ },
+ "test_comb_sch_5th_aug": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.000902,
+  "any_theory": "UNKNOWN"
+ },
+ "test_dec_bound": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.199842,
+  "any_theory": "THEOREM"
+ },
+ "test_dec_plus_30": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.252218,
+  "any_theory": "THEOREM"
+ },
+ "test_decade_back_1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.242916,
+  "any_theory": "THEOREM"
+ },
+ "test_decade_back_2": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.244787,
+  "any_theory": "THEOREM"
+ },
+ "test_decade_back_3": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.239899,
+  "any_theory": "THEOREM"
+ },
+ "test_decade_fwd_1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.24232,
+  "any_theory": "THEOREM"
+ },
+ "test_decade_fwd_2": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.24062,
+  "any_theory": "THEOREM"
+ },
+ "test_decade_fwd_3": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.239859,
+  "any_theory": "THEOREM"
+ },
+ "test_decade_mix_1": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 59.984381,
+  "any_theory": "UNKNOWN"
+ },
+ "test_decade_mix_2": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.025866,
+  "any_theory": "UNKNOWN"
+ },
+ "test_decade_mix_3": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 59.972006,
+  "any_theory": "THEOREM"
+ },
+ "test_decade_mix_4": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 59.992751,
+  "any_theory": "UNKNOWN"
+ },
+ "test_feb_boundary_leap_vs_nonleap": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.246676,
+  "any_theory": "THEOREM"
+ },
+ "test_feb_minus_30": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.242282,
+  "any_theory": "THEOREM"
+ },
+ "test_first_monday": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.01942,
+  "any_theory": "UNKNOWN"
+ },
+ "test_fwd_M10_35": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.244609,
+  "any_theory": "THEOREM"
+ },
+ "test_fwd_M1_35": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.242213,
+  "any_theory": "THEOREM"
+ },
+ "test_fwd_M2_35": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.243445,
+  "any_theory": "THEOREM"
+ },
+ "test_fwd_M3_35": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.252248,
+  "any_theory": "THEOREM"
+ },
+ "test_fwd_M4_35": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.258062,
+  "any_theory": "THEOREM"
+ },
+ "test_fwd_M5_35": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.246039,
+  "any_theory": "THEOREM"
+ },
+ "test_fwd_M6_35": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.244163,
+  "any_theory": "THEOREM"
+ },
+ "test_fwd_M7_35": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.245568,
+  "any_theory": "THEOREM"
+ },
+ "test_fwd_M8_35": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.243218,
+  "any_theory": "THEOREM"
+ },
+ "test_fwd_M9_35": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.241344,
+  "any_theory": "THEOREM"
+ },
+ "test_july_plus_20": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.244375,
+  "any_theory": "THEOREM"
+ },
+ "test_june_july_boundary": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.242806,
+  "any_theory": "THEOREM"
+ },
+ "test_large_add": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.250924,
+  "any_theory": "THEOREM"
+ },
+ "test_large_time": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.954228,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_back_1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.19952,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_back_2": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.248629,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_back_3": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.246419,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_back_4": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.248605,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_back_5": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.244869,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_back_6": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.244813,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_def_1600": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.874222,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_def_1900": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.061372,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_def_1903": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.683081,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_def_1904": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 2.003453,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_def_2000": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.061234,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_def_2024": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.060678,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_def_2025": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.061026,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_def_2100": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.060023,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_def_2400": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.061812,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_def_3996": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.533156,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_fwd_1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.264725,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_fwd_2": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.218611,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_fwd_3": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.248262,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_fwd_4": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.24235,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_no": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.245974,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_ok": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.942204,
+  "any_theory": "THEOREM"
+ },
+ "test_leap_wk": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.274314,
+  "any_theory": "THEOREM"
+ },
+ "test_mar_back_leap": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.246466,
+  "any_theory": "THEOREM"
+ },
+ "test_mar_plus_200": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.252272,
+  "any_theory": "THEOREM"
+ },
+ "test_may_back_100": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.272765,
+  "any_theory": "THEOREM"
+ },
+ "test_may_boundary": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.241052,
+  "any_theory": "THEOREM"
+ },
+ "test_may_plus_75": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.241983,
+  "any_theory": "THEOREM"
+ },
+ "test_min_roll": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 2.081181,
+  "any_theory": "THEOREM"
+ },
+ "test_mix_m_long_back": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.245394,
+  "any_theory": "THEOREM"
+ },
+ "test_mix_m_long_fwd": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.245454,
+  "any_theory": "THEOREM"
+ },
+ "test_mix_m_short_back": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.246582,
+  "any_theory": "THEOREM"
+ },
+ "test_mix_m_short_fwd": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.243782,
+  "any_theory": "THEOREM"
+ },
+ "test_mix_yr_back_1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.243729,
+  "any_theory": "THEOREM"
+ },
+ "test_mix_yr_back_2": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.256075,
+  "any_theory": "THEOREM"
+ },
+ "test_mix_yr_back_3": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.253263,
+  "any_theory": "THEOREM"
+ },
+ "test_mix_yr_fwd_1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.199331,
+  "any_theory": "THEOREM"
+ },
+ "test_mix_yr_fwd_2": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.25165,
+  "any_theory": "THEOREM"
+ },
+ "test_mix_yr_fwd_3": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.254777,
+  "any_theory": "THEOREM"
+ },
+ "test_month_roll": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.249441,
+  "any_theory": "THEOREM"
+ },
+ "test_moon": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.774034,
+  "any_theory": "THEOREM"
+ },
+ "test_new_year_time": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.971269,
+  "any_theory": "THEOREM"
+ },
+ "test_next_year": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 54.85608,
+  "any_theory": "THEOREM"
+ },
+ "test_nov_plus_50": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.249242,
+  "any_theory": "THEOREM"
+ },
+ "test_nth_thursday": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.001999,
+  "any_theory": "UNKNOWN"
+ },
+ "test_ny_fwd": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.251323,
+  "any_theory": "THEOREM"
+ },
+ "test_oct_back_sept": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.247353,
+  "any_theory": "THEOREM"
+ },
+ "test_quad_back_leap_1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.242315,
+  "any_theory": "THEOREM"
+ },
+ "test_quad_back_leap_2": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.780723,
+  "any_theory": "THEOREM"
+ },
+ "test_quad_back_norm_1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.253268,
+  "any_theory": "THEOREM"
+ },
+ "test_quad_back_norm_2": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.882343,
+  "any_theory": "THEOREM"
+ },
+ "test_quad_back_norm_3": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.87529,
+  "any_theory": "THEOREM"
+ },
+ "test_quad_fwd_leap_1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.239401,
+  "any_theory": "THEOREM"
+ },
+ "test_quad_fwd_leap_2": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.885652,
+  "any_theory": "THEOREM"
+ },
+ "test_quad_fwd_norm_1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.243142,
+  "any_theory": "THEOREM"
+ },
+ "test_quad_fwd_norm_2": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.887538,
+  "any_theory": "THEOREM"
+ },
+ "test_quad_fwd_norm_3": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.880434,
+  "any_theory": "THEOREM"
+ },
+ "test_scale_back_100k": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.008051,
+  "any_theory": "UNKNOWN"
+ },
+ "test_scale_back_10k": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.006865,
+  "any_theory": "UNKNOWN"
+ },
+ "test_scale_back_1k": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.273456,
+  "any_theory": "THEOREM"
+ },
+ "test_scale_back_50k": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 59.992181,
+  "any_theory": "UNKNOWN"
+ },
+ "test_scale_back_5k": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.005475,
+  "any_theory": "UNKNOWN"
+ },
+ "test_scale_fwd_100k": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.000162,
+  "any_theory": "UNKNOWN"
+ },
+ "test_scale_fwd_10k": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 59.99809,
+  "any_theory": "UNKNOWN"
+ },
+ "test_scale_fwd_1k": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.307765,
+  "any_theory": "THEOREM"
+ },
+ "test_scale_fwd_50k": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 59.997926,
+  "any_theory": "UNKNOWN"
+ },
+ "test_scale_fwd_5k": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 59.999936,
+  "any_theory": "UNKNOWN"
+ },
+ "test_sch_1st_sun_may": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 59.992269,
+  "any_theory": "UNKNOWN"
+ },
+ "test_sch_1st_thu_may": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.015364,
+  "any_theory": "THEOREM"
+ },
+ "test_sch_2nd_fri_dec": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.017612,
+  "any_theory": "UNKNOWN"
+ },
+ "test_sch_3rd_wed_oct": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 59.994931,
+  "any_theory": "UNKNOWN"
+ },
+ "test_sch_4th_mon_mar": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.002398,
+  "any_theory": "UNKNOWN"
+ },
+ "test_sch_4th_mon_nov": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.02063,
+  "any_theory": "UNKNOWN"
+ },
+ "test_sch_4th_sat_nov": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.021856,
+  "any_theory": "UNKNOWN"
+ },
+ "test_sch_last_fri_mar": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.901149,
+  "any_theory": "THEOREM"
+ },
+ "test_sch_last_mon_mar_2": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.87368,
+  "any_theory": "THEOREM"
+ },
+ "test_sch_last_sat_mar": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.884477,
+  "any_theory": "THEOREM"
+ },
+ "test_sch_last_sun_mar": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.873106,
+  "any_theory": "THEOREM"
+ },
+ "test_sch_last_thu_mar": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.888144,
+  "any_theory": "THEOREM"
+ },
+ "test_sch_leap_1st_thu": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 59.9982,
+  "any_theory": "THEOREM"
+ },
+ "test_sch_leap_4th_thu": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.002625,
+  "any_theory": "UNKNOWN"
+ },
+ "test_sch_leap_5th_thu_end": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.002699,
+  "any_theory": "UNKNOWN"
+ },
+ "test_simple_add": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.947638,
+  "any_theory": "THEOREM"
+ },
+ "test_simple_sub": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.948249,
+  "any_theory": "THEOREM"
+ },
+ "test_sub_1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.252862,
+  "any_theory": "THEOREM"
+ },
+ "test_sub_10": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.456565,
+  "any_theory": "THEOREM"
+ },
+ "test_sub_2": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.265104,
+  "any_theory": "THEOREM"
+ },
+ "test_sub_3": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 60.025085,
+  "any_theory": "UNKNOWN"
+ },
+ "test_sub_4": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.246195,
+  "any_theory": "THEOREM"
+ },
+ "test_sub_5": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.253343,
+  "any_theory": "THEOREM"
+ },
+ "test_sub_6": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.248514,
+  "any_theory": "THEOREM"
+ },
+ "test_sub_8": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.259366,
+  "any_theory": "THEOREM"
+ },
+ "test_sub_9": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.268619,
+  "any_theory": "THEOREM"
+ },
+ "test_time_overflow": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.907521,
+  "any_theory": "THEOREM"
+ },
+ "test_trap_calc_2": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.241452,
+  "any_theory": "THEOREM"
+ },
+ "test_trap_calc_3": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.279565,
+  "any_theory": "THEOREM"
+ },
+ "test_trap_calc_4": {
+  "T1": null,
+  "T3": "UNKNOWN",
+  "T3_s": 59.999851,
+  "any_theory": "UNKNOWN"
+ },
+ "test_trap_wk": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 55.057568,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_2024_jul4": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.900611,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_2025_jul4": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.690224,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_2026_jul4": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.784225,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_2027_jul4": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.774704,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_2028_jul4": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.780507,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_2029_jul4": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.874157,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_2030_dec31": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.873574,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_2030_jul4": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.868694,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_2031_jul4": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.679775,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_2032_jul4": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.766185,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_2033_jul4": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.773512,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_aug15_2024": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.871286,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_dec25_2024": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.871837,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_dec31_2024": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.873101,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_feb1_2025": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.061745,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_feb28_2025": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.274883,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_feb29_2024": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.277322,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_jan1_2024": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.061486,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_jan1_2025": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.061267,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_jun15_2024": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.677506,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_mar1_2024": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.060764,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_mar1_2025": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.064051,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_oct31_2024": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.898332,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_sept1_2024": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 0.061001,
+  "any_theory": "THEOREM"
+ },
+ "test_wk_year1": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.773021,
+  "any_theory": "THEOREM"
+ },
+ "test_year_back": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.243968,
+  "any_theory": "THEOREM"
+ },
+ "test_zero": {
+  "T1": null,
+  "T3": "THEOREM",
+  "T3_s": 1.264896,
+  "any_theory": "THEOREM"
+ }
+}

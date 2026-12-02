@@ -1,0 +1,7 @@
+;; Converted from pstanica/temporal_vampire ground_200_corrected.tff
+;; tff(test_leap_def_2025, conjecture, ?[D:$int]: (is_days_in_month(2, 2025, D) & D=28)).
+(note test_leap_def_2025)
+(time 60)
+(query
+  (exists (?D) (and (daysInGregorianMonth 2 2025 ?D) (equal ?D 28))))
+(answer yes)

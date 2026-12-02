@@ -1,0 +1,14 @@
+;; Converted from pstanica/temporal_vampire ground_200_corrected.tff
+;; tff(test_sch_last_mon_mar_2, conjecture, ?[D:$int]: (last_weekday_date(monday, 3, 2025, ymd(2025, 3, D)) & D=31 & valid_day(D))).
+(note test_sch_last_mon_mar_2)
+(time 60)
+(query
+  (exists (?D)
+    (and
+      (lastWeekdayOfMonth
+        Monday
+        (MonthFn March (YearFn 2025))
+        (DayFn ?D (MonthFn March (YearFn 2025))))
+      (equal ?D 31)
+      (instance ?D DayOfMonthNumber))))
+(answer yes)

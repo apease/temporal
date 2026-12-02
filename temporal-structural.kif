@@ -1,0 +1,511 @@
+;; ============================================================================
+;; temporal-structural.kif
+;;
+;; Gregorian calendar arithmetic for SUMO -- Tier 1 (structural vocabulary).
+;;
+;; SUO-KIF / SUMO conversion of the stratified TPTP theory of P. Stanica and
+;; A. Pease, "Stratified First-Order Reasoning for Gregorian Calendar
+;; Arithmetic" (https://github.com/pstanica/temporal_vampire), file
+;; theories/sound_tiers/T1_structural.tff.
+;;
+;; Load after Merge.kif and Mid-level-ontology.kif.  Later tiers:
+;;   temporal-core.kif          Tier 2 core   (T2_core_no_accel.tff)
+;;   temporal-accelerators.kif  Tier 2 full   (T2_full_sound.tff)
+;;   temporal-anchors.kif       Tier 3        (T3_validated_anchors.tff)
+;;
+;; Representation (see README.md for the full mapping):
+;;   * A calendar date is the SUMO Day class
+;;       (DayFn ?D (MonthFn ?MonthClass (YearFn ?Y)))
+;;     e.g. (DayFn 13 (MonthFn February (YearFn 2026))), never a tuple.
+;;   * Day names are SUMO's weekday classes Monday ... Sunday; month names
+;;     are SUMO's month classes January ... December.  Numeric month and
+;;     Zeller codes are related to these classes by explicit relations, so
+;;     every rule can be used in either direction without arithmetic in
+;;     rule heads.
+;;   * Years are positive proleptic Gregorian years, as in the original.
+;;
+;; Arithmetic is restricted to AdditionFn, SubtractionFn, MultiplicationFn
+;; and RemainderFn on Integers (all dividends of RemainderFn are
+;; non-negative), so that every term translates to well-typed TPTP $int
+;; arithmetic that Vampire evaluates directly.  Where the original used
+;; Euclidean integer quotients ($quotient_e), an exactly equivalent
+;; division-free form is used; each such identity is checked exhaustively
+;; by scripts/verify_reformulations.py.
+;; ============================================================================
+
+;; ----------------------------------------------------------------------------
+;; Signatures
+;; ----------------------------------------------------------------------------
+
+(subclass GregorianLeapYearNumber PositiveInteger)
+(documentation GregorianLeapYearNumber EnglishWrittenLanguage "The &%Class of
+positive &%Integers that number a leap year of the proleptic Gregorian calendar:
+those evenly divisible by 4 and not by 100, or evenly divisible by 400.  Compare
+&%LeapYear, the &%Class of the corresponding &%Year intervals.")
+(termFormat EnglishWrittenLanguage GregorianLeapYearNumber "Gregorian leap year number")
+
+(subclass DayOfMonthNumber PositiveInteger)
+(documentation DayOfMonthNumber EnglishWrittenLanguage "The &%Class of
+&%PositiveIntegers from 1 through 31, i.e. the numbers that can label a day of
+some calendar &%Month.")
+(termFormat EnglishWrittenLanguage DayOfMonthNumber "day of month number")
+
+(instance gregorianMonthNumber BinaryPredicate)
+(domainSubclass gregorianMonthNumber 1 Month)
+(domain gregorianMonthNumber 2 Integer)
+(documentation gregorianMonthNumber EnglishWrittenLanguage "(&%gregorianMonthNumber
+?MONTH ?N) means that the &%Month class ?MONTH (e.g. &%March) is month number ?N
+(1 through 12) of the Gregorian calendar year.")
+(termFormat EnglishWrittenLanguage gregorianMonthNumber "Gregorian month number")
+(format EnglishWrittenLanguage gregorianMonthNumber "%1 is month number %2 of the Gregorian year")
+
+(instance zellerWeekdayCode BinaryPredicate)
+(domain zellerWeekdayCode 1 Integer)
+(domainSubclass zellerWeekdayCode 2 Day)
+(documentation zellerWeekdayCode EnglishWrittenLanguage "(&%zellerWeekdayCode ?CODE
+?WEEKDAY) means that ?CODE is the value of Zeller's congruence for days of the
+weekday class ?WEEKDAY: 0 for &%Saturday, 1 for &%Sunday, ..., 6 for &%Friday.
+See also &%weekdayZellerCode, the same table read from weekday to code.")
+(termFormat EnglishWrittenLanguage zellerWeekdayCode "Zeller weekday code")
+(format EnglishWrittenLanguage zellerWeekdayCode "Zeller code %1 denotes %2")
+
+(instance weekdayZellerCode BinaryPredicate)
+(domainSubclass weekdayZellerCode 1 Day)
+(domain weekdayZellerCode 2 Integer)
+(documentation weekdayZellerCode EnglishWrittenLanguage "(&%weekdayZellerCode
+?WEEKDAY ?CODE) means that the weekday class ?WEEKDAY has Zeller code ?CODE.  It
+is the converse of &%zellerWeekdayCode.")
+(termFormat EnglishWrittenLanguage weekdayZellerCode "weekday Zeller code")
+(format EnglishWrittenLanguage weekdayZellerCode "%1 has Zeller code %2")
+
+(instance daysInGregorianMonth TernaryPredicate)
+(domain daysInGregorianMonth 1 Integer)
+(domain daysInGregorianMonth 2 Integer)
+(domain daysInGregorianMonth 3 Integer)
+(documentation daysInGregorianMonth EnglishWrittenLanguage "(&%daysInGregorianMonth
+?M ?Y ?L) means that month number ?M of Gregorian year number ?Y has ?L days.")
+(termFormat EnglishWrittenLanguage daysInGregorianMonth "days in Gregorian month")
+(format EnglishWrittenLanguage daysInGregorianMonth "month %1 of year %2 has %3 days")
+
+(instance daysInGregorianYear BinaryPredicate)
+(domain daysInGregorianYear 1 Integer)
+(domain daysInGregorianYear 2 Integer)
+(documentation daysInGregorianYear EnglishWrittenLanguage "(&%daysInGregorianYear
+?Y ?L) means that positive Gregorian year number ?Y has ?L days (365 or 366).")
+(termFormat EnglishWrittenLanguage daysInGregorianYear "days in Gregorian year")
+(format EnglishWrittenLanguage daysInGregorianYear "year %1 has %2 days")
+
+(instance validGregorianDate TernaryPredicate)
+(domain validGregorianDate 1 Integer)
+(domain validGregorianDate 2 Integer)
+(domain validGregorianDate 3 Integer)
+(documentation validGregorianDate EnglishWrittenLanguage "(&%validGregorianDate ?Y
+?M ?D) means that year ?Y is positive, ?M is a month number, and ?D is a day
+number within month ?M of year ?Y, i.e. (&%DayFn ?D (&%MonthFn ?MONTH (&%YearFn
+?Y))) names an actual calendar day when ?MONTH is month number ?M.")
+(termFormat EnglishWrittenLanguage validGregorianDate "valid Gregorian date")
+(format EnglishWrittenLanguage validGregorianDate "%1-%2-%3 is a valid Gregorian date")
+
+(instance zellerCongruence QuaternaryPredicate)
+(domain zellerCongruence 1 Integer)
+(domain zellerCongruence 2 Integer)
+(domain zellerCongruence 3 Integer)
+(domain zellerCongruence 4 Integer)
+(documentation zellerCongruence EnglishWrittenLanguage "(&%zellerCongruence ?ZY ?ZM
+?D ?H) means that ?H = (?D + floor(13(?ZM+1)/5) + K + floor(K/4) + floor(J/4) -
+2J) mod 7, where K = ?ZY mod 100 and J = floor(?ZY/100): Zeller's congruence for
+day ?D of the shifted month ?ZM (3 through 14) of the shifted year ?ZY.  January
+and February are months 13 and 14 of the preceding year.")
+(termFormat EnglishWrittenLanguage zellerCongruence "Zeller congruence")
+
+(instance dayOfWeek BinaryPredicate)
+(domainSubclass dayOfWeek 1 Day)
+(domainSubclass dayOfWeek 2 Day)
+(documentation dayOfWeek EnglishWrittenLanguage "(&%dayOfWeek ?DAY ?WEEKDAY) means
+that the calendar day ?DAY, a class such as (&%DayFn 13 (&%MonthFn &%February
+(&%YearFn 2026))), falls on the weekday class ?WEEKDAY, one of &%Monday through
+&%Sunday.  Every instance of ?DAY is then an instance of ?WEEKDAY.")
+(termFormat EnglishWrittenLanguage dayOfWeek "day of week")
+(format EnglishWrittenLanguage dayOfWeek "%1 is a %2")
+
+;; ----------------------------------------------------------------------------
+;; Month and weekday tables
+;; ----------------------------------------------------------------------------
+
+(gregorianMonthNumber January 1)
+(gregorianMonthNumber February 2)
+(gregorianMonthNumber March 3)
+(gregorianMonthNumber April 4)
+(gregorianMonthNumber May 5)
+(gregorianMonthNumber June 6)
+(gregorianMonthNumber July 7)
+(gregorianMonthNumber August 8)
+(gregorianMonthNumber September 9)
+(gregorianMonthNumber October 10)
+(gregorianMonthNumber November 11)
+(gregorianMonthNumber December 12)
+
+(=>
+  (and
+    (gregorianMonthNumber ?MONTH ?N1)
+    (gregorianMonthNumber ?MONTH ?N2))
+  (equal ?N1 ?N2))
+
+(=>
+  (and
+    (gregorianMonthNumber ?MONTH1 ?N)
+    (gregorianMonthNumber ?MONTH2 ?N))
+  (equal ?MONTH1 ?MONTH2))
+
+;; Weekday code used by the Gregorian form of Zeller's congruence
+;; (map_iso / map_name_to_int in the original).
+(zellerWeekdayCode 0 Saturday)
+(zellerWeekdayCode 1 Sunday)
+(zellerWeekdayCode 2 Monday)
+(zellerWeekdayCode 3 Tuesday)
+(zellerWeekdayCode 4 Wednesday)
+(zellerWeekdayCode 5 Thursday)
+(zellerWeekdayCode 6 Friday)
+
+(weekdayZellerCode Saturday 0)
+(weekdayZellerCode Sunday 1)
+(weekdayZellerCode Monday 2)
+(weekdayZellerCode Tuesday 3)
+(weekdayZellerCode Wednesday 4)
+(weekdayZellerCode Thursday 5)
+(weekdayZellerCode Friday 6)
+
+;; The two tables are functional.  Together with the facts above they also
+;; entail that the seven weekday classes are pairwise distinct (the original's
+;; $distinct axiom).
+(=>
+  (and
+    (zellerWeekdayCode ?CODE ?WEEKDAY1)
+    (zellerWeekdayCode ?CODE ?WEEKDAY2))
+  (equal ?WEEKDAY1 ?WEEKDAY2))
+
+(=>
+  (and
+    (weekdayZellerCode ?WEEKDAY ?CODE1)
+    (weekdayZellerCode ?WEEKDAY ?CODE2))
+  (equal ?CODE1 ?CODE2))
+
+;; ----------------------------------------------------------------------------
+;; Leap years, month lengths, year lengths, valid dates
+;;
+;; Writing convention (applies to all files of this theory).  Every
+;; biconditional of the original is stated as two implications.  Integer
+;; comparisons in antecedents are non-strict (lessThanOrEqualTo,
+;; greaterThanOrEqualTo) and comparisons in consequents are strict (lessThan,
+;; greaterThan); over the integers x > c and x >= c+1 are the same statement.
+;; Antecedents never equate two arithmetic terms; such a condition is written
+;; as a pair of non-strict comparisons.  These choices do not change the
+;; meaning of any axiom, but they let a saturation prover with its default
+;; literal selection evaluate the arithmetic once the arguments are known.
+;; ----------------------------------------------------------------------------
+
+;; Year length (year_length_def).  A positive year has 366 days iff it is
+;; divisible by 4 and not by 100, or divisible by 400.  For ?Y >= 1 every
+;; remainder below is non-negative, so (RemainderFn ?Y N) <= 0 says that N
+;; divides ?Y and (RemainderFn ?Y N) >= 1 says that it does not.
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (lessThanOrEqualTo (RemainderFn ?Y 4) 0)
+    (or
+      (greaterThanOrEqualTo (RemainderFn ?Y 100) 1)
+      (lessThanOrEqualTo (RemainderFn ?Y 400) 0)))
+  (daysInGregorianYear ?Y 366))
+
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (or
+      (greaterThanOrEqualTo (RemainderFn ?Y 4) 1)
+      (and
+        (lessThanOrEqualTo (RemainderFn ?Y 100) 0)
+        (greaterThanOrEqualTo (RemainderFn ?Y 400) 1))))
+  (daysInGregorianYear ?Y 365))
+
+(=>
+  (daysInGregorianYear ?Y ?L)
+  (greaterThan ?Y 0))
+
+(=>
+  (and
+    (daysInGregorianYear ?Y ?L)
+    (lessThanOrEqualTo (RemainderFn ?Y 4) 0)
+    (or
+      (greaterThanOrEqualTo (RemainderFn ?Y 100) 1)
+      (lessThanOrEqualTo (RemainderFn ?Y 400) 0)))
+  (equal ?L 366))
+
+(=>
+  (and
+    (daysInGregorianYear ?Y ?L)
+    (or
+      (greaterThanOrEqualTo (RemainderFn ?Y 4) 1)
+      (and
+        (lessThanOrEqualTo (RemainderFn ?Y 100) 0)
+        (greaterThanOrEqualTo (RemainderFn ?Y 400) 1))))
+  (equal ?L 365))
+
+;; Leap years (leap_year_def): the positive years with 366 days.
+(=>
+  (daysInGregorianYear ?Y 366)
+  (instance ?Y GregorianLeapYearNumber))
+
+(=>
+  (instance ?Y GregorianLeapYearNumber)
+  (daysInGregorianYear ?Y 366))
+
+;; Month lengths are exact, as in the original (month_1_def ... month_12_def).
+;; The year is irrelevant except for February.
+(<=> (daysInGregorianMonth 1 ?Y ?L) (equal ?L 31))
+(<=> (daysInGregorianMonth 3 ?Y ?L) (equal ?L 31))
+(<=> (daysInGregorianMonth 4 ?Y ?L) (equal ?L 30))
+(<=> (daysInGregorianMonth 5 ?Y ?L) (equal ?L 31))
+(<=> (daysInGregorianMonth 6 ?Y ?L) (equal ?L 30))
+(<=> (daysInGregorianMonth 7 ?Y ?L) (equal ?L 31))
+(<=> (daysInGregorianMonth 8 ?Y ?L) (equal ?L 31))
+(<=> (daysInGregorianMonth 9 ?Y ?L) (equal ?L 30))
+(<=> (daysInGregorianMonth 10 ?Y ?L) (equal ?L 31))
+(<=> (daysInGregorianMonth 11 ?Y ?L) (equal ?L 30))
+(<=> (daysInGregorianMonth 12 ?Y ?L) (equal ?L 31))
+
+;; February (month_2_def): 29 days in a leap year, otherwise 28.  As in the
+;; original, a non-positive year is not a leap year.
+(=>
+  (and
+    (daysInGregorianYear ?Y 366)
+    (equal ?L 29))
+  (daysInGregorianMonth 2 ?Y ?L))
+
+(=>
+  (and
+    (daysInGregorianYear ?Y 365)
+    (equal ?L 28))
+  (daysInGregorianMonth 2 ?Y ?L))
+
+(=>
+  (and
+    (lessThanOrEqualTo ?Y 0)
+    (equal ?L 28))
+  (daysInGregorianMonth 2 ?Y ?L))
+
+(=>
+  (and
+    (daysInGregorianMonth 2 ?Y ?L)
+    (daysInGregorianYear ?Y 366))
+  (equal ?L 29))
+
+(=>
+  (and
+    (daysInGregorianMonth 2 ?Y ?L)
+    (daysInGregorianYear ?Y 365))
+  (equal ?L 28))
+
+(=>
+  (and
+    (daysInGregorianMonth 2 ?Y ?L)
+    (lessThanOrEqualTo ?Y 0))
+  (equal ?L 28))
+
+;; Months are numbered 1 through 12 (month_domain).
+(=>
+  (daysInGregorianMonth ?M ?Y ?L)
+  (and
+    (greaterThan ?M 0)
+    (lessThan ?M 13)))
+
+;; valid_date_def.  Month lengths exist and are unique for months 1..12, so
+;; the original's existential "some length ?L of month ?M" is stated as
+;; "?M is a month number, and ?D is within the length of month ?M".
+(=>
+  (and
+    (greaterThanOrEqualTo ?Y 1)
+    (daysInGregorianMonth ?M ?Y ?L)
+    (greaterThanOrEqualTo ?D 1)
+    (lessThanOrEqualTo ?D ?L))
+  (validGregorianDate ?Y ?M ?D))
+
+(=>
+  (validGregorianDate ?Y ?M ?D)
+  (and
+    (greaterThan ?Y 0)
+    (greaterThan ?M 0)
+    (lessThan ?M 13)
+    (greaterThan ?D 0)))
+
+(=>
+  (and
+    (validGregorianDate ?Y ?M ?D)
+    (daysInGregorianMonth ?M ?Y ?L))
+  (lessThan ?D (AdditionFn ?L 1)))
+
+;; valid_day_def.
+(=>
+  (and
+    (greaterThanOrEqualTo ?D 1)
+    (lessThanOrEqualTo ?D 31))
+  (instance ?D DayOfMonthNumber))
+
+(=>
+  (instance ?D DayOfMonthNumber)
+  (and
+    (greaterThan ?D 0)
+    (lessThan ?D 32)))
+
+;; Distinct valid dates denote distinct calendar days (ymd_injective).
+(=>
+  (and
+    (validGregorianDate ?Y1 ?M1 ?D1)
+    (validGregorianDate ?Y2 ?M2 ?D2)
+    (gregorianMonthNumber ?MONTH1 ?M1)
+    (gregorianMonthNumber ?MONTH2 ?M2)
+    (equal
+      (DayFn ?D1 (MonthFn ?MONTH1 (YearFn ?Y1)))
+      (DayFn ?D2 (MonthFn ?MONTH2 (YearFn ?Y2)))))
+  (and
+    (equal ?Y1 ?Y2)
+    (equal ?M1 ?M2)
+    (equal ?D1 ?D2)))
+
+;; ----------------------------------------------------------------------------
+;; Day of the week (Zeller's congruence)
+;; ----------------------------------------------------------------------------
+
+;; Zeller's congruence for a non-negative shifted year ?ZY, shifted month ?ZM
+;; in 3..14 and a day ?D >= 1.  The original computes H = T2 mod 7 with
+;; T2 = D + floor(13(ZM+1)/5) + K + floor(K/4) + floor(J/4) - 2J,
+;; K = ZY mod 100, J = floor(ZY/100).  Every quotient there is an exact
+;; division of a non-negative integer, and modulo 7 exact division by 5, 4,
+;; 400 and 100 is multiplication by their inverses 3, 2, 1 and 4.  The sum
+;; below is therefore congruent to T2 modulo 7 and is non-negative; -2J is
+;; replaced by its equivalent +5J = 6(ZY-K) (mod 7).  The intermediate
+;; integers ?A and ?S name the terms whose remainders are taken.
+(=>
+  (and
+    (greaterThanOrEqualTo ?ZY 0)
+    (greaterThanOrEqualTo ?ZM 3)
+    (lessThanOrEqualTo ?ZM 14)
+    (greaterThanOrEqualTo ?D 1)
+    (equal ?A (MultiplicationFn 13 (AdditionFn ?ZM 1)))
+    (equal ?S
+      (AdditionFn ?D
+        (AdditionFn
+          (MultiplicationFn 3 (SubtractionFn ?A (RemainderFn ?A 5)))
+          (AdditionFn
+            (RemainderFn ?ZY 100)
+            (AdditionFn
+              (MultiplicationFn 2
+                (SubtractionFn
+                  (RemainderFn ?ZY 100)
+                  (RemainderFn (RemainderFn ?ZY 100) 4)))
+              (AdditionFn
+                (SubtractionFn ?ZY (RemainderFn ?ZY 400))
+                (MultiplicationFn 6
+                  (SubtractionFn ?ZY (RemainderFn ?ZY 100))))))))))
+  (zellerCongruence ?ZY ?ZM ?D (RemainderFn ?S 7)))
+
+;; Zeller, January and February: months 13 and 14 of the previous year.  The
+;; weekday is the one whose Zeller code equals the congruence value ?H (the
+;; code table is consulted with plain variables and the value compared).
+(=>
+  (and
+    (validGregorianDate ?Y ?M ?D)
+    (gregorianMonthNumber ?MONTH ?M)
+    (lessThanOrEqualTo ?M 2)
+    (equal ?ZY (SubtractionFn ?Y 1))
+    (equal ?ZM (AdditionFn ?M 12))
+    (zellerCongruence ?ZY ?ZM ?D ?H)
+    (weekdayZellerCode ?WEEKDAY ?CODE)
+    (lessThanOrEqualTo ?H ?CODE)
+    (greaterThanOrEqualTo ?H ?CODE))
+  (dayOfWeek (DayFn ?D (MonthFn ?MONTH (YearFn ?Y))) ?WEEKDAY))
+
+;; Zeller, March through December.
+(=>
+  (and
+    (validGregorianDate ?Y ?M ?D)
+    (gregorianMonthNumber ?MONTH ?M)
+    (greaterThanOrEqualTo ?M 3)
+    (zellerCongruence ?Y ?M ?D ?H)
+    (weekdayZellerCode ?WEEKDAY ?CODE)
+    (lessThanOrEqualTo ?H ?CODE)
+    (greaterThanOrEqualTo ?H ?CODE))
+  (dayOfWeek (DayFn ?D (MonthFn ?MONTH (YearFn ?Y))) ?WEEKDAY))
+
+;; A calendar day falls on at most one weekday (weekday_functional).
+(=>
+  (and
+    (dayOfWeek ?DAY ?WEEKDAY1)
+    (dayOfWeek ?DAY ?WEEKDAY2))
+  (equal ?WEEKDAY1 ?WEEKDAY2))
+
+;; ----------------------------------------------------------------------------
+;; Bridges to SUMO's calendar classes
+;; ----------------------------------------------------------------------------
+
+;; Every instance of a day that falls on a weekday is an instance of that
+;; weekday class, e.g. every 13 February 2026 is a Friday.
+(=>
+  (dayOfWeek ?DAY ?WEEKDAY)
+  (subclass ?DAY ?WEEKDAY))
+
+;; Gregorian leap year numbers classify SUMO's Year intervals.
+(=>
+  (and
+    (instance ?Y GregorianLeapYearNumber)
+    (instance ?YEAR (YearFn ?Y)))
+  (instance ?YEAR LeapYear))
+
+(=>
+  (and
+    (daysInGregorianYear ?Y 365)
+    (instance ?YEAR (YearFn ?Y)))
+  (not (instance ?YEAR LeapYear)))
+
+;; ----------------------------------------------------------------------------
+;; Related concepts
+;;
+;; &%relatedInternalConcept is an &%EquivalenceRelation in Merge.kif.  Each
+;; statement below records that the first concept is defined in terms of the
+;; second.  Relevance-filtering provers (SInE, as used by Sigma-rs) select
+;; facts of a transitive relation through their first argument, so a query
+;; about a concept of this module brings in exactly the definitions it
+;; depends on.
+;; ----------------------------------------------------------------------------
+
+(relatedInternalConcept validGregorianDate daysInGregorianMonth)
+(relatedInternalConcept daysInGregorianMonth daysInGregorianYear)
+(relatedInternalConcept GregorianLeapYearNumber daysInGregorianYear)
+(relatedInternalConcept GregorianLeapYearNumber LeapYear)
+(relatedInternalConcept LeapYear GregorianLeapYearNumber)
+(relatedInternalConcept dayOfWeek validGregorianDate)
+(relatedInternalConcept dayOfWeek gregorianMonthNumber)
+(relatedInternalConcept dayOfWeek zellerCongruence)
+(relatedInternalConcept dayOfWeek weekdayZellerCode)
+(relatedInternalConcept weekdayZellerCode zellerWeekdayCode)
+(relatedInternalConcept zellerWeekdayCode weekdayZellerCode)
+
+(relatedInternalConcept gregorianMonthNumber January)
+(relatedInternalConcept gregorianMonthNumber February)
+(relatedInternalConcept gregorianMonthNumber March)
+(relatedInternalConcept gregorianMonthNumber April)
+(relatedInternalConcept gregorianMonthNumber May)
+(relatedInternalConcept gregorianMonthNumber June)
+(relatedInternalConcept gregorianMonthNumber July)
+(relatedInternalConcept gregorianMonthNumber August)
+(relatedInternalConcept gregorianMonthNumber September)
+(relatedInternalConcept gregorianMonthNumber October)
+(relatedInternalConcept gregorianMonthNumber November)
+(relatedInternalConcept gregorianMonthNumber December)
+
+(relatedInternalConcept weekdayZellerCode Monday)
+(relatedInternalConcept weekdayZellerCode Tuesday)
+(relatedInternalConcept weekdayZellerCode Wednesday)
+(relatedInternalConcept weekdayZellerCode Thursday)
+(relatedInternalConcept weekdayZellerCode Friday)
+(relatedInternalConcept weekdayZellerCode Saturday)
+(relatedInternalConcept weekdayZellerCode Sunday)
