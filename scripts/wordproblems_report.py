@@ -37,11 +37,11 @@ NOTES = {
               "one direction, with no rule for a time of day in another zone; it has no "
               "mapping from a city to its time zone and no daylight saving time."),
     "WP081": ("missing", "As WP021: no usable time-zone arithmetic in SUMO."),
-    "WP037": ("other", "Refuted by its axioms alone: with this problem's facts SInE "
-              "selects Merge.kif's StreetAddressFn axioms, which are inconsistent "
-              "(a total function whose value is required to be a StreetAddress that "
-              "cannot exist for every argument). The pace (26.2 x 8.5) is also real "
-              "arithmetic, as in WP002."),
+    "WP037": ("missing", "The race time is distance x pace (26.2 x 8.5), real "
+              "arithmetic, as in WP002. With an older Mid-level-ontology.kif the "
+              "problem is refuted by its axioms alone, through the unguarded "
+              "StreetAddressFn axioms (now fixed in SUMO); its full and assisted "
+              "results are from a run with the fixed SUMO."),
     "WP038": ("slow", "Distance / speed is stated without division "
               "(V x M = 60 x L), as the theory avoids DivisionFn."),
     "WP039": ("formalization", "Formalized only as 'October 2027 has a fifth Friday'. "
@@ -182,10 +182,11 @@ WORKAROUNDS = """## Defects found, and the workarounds used
   So any problem with two consecutive days was refuted by its axioms alone.  The
   bridge now requires the days to be at least two apart.
 
-### In SUMO (Merge.kif), worked around in a patched copy
+### In SUMO (fixed)
 
-`scripts/run_wordproblems.sh` builds the knowledge base from a copy of
-Merge.kif with these axioms corrected:
+These defects are fixed in SUMO itself (ontologyportal/sumo).  For an older
+Merge.kif, `scripts/run_wordproblems.sh` builds the knowledge base from a copy
+with fixes 1 to 3 applied; it skips any fix the Merge.kif already has.
 
 1. **`beforeOrEqual`.**  The axiom
    `(=> (or (before ?P1 ?P2) (equal ?P1 ?P2)) (beforeOrEqual ?P1 ?P2))` gets
@@ -202,13 +203,13 @@ Merge.kif with these axioms corrected:
    meeting.  The `YearFn` and `DayFn` axioms now apply only two or more apart,
    and the `MonthFn` successor axiom concludes `meetsTemporally`.  Before this
    fix, Vampire's portfolio refuted 24 of the problems other than WP037
-   from their axioms alone.  This one is now fixed in SUMO's own Merge.kif
-   (ontologyportal/sumo); the runner leaves a Merge.kif that has the fix
-   as it is.
-
-Not worked around: Merge.kif's `StreetAddressFn` axioms, which refute WP037.
-Patches 1 and 2 and the `StreetAddressFn` axioms remain to be fixed in SUMO
-itself.
+   from their axioms alone.
+4. **`StreetAddressFn`** (Mid-level-ontology.kif).  Its two axioms had no
+   domain guards.  The function is total, so the first made every object a
+   `postContactSite`, and so a `PostalPlace` and an `Artifact`; that
+   refuted WP037, whose runner is an `Organism`.  The axioms now state the
+   function's domains.  This one is not in the runner; WP037's full and
+   assisted results come from a run with the fixed SUMO.
 
 ### In Sigma-rs 2.4.1 (see `bugreports/README.md`)
 
@@ -311,8 +312,10 @@ Status: `T Ns` proved in N seconds, `-` time limit, `H` hung (killed),
     out.append("")
     out.append("""## Recommendations
 
-* **Fix the remaining Merge.kif inconsistencies** (`TimeIntervalFn` of equal
-  points; `StreetAddressFn`; the `beforeOrEqual` guards).  Each one lets a prover refute any problem that selects it.
+* **Look for more axioms like SUMO fixes 1 and 4.**  An implication whose
+  variables are guarded only through a function's or a disjunction's domains
+  gets no guard from Sigma-rs, and over a total function it can refute any
+  problem that selects it.
 * **Sigma-rs:**
   * keep a top-level `forall` in a conjecture (defect 4);
   * add domain guards to implications with a disjunctive antecedent (defect 5);

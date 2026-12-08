@@ -69,9 +69,9 @@ Outcome of each full problem:
 |---|---|
 | Proved | 12: 015, 020, 026, 042, 043, 053, 055, 057, 059, 061, 080, 098 |
 | Formalization wrong or partial (too hard to fix) | 5: 039, 045, 056, 087, 088 |
-| Information missing from SUMO or the temporal theory | 3: 002, 021, 081 |
+| Information missing from SUMO or the temporal theory | 4: 002, 021, 037, 081 |
 | Proving takes too long | 79: 001, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 016, 017, 018, 019, 022, 023, 024, 025, 027, 028, 029, 030, 031, 032, 033, 034, 035, 036, 038, 040, 041, 044, 046, 047, 048, 049, 050, 051, 052, 054, 058, 060, 062, 063, 064, 065, 066, 067, 068, 069, 070, 071, 072, 073, 074, 075, 076, 077, 078, 079, 082, 083, 084, 085, 086, 089, 090, 091, 092, 093, 094, 095, 096, 097, 099, 100 |
-| Other | 1: 037 |
+| Other | 0:  |
 
 Of the 79 problems that take too long:
 
@@ -98,10 +98,11 @@ an unformalized rule).
   So any problem with two consecutive days was refuted by its axioms alone.  The
   bridge now requires the days to be at least two apart.
 
-### In SUMO (Merge.kif), worked around in a patched copy
+### In SUMO (fixed)
 
-`scripts/run_wordproblems.sh` builds the knowledge base from a copy of
-Merge.kif with these axioms corrected:
+These defects are fixed in SUMO itself (ontologyportal/sumo).  For an older
+Merge.kif, `scripts/run_wordproblems.sh` builds the knowledge base from a copy
+with fixes 1 to 3 applied; it skips any fix the Merge.kif already has.
 
 1. **`beforeOrEqual`.**  The axiom
    `(=> (or (before ?P1 ?P2) (equal ?P1 ?P2)) (beforeOrEqual ?P1 ?P2))` gets
@@ -118,13 +119,13 @@ Merge.kif with these axioms corrected:
    meeting.  The `YearFn` and `DayFn` axioms now apply only two or more apart,
    and the `MonthFn` successor axiom concludes `meetsTemporally`.  Before this
    fix, Vampire's portfolio refuted 24 of the problems other than WP037
-   from their axioms alone.  This one is now fixed in SUMO's own Merge.kif
-   (ontologyportal/sumo); the runner leaves a Merge.kif that has the fix
-   as it is.
-
-Not worked around: Merge.kif's `StreetAddressFn` axioms, which refute WP037.
-Patches 1 and 2 and the `StreetAddressFn` axioms remain to be fixed in SUMO
-itself.
+   from their axioms alone.
+4. **`StreetAddressFn`** (Mid-level-ontology.kif).  Its two axioms had no
+   domain guards.  The function is total, so the first made every object a
+   `postContactSite`, and so a `PostalPlace` and an `Artifact`; that
+   refuted WP037, whose runner is an `Organism`.  The axioms now state the
+   function's domains.  This one is not in the runner; WP037's full and
+   assisted results come from a run with the fixed SUMO.
 
 ### In Sigma-rs 2.4.1 (see `bugreports/README.md`)
 
@@ -193,7 +194,7 @@ Status: `T Ns` proved in N seconds, `-` time limit, `H` hung (killed),
 | WP034 fourth_pill | 7:00 AM the next day | - | - | H | T 17s | T 9s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
 | WP035 sixth_club_meeting | Tuesday, March 16, 2027 | - | - | H | - | - | H | - | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
 | WP036 vacation_last_day | Monday, July 26, 2027 | - | - | H | - | - | H | - | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP037 marathon_finish | about 10:42:42 AM (she finishes during the minute 10:42) | U | U | H | T 2s | T 3s | H | U | U | Other | Refuted by its axioms alone: with this problem's facts SInE selects Merge.kif's StreetAddressFn axioms, which are inconsistent (a total function whose value is required to be a StreetAddress that cannot exist for every argument). The pace (26.2 x 8.5) is also real arithmetic, as in WP002. |
+| WP037 marathon_finish | about 10:42:42 AM (she finishes during the minute 10:42) | - | - | H | T 2s | T 3s | H | - | - | Information missing from SUMO or the temporal theory | The race time is distance x pace (26.2 x 8.5), real arithmetic, as in WP002. With an older Mid-level-ontology.kif the problem is refuted by its axioms alone, through the unguarded StreetAddressFn axioms (now fixed in SUMO); its full and assisted results are from a run with the fixed SUMO. |
 | WP038 drive_arrival | 4:50 PM | - | - | H | T 3s | T 3s | H | - | - | Proving takes too long | Distance / speed is stated without division (V x M = 60 x L), as the theory avoids DivisionFn. |
 | WP039 fridays_october_2027 | 5 (a month has at most five of any weekday, and October 2027 has a fifth Friday, October 29) | - | - | H | - | - | H | T 2s | T 2s | Formalization wrong or partial (too hard to fix) | Formalized only as 'October 2027 has a fifth Friday'. 'How many' needs the count itself, which SUMO cannot express without a cardinality of a class of days (CardinalityFn over a set the prover would have to enumerate). |
 | WP040 friday_13ths_2027 | August only | - | - | H | - | - | H | - | - | Proving takes too long | The answer 'August only' needs 12 weekday computations, 11 of them negative (the 13th is not a Friday). |
@@ -260,8 +261,10 @@ Status: `T Ns` proved in N seconds, `-` time limit, `H` hung (killed),
 
 ## Recommendations
 
-* **Fix the remaining Merge.kif inconsistencies** (`TimeIntervalFn` of equal
-  points; `StreetAddressFn`; the `beforeOrEqual` guards).  Each one lets a prover refute any problem that selects it.
+* **Look for more axioms like SUMO fixes 1 and 4.**  An implication whose
+  variables are guarded only through a function's or a disjunction's domains
+  gets no guard from Sigma-rs, and over a total function it can refute any
+  problem that selects it.
 * **Sigma-rs:**
   * keep a top-level `forall` in a conjecture (defect 4);
   * add domain guards to implications with a disjunctive antecedent (defect 5);

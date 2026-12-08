@@ -192,9 +192,10 @@ reason for each failure.
 The word problems found one error in this theory, now fixed.  The bridge to
 `earlier` made a day `earlier` than the next day.  In SUMO, `earlier` excludes
 `meetsTemporally`, so the bridge now requires the days to be two or more
-apart.  Merge.kif had the same error for years, months and days.  It is now
-fixed in SUMO, and `run_wordproblems.sh` corrects it in its own copy of an
-older Merge.kif.
+apart.  They also found four defects in SUMO, now fixed there: the same
+error for years, months and days, two axioms of Merge.kif and one of
+Mid-level-ontology.kif that refuted problems by themselves.  For an older
+Merge.kif, `run_wordproblems.sh` corrects its copy.
 
 ## Publishing
 

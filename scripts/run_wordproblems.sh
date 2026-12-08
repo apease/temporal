@@ -27,7 +27,8 @@
 # time limit leaves its LMDB reader slot taken, and after about 126 such runs
 # every later one fails with MDB_READERS_FULL.
 #
-# The workarounds, all explained in wordproblems-report.md:
+# The workarounds, all explained in wordproblems-report.md.  The Merge.kif fixes
+# are in current SUMO; they are applied only to an older Merge.kif.
 # * The knowledge base is built from a copy of Merge.kif in which the axiom
 #     (=> (or (before ?POINT1 ?POINT2) (equal ?POINT1 ?POINT2)) (beforeOrEqual ?POINT1 ?POINT2))
 #   has its TimePoint guards written out.  Sigma-rs 2.4.1 does not add them to
@@ -41,8 +42,8 @@
 #   (a gap between them) are limited to ones that are not consecutive:
 #   Merge.kif also says consecutive ones meet, and an interval cannot both meet
 #   and be earlier than another, so any problem with two consecutive days
-#   was refuted by its axioms alone.  (Fixed in SUMO's Merge.kif.)
-#   A patch whose fix the Merge.kif already has is skipped.
+#   was refuted by its axioms alone.
+#   A fix the Merge.kif already has is skipped.
 # * SIGMA_PINNED_OWNERSHIP_DISABLE=1, without which Sigma-rs's SInE leaves out
 #   the clock-arithmetic rules (minuteOfDayDecomposition, hourBeginsAtMinute).
 set -u
