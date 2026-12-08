@@ -41,7 +41,8 @@
 #   (a gap between them) are limited to ones that are not consecutive:
 #   Merge.kif also says consecutive ones meet, and an interval cannot both meet
 #   and be earlier than another, so any problem with two consecutive days
-#   was refuted by its axioms alone.
+#   was refuted by its axioms alone.  (Fixed in SUMO's Merge.kif.)
+#   A patch whose fix the Merge.kif already has is skipped.
 # * SIGMA_PINNED_OWNERSHIP_DISABLE=1, without which Sigma-rs's SInE leaves out
 #   the clock-arithmetic rules (minuteOfDayDecomposition, hourBeginsAtMinute).
 set -u
@@ -107,9 +108,10 @@ day_new = """          (YearFn ?Y))))
 for a, b, what in ((old, new, "beforeOrEqual"), (old2, new2, "TimeIntervalFn"),
                    (year_old, year_new, "YearFn earlier"), (month_old, month_new, "MonthFn earlier"),
                    (day_old, day_new, "DayFn earlier")):
-    if text.count(a) != 1:
+    if text.count(a) == 1:
+        text = text.replace(a, b)
+    elif " ".join(b.split()) not in " ".join(text.split()):
         sys.exit("run_wordproblems.sh: the %s axiom was not found in Merge.kif" % what)
-    text = text.replace(a, b)
 open(sys.argv[2], "w").write(text)
 EOF
 [ -f "$work/Merge.kif" ] || exit 1

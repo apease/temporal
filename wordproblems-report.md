@@ -118,10 +118,13 @@ Merge.kif with these axioms corrected:
    meeting.  The `YearFn` and `DayFn` axioms now apply only two or more apart,
    and the `MonthFn` successor axiom concludes `meetsTemporally`.  Before this
    fix, Vampire's portfolio refuted 24 of the problems other than WP037
-   from their axioms alone.
+   from their axioms alone.  This one is now fixed in SUMO's own Merge.kif
+   (ontologyportal/sumo); the runner leaves a Merge.kif that has the fix
+   as it is.
 
 Not worked around: Merge.kif's `StreetAddressFn` axioms, which refute WP037.
-These Merge.kif defects should be fixed in SUMO itself.
+Patches 1 and 2 and the `StreetAddressFn` axioms remain to be fixed in SUMO
+itself.
 
 ### In Sigma-rs 2.4.1 (see `bugreports/README.md`)
 
@@ -257,9 +260,8 @@ Status: `T Ns` proved in N seconds, `-` time limit, `H` hung (killed),
 
 ## Recommendations
 
-* **Fix the Merge.kif inconsistencies** (`earlier` against `meetsTemporally`
-  for years, months and days; `TimeIntervalFn` of equal points;
-  `StreetAddressFn`).  Each one lets a prover refute any problem that selects it.
+* **Fix the remaining Merge.kif inconsistencies** (`TimeIntervalFn` of equal
+  points; `StreetAddressFn`; the `beforeOrEqual` guards).  Each one lets a prover refute any problem that selects it.
 * **Sigma-rs:**
   * keep a top-level `forall` in a conjecture (defect 4);
   * add domain guards to implications with a disjunctive antecedent (defect 5);
