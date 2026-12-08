@@ -1,0 +1,11 @@
+;; The computation that problem WP015 (hundred_days_weekday) rests on, over the
+;; temporal theory alone.  Expected answer: Friday (100 = 14 weeks + 2 days)
+(note WP015_core)
+(category TemporalWordProblemsCore)
+(minLang tff)
+(time 60)
+
+(query
+  (and (weekdayZellerCode Wednesday 4) (weekdayZellerCode Friday (RemainderFn 104 7))))
+
+(answer yes)

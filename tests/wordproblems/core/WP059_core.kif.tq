@@ -1,0 +1,11 @@
+;; The computation that problem WP059 (military_time) rests on, over the
+;; temporal theory alone.  Expected answer: 5:45 PM
+(note WP059_core)
+(category TemporalWordProblemsCore)
+(minLang tff)
+(time 60)
+
+(query
+  (equal (SubtractionFn 17 12) 5))
+
+(answer yes)

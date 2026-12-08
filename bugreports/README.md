@@ -36,3 +36,95 @@ strategy that cannot unify through arithmetic (for example `(radd 3 4)` against
 `(radd ?X (FloorFn (AdditionFn ?X 1)))`).  `scripts/vampire-temporal` keeps
 every argument Sigma-rs passes and replaces only the strategy.  This is not
 a defect, but most arithmetic theories need it.
+
+## 4. A conjecture's top-level `forall` becomes `exists` (2.4.1)
+
+```
+sumo --kb TEMPORAL ask --backend subprocess --lang tff \
+  "(forall (?T ?Y) (=> (and (instance ?T USThanksgivingDay) (during ?T ?Y) (instance ?Y (YearFn 2034))) (instance ?T (DayFn 22 (MonthFn November (YearFn 2034))))))"
+```
+
+answers **Proved**, although the date is wrong (it is November 23).  The TPTP
+conjecture Sigma-rs writes is
+
+```
+tff(query_0, conjecture, ?[X1: $i] : ?[X0: $i] : ((s__instance(X0,s__USThanksgivingDay) & ...) => ...)).
+```
+
+`Conjecture::normalize` (`prover/mod.rs`) keeps the `forall`, but the external
+backends' `intern_conjecture` (`prover/external/mod.rs`) re-ingests the
+normalized conjecture as an inline source.  The sentence cache then runs it
+through `expand_node` (`syntactic/caches/sentences.rs`), which strips a
+top-level `forall` as it does for axioms, and `lower_conjecture` closes the
+now-free variables existentially.  Any universally quantified conditional query
+is then proved by choosing values that falsify its antecedent.  Both the
+subprocess and the embedded backends are affected.  The `quantified_T1` and
+`quantified_T2` tests of this repository are queries of this kind, so their
+"Theorem" results do not show that the theory entails them.  The word problems
+(`tests/wordproblems`) avoid top-level `forall` in their queries.
+
+## 5. Domain guards missing from implications with a disjunctive antecedent (2.4.1)
+
+Merge.kif states
+
+```
+(=> (or (before ?POINT1 ?POINT2) (equal ?POINT1 ?POINT2)) (beforeOrEqual ?POINT1 ?POINT2))
+```
+
+and declares `(domain beforeOrEqual 1 TimePoint)`.  Sigma-rs's guard
+injection (`trans/rewrite/preprocess.rs`, `inject_domain_guards`) adds
+`(instance ?V TimePoint)` guards to other implications, but this one reaches
+TPTP unguarded, as `![X1,X0] : (X0 = X1 => s__beforeOrEqual(X0,X1))`.  As
+`equal` is reflexive, every object is then `beforeOrEqual` itself, hence a
+`TimePoint`, hence a `TimePosition`, hence a `ConstantQuantity`; and with
+`(instance MilesPerHour FunctionQuantity)` and `(disjoint ConstantQuantity
+FunctionQuantity)` the axioms are contradictory.  Every problem whose SInE
+selection includes these few axioms gets `ContradictoryAxioms`.
+`scripts/run_wordproblems.sh` loads a copy of Merge.kif with the guards
+written out.
+
+## 6. Embedded Vampire loops forever on TFF problems (2.4.1, source build at beaf651)
+
+With the TEMPORAL knowledge base, `--backend embedded --lang tff` does not
+return, even for `(subclass Walking Motion)` (with `--lang fof` it is proved
+at once).  The `--timeout` is not enforced.  A backtrace of the busy thread:
+
+```
+#0 Inferences::TautologyDeletionISE::compare(Kernel::Literal*, Kernel::Literal*)
+#1 Inferences::TautologyDeletionISE::sort(Kernel::Literal**, int)
+#2 Inferences::TautologyDeletionISE::simplify(Kernel::Clause*)
+#3 Inferences::CompositeISE::simplify(Kernel::Clause*)
+#4 Saturation::SaturationAlgorithm::doImmediateSimplification(Kernel::Clause*)
+...
+#13 Api::prove(Kernel::Problem*)
+#14 vampire_prove
+#15 vampire_prover::ffi::Problem::unsynce_solve
+```
+
+`TautologyDeletionISE::sort` (vampire-sys/vampire-lib) is a quicksort whose
+precondition is that `compare()` never returns 0 (no duplicate literals).  In a
+release build the `case 0` branch is compiled out (`#if VDEBUG`), so when two
+literals of a clause compare equal the partition loop never advances.
+`compare()` looks only at the predicate number and the argument ids, so two
+literals that differ in something else (or a clause the FFI lowering built with
+a repeated literal that `DuplicateLiteralRemovalISE` did not catch) loop
+forever.  The Vampire time limit is checked only between inference steps, so
+it never fires.  In the word-problem runs the embedded backend proved only
+problems whose selected axioms are pure integer arithmetic (15 of the 100
+`core` tests, and the full problem WP026); on every problem that uses the
+calendar axioms it had to be killed by the wall-clock limit of
+`scripts/run_wordproblems.sh` (status `Hang`).
+
+## 7. LMDB reader slots leak when `sumo` is killed (2.4.1)
+
+A `sumo` process killed while it has the database open (here: by `timeout`,
+because embedded Vampire ignored its time limit) keeps its LMDB reader slot.
+After about 126 such kills every later `sumo` on that database fails at once:
+
+```
+ERROR failed to open DB: [db/error] LMDB error: MDB_READERS_FULL: Environment maxreaders limit reached
+```
+
+LMDB can reclaim the slots of dead processes (`mdb_reader_check`), but
+Sigma-rs does not call it when it opens the environment.
+`scripts/run_wordproblems.sh` gives each run its own copy of the database.

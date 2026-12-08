@@ -1,0 +1,11 @@
+;; The computation that problem WP041 (end_of_february_2027) rests on, over the
+;; temporal theory alone.  Expected answer: Sunday, February 28, 2027
+(note WP041_core)
+(category TemporalWordProblemsCore)
+(minLang tff)
+(time 60)
+
+(query
+  (dayOfWeek (DayFn 28 (MonthFn February (YearFn 2027))) Sunday))
+
+(answer yes)

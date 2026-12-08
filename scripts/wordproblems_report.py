@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""Write wordproblems-report.md from the results of scripts/run_wordproblems.sh.
+
+Usage: scripts/wordproblems_report.py [RESULTS.csv] [REPORT.md]
+       (default: results/wordproblems_results.csv, wordproblems-report.md)
+
+The per-problem reason for a failure is decided from the results (does the
+core computation prove by itself? does the problem prove with the computation
+asserted?) unless NOTES below gives it for that problem.
+"""
+import csv
+import sys
+from collections import Counter, defaultdict
+
+sys.path.insert(0, __file__.rsplit("/", 1)[0])
+from wordproblems_data import PROBLEMS as _PROBLEMS  # noqa: E402
+
+PROBLEMS = sorted(_PROBLEMS, key=lambda p: p["id"])
+
+CATEGORY = {
+    "proved": "Proved",
+    "formalization": "Formalization wrong or partial (too hard to fix)",
+    "missing": "Information missing from SUMO or the temporal theory",
+    "slow": "Proving takes too long",
+    "other": "Other",
+}
+
+# id -> (category, note).  The category applies when the full problem is not
+# proved; the note is shown either way.
+NOTES = {
+    "WP002": ("missing", "The walking time is distance / speed (5 / 2.3 h). SUMO has no "
+              "rule relating SpeedFn, a path's length and a duration, so the problem "
+              "states one; it needs real division and CeilingFn, which Sigma-rs leaves "
+              "as reals, and the prover cannot connect a real to the integer clock "
+              "arithmetic."),
+    "WP021": ("missing", "Merge.kif relates RelativeTimeFn only for a few zone pairs, in "
+              "one direction, with no rule for a time of day in another zone; it has no "
+              "mapping from a city to its time zone and no daylight saving time."),
+    "WP081": ("missing", "As WP021: no usable time-zone arithmetic in SUMO."),
+    "WP037": ("other", "Refuted by its axioms alone: with this problem's facts SInE "
+              "selects Merge.kif's StreetAddressFn axioms, which are inconsistent "
+              "(a total function whose value is required to be a StreetAddress that "
+              "cannot exist for every argument). The pace (26.2 x 8.5) is also real "
+              "arithmetic, as in WP002."),
+    "WP038": ("slow", "Distance / speed is stated without division "
+              "(V x M = 60 x L), as the theory avoids DivisionFn."),
+    "WP039": ("formalization", "Formalized only as 'October 2027 has a fifth Friday'. "
+              "'How many' needs the count itself, which SUMO cannot express without a "
+              "cardinality of a class of days (CardinalityFn over a set the prover "
+              "would have to enumerate)."),
+    "WP040": ("slow", "The answer 'August only' needs 12 weekday computations, 11 of "
+              "them negative (the 13th is not a Friday)."),
+    "WP045": ("formalization", "Checks that buses arrive at 7:45 and 8:10 and that the "
+              "wait is 10 minutes, but not that no bus comes between 8:00 and 8:10 "
+              "(minimality needs a negative over all K)."),
+    "WP056": ("formalization", "Checks that both swim on December 20, but not that it is "
+              "the first such day (minimality)."),
+    "WP065": (None, "The sentence defining business days is not in the problem: the "
+              "rule is background.kif's businessDayCount (BG6)."),
+    "WP084": ("slow", "Needs Christmas 2027 not to be a Monday as well as Christmas 2028 "
+              "to be one."),
+    "WP085": ("slow", "Needs eight negative weekday computations (2027-2033) before 2034."),
+    "WP086": ("slow", "Needs the weekday of January 1 and the leap status of every year "
+              "from 2027 to 2037."),
+    "WP087": ("formalization", "'Last business day of the month' is not formalized; the "
+              "question checks only the weekdays of October 29-31, 2027."),
+    "WP088": ("formalization", "'Paid on the 15th and the last business day' is not "
+              "formalized; the question checks only the weekdays of January 15, 29 and "
+              "31, 2027."),
+    "WP096": (None, "'Stays home on every weekday' is counted with background.kif's "
+              "businessDayCount (BG6); the sentence itself is not formalized."),
+}
+
+
+def load(path):
+    res = defaultdict(dict)
+    with open(path) as f:
+        for row in csv.DictReader(f):
+            res[row["test"]][(row["kind"], row["backend"])] = (row["status"], float(row["seconds"]))
+    return res
+
+
+ABBR = {"Theorem": "T", "Timeout": "-", "Hang": "H", "Unsatisfiable": "U", "Error": "E",
+        "GaveUp": "-"}
+
+
+def cell(r, kind, backend):
+    st = r.get((kind, backend))
+    if st is None:
+        return " "
+    s = ABBR.get(st[0], st[0])
+    return f"T {st[1]:.0f}s" if s == "T" else s
+
+
+def proved(r, kind, backends=("subprocess", "portfolio", "embedded")):
+    return any(r.get((kind, b), ("",))[0] == "Theorem" for b in backends)
+
+
+def classify(p, r):
+    cat, note = NOTES.get(p["id"], (None, ""))
+    if proved(r, "full"):
+        return "proved", note
+    if any(r.get(("full", b), ("",))[0] == "Unsatisfiable" for b in ("subprocess", "portfolio")):
+        return "other", note
+    if cat:
+        return cat, note
+    if not proved(r, "core"):
+        auto = "The calendar or clock computation alone does not prove within 60 s."
+    elif proved(r, "assisted"):
+        auto = ("The computation proves alone, and the problem proves when the computation "
+                "is asserted; together they exceed 60 s.")
+    else:
+        auto = ("The computation proves alone, but the reasoning about the situation "
+                "(start and end minutes, day offsets, holiday rules) does not prove "
+                "within 60 s even with the computation asserted.")
+    return "slow", (note + " " + auto).strip()
+
+
+INTRO = """# Temporal word problems in SUMO: formalization and test report
+
+This report covers the 100 time and date word problems of
+`time_date_word_problems.md` (sigma-rs repository): their translation into
+SUMO with this calendar theory, and the results of proving them with Sigma-rs
+and Vampire.  It is generated by `scripts/wordproblems_report.py` from
+`results/wordproblems_results.csv`.
+
+## Method
+
+Each problem is formalized in `scripts/wordproblems_data.py`, from which
+`scripts/wordproblems.py` generates three tests (`tests/wordproblems/`):
+
+* **full** (`WPnnn_slug.kif.tq`): the problem's sentences as SUO-KIF
+  assertions, any rule the problem needs that SUMO lacks, and the question as a
+  conjecture that is true of the expected answer.  A question that asks for a
+  value is checked against the expected value (for example
+  `(instance LoanDueDay (DayFn 1 (MonthFn February (YearFn 2027))))`), because
+  Sigma-rs's `test` command proves a conjecture rather than finding an
+  answer binding.
+* **core** (`core/WPnnn_core.kif.tq`): the calendar or clock computation the
+  answer rests on, by itself (for example
+  `(gregorianDayIndexDate 92 11 2026 (DayFn 31 (MonthFn January (YearFn 2027))))`).
+* **assisted** (`assisted/WPnnn_assisted.kif.tq`): the full problem with the
+  core computation asserted.  It is a diagnostic: it shows whether the rest of
+  the reasoning goes through once the arithmetic is done.
+
+Comparing the three shows where a failure lies: in the calendar arithmetic,
+in the reasoning about the situation, or only in doing both at once.
+
+The knowledge base is Merge.kif (patched, see below), Mid-level-ontology.kif,
+the four `temporal-*.kif` files and `tests/wordproblems/background.kif`, which
+holds the general rules the problems share:
+
+* `dayOffset`: one day is N days after another, with its rules to and from
+  dates and weekdays;
+* `durationInMinutes`: a process's length in whole minutes, and the rules
+  linking its start minute, its length and the minute that follows it;
+* `businessDayCount`, `ageInYearsOn`;
+* the date rules of the US holidays (Thanksgiving, Memorial Day, Labor Day,
+  and so on).
+
+Every test was run with `sumo test --lang tff` (SInE preselection, TFF
+translation), a 60 s prover limit and three Vampire configurations:
+
+* **sub**: `--backend subprocess`, Sigma-rs's default single Vampire strategy
+  (`--mode vampire`);
+* **port**: `--backend subprocess --vampire-portfolio`, Vampire's CASC
+  portfolio;
+* **emb**: `--backend embedded`, the Vampire linked into Sigma-rs (full and
+  core tests only).
+
+Software: Sigma-rs 2.4.1 (source build at `beaf651`), Vampire 5.0.0.
+`scripts/run_wordproblems.sh` reproduces every run.
+"""
+
+WORKAROUNDS = """## Defects found, and the workarounds used
+
+### In the temporal theory (fixed)
+
+* `temporal-core.kif` made day N of a month `earlier` than every later day,
+  including day N+1.  In SUMO, `earlier` means the first interval ends strictly
+  before the second begins, but consecutive days meet (`meetsTemporally`).
+  So any problem with two consecutive days was refuted by its axioms alone.  The
+  bridge now requires the days to be at least two apart.
+
+### In SUMO (Merge.kif), worked around in a patched copy
+
+`scripts/run_wordproblems.sh` builds the knowledge base from a copy of
+Merge.kif with these axioms corrected:
+
+1. **`beforeOrEqual`.**  The axiom
+   `(=> (or (before ?P1 ?P2) (equal ?P1 ?P2)) (beforeOrEqual ?P1 ?P2))` gets
+   its `TimePoint` guards.  Without them every object becomes a `TimePoint`
+   (see Sigma-rs defect 5 below).
+2. **`TimeIntervalFn`.**  The axiom that gives `(TimeIntervalFn ?P1 ?P2)` its
+   `BeginFn` and `EndFn` gets the condition `(before ?P1 ?P2)`.
+   `TimeIntervalFn` is total, so `(TimeIntervalFn ?P ?P)` would be an interval
+   beginning and ending at `?P`, which contradicts
+   `(before (BeginFn ?I) (EndFn ?I))`.
+3. **`earlier` for years, months and days.**  Merge.kif says that consecutive
+   years, months and days of a month meet.  It also says that a later year, the
+   next month, or a later day of the same month is `earlier`, which excludes
+   meeting.  The `YearFn` and `DayFn` axioms now apply only two or more apart,
+   and the `MonthFn` successor axiom concludes `meetsTemporally`.  Before this
+   fix, Vampire's portfolio refuted 24 of the problems other than WP037
+   from their axioms alone.
+
+Not worked around: Merge.kif's `StreetAddressFn` axioms, which refute WP037.
+These Merge.kif defects should be fixed in SUMO itself.
+
+### In Sigma-rs 2.4.1 (see `bugreports/README.md`)
+
+* **Defect 4: a top-level `forall` in a query becomes `exists`.**  A universally
+  quantified question is proved vacuously.  So no question here starts with
+  `forall`: the things a question is about are named as constants, and the
+  universally quantified facts are stated as axioms.
+* **Defect 5: domain guards missing** from implications with a disjunctive
+  antecedent (Merge.kif patch 1 above).
+* **Defect 6: embedded Vampire loops forever** in `TautologyDeletionISE::sort`
+  and ignores its time limit.  The runner kills it after LIMIT + 30 s; this is
+  status `H`.
+* **Defect 7: LMDB reader slots leak** when `sumo` is killed.  The runner gives
+  each run its own copy of the database.
+* **Real typing (compare defect 2).**  `MeasureFn` amounts, and `DivisionFn`, are typed
+  `$real` in TFF, which cuts them off from the theory's integer arithmetic.  So
+  the problems measure durations with the integer relation
+  `durationInMinutes` and day spans with `dayOffset`, not
+  `(duration ?P (MeasureFn ?N MinuteDuration))`.
+* **SInE leaves out the clock-arithmetic rules** unless
+  `SIGMA_PINNED_OWNERSHIP_DISABLE=1` is set; the runner sets it.
+* **The default strategy is weak.**  Sigma-rs's default `--mode vampire` single
+  strategy proves far fewer of these problems than Vampire's CASC portfolio
+  (`--vampire-portfolio`).  See the counts below.
+"""
+
+
+def main():
+    csv_path = sys.argv[1] if len(sys.argv) > 1 else "results/wordproblems_results.csv"
+    out_path = sys.argv[2] if len(sys.argv) > 2 else "wordproblems-report.md"
+    res = load(csv_path)
+
+    rows, cats = [], Counter()
+    for p in PROBLEMS:
+        r = res.get(p["id"], {})
+        cat, note = classify(p, r)
+        cats[cat] += 1
+        rows.append((p, r, cat, note))
+
+    def count(kind, backend):
+        return sum(1 for p in PROBLEMS
+                   if res.get(p["id"], {}).get((kind, backend), ("",))[0] == "Theorem")
+
+    def any_count(kind, backends):
+        return sum(1 for p in PROBLEMS if proved(res.get(p["id"], {}), kind, backends))
+
+    out = [INTRO]
+    out.append("## Summary\n")
+    out.append("Problems proved, out of 100:\n")
+    out.append("| Test | sub | port | emb | any |")
+    out.append("|---|---|---|---|---|")
+    for kind in ("full", "core", "assisted"):
+        emb = str(count(kind, "embedded")) if kind != "assisted" else "not run"
+        out.append(f"| {kind} | {count(kind, 'subprocess')} | {count(kind, 'portfolio')} | "
+                   f"{emb} | {any_count(kind, ('subprocess', 'portfolio', 'embedded'))} |")
+    out.append("")
+    out.append("Outcome of each full problem:\n")
+    out.append("| Outcome | Problems |")
+    out.append("|---|---|")
+    for key, label in CATEGORY.items():
+        ids = [p["id"] for p, _, c, _ in rows if c == key]
+        out.append(f"| {label} | {len(ids)}: {', '.join(i[2:] for i in ids)} |")
+    out.append("")
+    slow = [(p, r) for p, r, c, _ in rows if c == "slow"]
+    core_fail = sum(1 for p, r in slow if not proved(r, "core"))
+    assisted_ok = sum(1 for p, r in slow if proved(r, "core") and proved(r, "assisted"))
+    neither = len(slow) - core_fail - assisted_ok
+    out.append(f"""Of the {len(slow)} problems that take too long:
+
+* in {core_fail}, the calendar or clock computation alone does not prove within
+  60 s;
+* in {assisted_ok}, the computation proves alone and the problem proves once the
+  computation is asserted.  The prover cannot do both within the limit;
+* in {neither}, the computation proves alone, but the problem does not prove
+  even with it asserted.  The reasoning about the situation (start and end
+  minutes, day offsets, holiday rules) is what takes too long.
+
+No problem failed because its formalization was found to be wrong.  The
+formalizations classed as "wrong or partial" are deliberately partial: they
+check the answer without expressing all of the question (a count, a "first",
+an unformalized rule).
+""")
+    out.append(WORKAROUNDS)
+    out.append("""## Per-problem results
+
+Status: `T Ns` proved in N seconds, `-` time limit, `H` hung (killed),
+`U` refuted by the axioms alone (an inconsistency), blank not run.
+""")
+    out.append("| Problem | Expected answer | Full sub | Full port | Full emb | Core sub | "
+               "Core port | Core emb | Assisted sub | Assisted port | Outcome | Notes |")
+    out.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for p, r, cat, note in rows:
+        cells = [cell(r, k, b) for k, b in (("full", "subprocess"), ("full", "portfolio"),
+                                             ("full", "embedded"), ("core", "subprocess"),
+                                             ("core", "portfolio"), ("core", "embedded"),
+                                             ("assisted", "subprocess"), ("assisted", "portfolio"))]
+        answer = p["answer"].replace("|", "/")
+        out.append(f"| {p['id']} {p['slug']} | {answer} | " + " | ".join(cells)
+                   + f" | {CATEGORY[cat]} | {note} |")
+    out.append("")
+    out.append("""## Recommendations
+
+* **Fix the Merge.kif inconsistencies** (`earlier` against `meetsTemporally`
+  for years, months and days; `TimeIntervalFn` of equal points;
+  `StreetAddressFn`).  Each one lets a prover refute any problem that selects it.
+* **Sigma-rs:**
+  * keep a top-level `forall` in a conjecture (defect 4);
+  * add domain guards to implications with a disjunctive antecedent (defect 5);
+  * make the embedded backend obey its time limit (defect 6);
+  * reclaim stale LMDB readers (defect 7);
+  * make `--vampire-portfolio`, or a strategy schedule like
+    `scripts/vampire-temporal`, the default for arithmetic problems.
+* **Adopt background.kif's rules into SUMO or the theory.**  `dayOffset`,
+  `durationInMinutes` with its start/end rules, and the holiday date rules are
+  general, and almost every word problem needs them.  Measuring with
+  `MeasureFn` would be preferable once Sigma-rs can keep integer amounts
+  integer.
+* **Time zones and daylight saving time** need a theory of their own: a
+  UTC offset per zone and date, cities in zones, and the US DST rule.
+""")
+    text = "\n".join(out)
+    assert text.isascii()
+    with open(out_path, "w") as f:
+        f.write(text)
+    print(f"wrote {out_path}: " + ", ".join(f"{k} {v}" for k, v in cats.items()))
+
+
+if __name__ == "__main__":
+    main()

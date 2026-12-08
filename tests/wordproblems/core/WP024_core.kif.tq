@@ -1,0 +1,11 @@
+;; The computation that problem WP024 (library_late) rests on, over the
+;; temporal theory alone.  Expected answer: 4 days late (it was due November 10, 2026)
+(note WP024_core)
+(category TemporalWordProblemsCore)
+(minLang tff)
+(time 60)
+
+(query
+  (and (gregorianDayIndexDate 41 10 2026 (DayFn 10 (MonthFn November (YearFn 2026)))) (gregorianDayIndexDate 14 11 2026 (DayFn 14 (MonthFn November (YearFn 2026))))))
+
+(answer yes)

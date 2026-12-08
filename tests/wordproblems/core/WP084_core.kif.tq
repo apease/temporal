@@ -1,0 +1,11 @@
+;; The computation that problem WP084 (next_monday_christmas) rests on, over the
+;; temporal theory alone.  Expected answer: 2028
+(note WP084_core)
+(category TemporalWordProblemsCore)
+(minLang tff)
+(time 60)
+
+(query
+  (dayOfWeek (DayFn 25 (MonthFn December (YearFn 2028))) Monday))
+
+(answer yes)

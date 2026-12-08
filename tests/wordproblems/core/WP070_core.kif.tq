@@ -1,0 +1,11 @@
+;; The computation that problem WP070 (new_year_2030_weekday) rests on, over the
+;; temporal theory alone.  Expected answer: Tuesday
+(note WP070_core)
+(category TemporalWordProblemsCore)
+(minLang tff)
+(time 60)
+
+(query
+  (dayOfWeek (DayFn 1 (MonthFn January (YearFn 2030))) Tuesday))
+
+(answer yes)

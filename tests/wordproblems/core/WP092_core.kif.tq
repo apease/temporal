@@ -1,0 +1,11 @@
+;; The computation that problem WP092 (event_chain) rests on, over the
+;; temporal theory alone.  Expected answer: Thursday, January 28, 2027
+(note WP092_core)
+(category TemporalWordProblemsCore)
+(minLang tff)
+(time 60)
+
+(query
+  (and (gregorianDayIndexDate 31 1 2027 (DayFn 31 (MonthFn January (YearFn 2027)))) (gregorianDayIndexDate 28 1 2027 (DayFn 28 (MonthFn January (YearFn 2027))))))
+
+(answer yes)

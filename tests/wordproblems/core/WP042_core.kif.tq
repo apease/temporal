@@ -1,0 +1,11 @@
+;; The computation that problem WP042 (age_ruth) rests on, over the
+;; temporal theory alone.  Expected answer: 36
+(note WP042_core)
+(category TemporalWordProblemsCore)
+(minLang tff)
+(time 60)
+
+(query
+  (equal (SubtractionFn 2026 1990) 36))
+
+(answer yes)

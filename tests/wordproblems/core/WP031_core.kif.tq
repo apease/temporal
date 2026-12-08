@@ -1,0 +1,11 @@
+;; The computation that problem WP031 (halloween_2027_weekday) rests on, over the
+;; temporal theory alone.  Expected answer: Sunday
+(note WP031_core)
+(category TemporalWordProblemsCore)
+(minLang tff)
+(time 60)
+
+(query
+  (dayOfWeek (DayFn 31 (MonthFn October (YearFn 2027))) Sunday))
+
+(answer yes)

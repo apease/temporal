@@ -632,16 +632,18 @@ from 1 January of year ?Y + ?N.")
 ;; The original theory has no ordering relation between dates.  Ordering is
 ;; expressed here with SUMO's own temporal relations on the time intervals
 ;; that instantiate calendar days: counted from the same month, a larger day
-;; index names a later day (&%earlier), and consecutive indices name days
-;; that meet (&%meetsTemporally), across month and year boundaries as well as
-;; within a month (cf. the DayFn axiom of Merge.kif).
+;; index names a later day, consecutive indices name days that meet
+;; (&%meetsTemporally), and indices two or more apart name days with a gap
+;; between them (&%earlier, which in SUMO excludes meeting).  This holds
+;; across month and year boundaries as well as within a month (cf. the DayFn
+;; axiom of Merge.kif).
 ;; ----------------------------------------------------------------------------
 
 (=>
   (and
     (gregorianDayIndexDate ?D1 ?M ?Y ?DAY1)
     (gregorianDayIndexDate ?D2 ?M ?Y ?DAY2)
-    (greaterThanOrEqualTo ?D2 (AdditionFn ?D1 1))
+    (greaterThanOrEqualTo ?D2 (AdditionFn ?D1 2))
     (instance ?I1 ?DAY1)
     (instance ?I2 ?DAY2))
   (earlier ?I1 ?I2))
