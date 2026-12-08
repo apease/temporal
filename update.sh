@@ -121,9 +121,10 @@ else
   elif [ "$DRY" = 1 ]; then
     echo "    would create the ${VISIBILITY#--} GitHub repository $REPO and make it origin"
   else
+    # Not --source: gh would look for the enclosing checkout's repository.
     gh repo create "$REPO" "$VISIBILITY" \
-      --description "Gregorian calendar arithmetic in SUMO (SUO-KIF), with tests for Sigma-rs and Vampire" \
-      --source "$HERE" --remote origin >/dev/null
+      --description "Gregorian calendar arithmetic in SUMO (SUO-KIF), with tests for Sigma-rs and Vampire" >/dev/null
+    git remote add origin "https://github.com/$REPO.git"
     ok "created ${VISIBILITY#--} repository https://github.com/$REPO"
   fi
 fi
