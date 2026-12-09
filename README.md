@@ -107,10 +107,21 @@ timeout and batches of 25 sentences (`results/audit.txt`).  No contradiction
 was found in any neighbourhood, and each one reached the time limit
 without saturating.  As Sigma-rs itself says, this does not certify the theory consistent.
 
-Large SInE selections (`--full-kb`, or budgets of several thousand axioms) do
-report `ContradictoryAxioms`.  That contradiction comes from Merge.kif and
-MILO alone, in the unit-of-measure axioms (`CubicFoot` / `FootLength`,
-`ConstantQuantity` vs `FunctionQuantity`).  It occurs without this theory loaded.
+Large SInE selections (`--full-kb`, or budgets of several thousand axioms) used
+to report `ContradictoryAxioms`, from Merge.kif and MILO alone.  The
+contradictions found are now fixed in SUMO:
+
+* the `CubicFoot` and `SquareUnitFn` axioms, which equated a volume or an area
+  with a length;
+* `MereologicalProductFn`, which was total, so that any two objects overlapped;
+* the `CenterOfPlanetFn`, `SquareRootFn` and `RemainderFn` axioms, which had no
+  domain guards (see `bugreports/`, defect 8);
+* `FutureFn` and `PastFn` of an interval that ends at `PositiveInfinity` or
+  begins at `NegativeInfinity`.
+
+With current SUMO, a full-KB query that does not follow from the axioms
+reaches a 900 s limit with Vampire's portfolio, in both TFF and FOF, without
+finding a contradiction.  As above, that does not prove the KB consistent.
 
 ### Tests
 

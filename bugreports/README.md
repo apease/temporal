@@ -128,3 +128,23 @@ ERROR failed to open DB: [db/error] LMDB error: MDB_READERS_FULL: Environment ma
 LMDB can reclaim the slots of dead processes (`mdb_reader_check`), but
 Sigma-rs does not call it when it opens the environment.
 `scripts/run_wordproblems.sh` gives each run its own copy of the database.
+
+## 8. No domain guards for function arguments in FOF (2.4.1)
+
+Merge.kif states
+
+```
+(=> (equal (SquareRootFn ?NUMBER1) ?NUMBER2) (equal (MultiplicationFn ?NUMBER2 ?NUMBER2) ?NUMBER1))
+```
+
+with `(domain SquareRootFn 1 RealNumber)`.  With `--lang fof` it reaches
+TPTP with no guard, as
+`![X0,X1,X2] : (s__SquareRootFn(X1) = X0 => s__MultiplicationFn(X0,X0) = X1)`,
+so it applies to every object.  `ImaginaryPartFn` gives an `ImaginaryNumber`
+for any argument, and with the range `RealNumber` of `MultiplicationFn` that
+imaginary number is also real, which `(partition Number RealNumber
+ImaginaryNumber ComplexNumber)` forbids.  `RemainderFn`'s axioms fail the same
+way.  With `--lang tff` the sorts of the arithmetic functions keep this from
+happening.  The guards are now written out in SUMO's Merge.kif, but any other
+axiom that constrains a variable only through a function's domain is exposed
+in the same way.
