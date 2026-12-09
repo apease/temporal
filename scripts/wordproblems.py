@@ -101,9 +101,9 @@ def one_line(kifs):
     return flat[0] if len(flat) == 1 else "(and " + " ".join(flat) + ")"
 
 
-VALUED = ("durationInMinutes", "ageInYearsOn", "weeklyOpenHours", "totalRentInDollars",
-          "musicMinutes", "blinksPerDay", "centuryOfYear", "weeklyWorkMinutes",
-          "dayLengthInHours", "weeklyWorkMinutes")
+VALUED = ("ageInYearsOn", "weeklyOpenHours", "musicMinutes", "blinksPerDay", "centuryOfYear",
+          "weeklyWorkMinutes", "dayLengthInHours")
+MEASURED = ("duration", "age", "transactionAmount")
 
 
 def split_top(text):
@@ -122,11 +122,28 @@ def split_top(text):
     return out
 
 
+def measured(formula):
+    """(REL X (MeasureFn N UNIT)) with N as ?ANSWER, and N; or None."""
+    parts = split_top(formula)
+    if parts[0] in MEASURED and len(parts) == 3 and parts[2].startswith("(MeasureFn "):
+        m = split_top(parts[2])
+        if len(m) == 3:
+            return f"({parts[0]} {parts[1]} (MeasureFn ?ANSWER {m[2]}))", m[1]
+    return None
+
+
 def wh_question(query):
     """The question with the asked-for item as the variable ?ANSWER, and that item;
     or None when the question is a yes/no check of the answer."""
     q = " ".join(query.split())
     parts = split_top(q)
+    if parts[0] == "holdsDuring" and len(parts) == 3:
+        inner = measured(parts[2])
+        if inner:
+            return f"(holdsDuring {parts[1]} {inner[0]})", inner[1]
+    inner = measured(q)
+    if inner:
+        return inner
     if parts[0] == "instance" and len(parts) == 3 and not parts[1].startswith("?"):
         return f"(instance {parts[1]} ?ANSWER)", parts[2]
     if parts[0] in VALUED:

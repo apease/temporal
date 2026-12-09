@@ -32,7 +32,14 @@ NOTES = {
               "rule relating SpeedFn, a path's length and a duration, so the problem "
               "states one; it needs real division and CeilingFn, which Sigma-rs leaves "
               "as reals, and the prover cannot connect a real to the integer clock "
-              "arithmetic."),
+              "arithmetic." + " The assisted test is refuted by its axioms alone (U): Sigma-rs translates RemainderFn to $remainder_t, but SUMO's RemainderFn takes the sign of the divisor ($remainder_f), and the two disagree on the negative clock offset (defect 10)."),
+    "WP007": ("other", "A duration stated with SUMO's (duration (WhenFn ?P) (MeasureFn ?N UNIT)) has a real number, which Sigma-rs cannot pass to the theory's integer clockTimeAddition (bugreports/ defect 9)."),
+    "WP014": ("other", "A duration stated with SUMO's (duration (WhenFn ?P) (MeasureFn ?N UNIT)) has a real number, which Sigma-rs cannot pass to the theory's integer clockTimeAddition (bugreports/ defect 9)."),
+    "WP052": ("other", "A duration stated with SUMO's (duration (WhenFn ?P) (MeasureFn ?N UNIT)) has a real number, which Sigma-rs cannot pass to the theory's integer dayOffset (bugreports/ defect 9)."),
+    "WP062": ("other", "A duration stated with SUMO's (duration (WhenFn ?P) (MeasureFn ?N UNIT)) has a real number, which Sigma-rs cannot pass to the theory's integer dayOffset (bugreports/ defect 9)."),
+    "WP093": ("other", "A duration stated with SUMO's (duration (WhenFn ?P) (MeasureFn ?N UNIT)) has a real number, which Sigma-rs cannot pass to the theory's integer dayOffset (bugreports/ defect 9)."),
+    "WP054": (None, "The assisted test is refuted by its axioms alone (U): Sigma-rs translates RemainderFn to $remainder_t, but SUMO's RemainderFn takes the sign of the divisor ($remainder_f), and the two disagree on the negative clock offset (defect 10)."),
+    "WP077": (None, "The assisted test is refuted by its axioms alone (U): Sigma-rs translates RemainderFn to $remainder_t, but SUMO's RemainderFn takes the sign of the divisor ($remainder_f), and the two disagree on the negative clock offset (defect 10)."),
     "WP021": ("missing", "Merge.kif relates RelativeTimeFn only for a few zone pairs, in "
               "one direction, with no rule for a time of day in another zone; it has no "
               "mapping from a city to its time zone and no daylight saving time."),
@@ -40,8 +47,7 @@ NOTES = {
     "WP037": ("missing", "The race time is distance x pace (26.2 x 8.5), real "
               "arithmetic, as in WP002. With an older Mid-level-ontology.kif the "
               "problem is refuted by its axioms alone, through the unguarded "
-              "StreetAddressFn axioms (now fixed in SUMO); its full and assisted "
-              "results are from a run with the fixed SUMO."),
+              "StreetAddressFn axioms (now fixed in SUMO)."),
     "WP038": ("slow", "Distance / speed is stated without division "
               "(V x M = 60 x L), as the theory avoids DivisionFn."),
     "WP039": ("formalization", "Formalized only as 'October 2027 has a fifth Friday'. "
@@ -146,17 +152,23 @@ Each problem is formalized in `scripts/wordproblems_data.py`, from which
 Comparing the three shows where a failure lies: in the calendar arithmetic,
 in the reasoning about the situation, or only in doing both at once.
 
-The knowledge base is Merge.kif (patched, see below), Mid-level-ontology.kif,
-the four `temporal-*.kif` files and `tests/wordproblems/background.kif`, which
-holds the general rules the problems share:
+The knowledge base is SUMO's Merge.kif, Mid-level-ontology.kif, Media.kif
+(holidays), FinancialOntology.kif (loans) and TransportDetail.kif (parking);
+the four `temporal-*.kif` files; and `tests/wordproblems/background.kif`,
+which holds the general rules the problems share:
 
+* the clock arithmetic of a process: its start minute, its `duration` and the
+  minute that follows it;
 * `dayOffset`: one day is N days after another, with its rules to and from
   dates and weekdays;
-* `durationInMinutes`: a process's length in whole minutes, and the rules
-  linking its start minute, its length and the minute that follows it;
-* `businessDayCount`, `ageInYearsOn`;
-* the date rules of the US holidays (Thanksgiving, Memorial Day, Labor Day,
-  and so on).
+* `businessDayCount`, and `age` on a given day from a `birthdate`;
+* the dates of the US holidays (Thanksgiving, Memorial Day, Labor Day, and
+  so on), and of any day of a recurring day-of-month class such as SUMO's
+  `(DayFn 25 December)`;
+* the last day of a process measured in whole days or weeks.
+
+The formalizations use SUMO's own terms wherever SUMO has one; the next
+section lists the few relations the tests add, and why.
 
 Every test was run with `sumo test --lang tff` (SInE preselection, TFF
 translation), a 60 s prover limit and three Vampire configurations:
@@ -170,6 +182,47 @@ translation), a 60 s prover limit and three Vampire configurations:
 
 Software: Sigma-rs 2.4.1 (source build at `beaf651`), Vampire 5.0.0.
 `scripts/run_wordproblems.sh` reproduces every run.
+"""
+
+TERMS = """## SUMO terms, and the relations the tests add
+
+Each problem is stated with SUMO's own vocabulary where SUMO has a term for the
+idea, for example:
+
+| Idea | SUMO term used |
+|---|---|
+| how long a process lasts | `(duration (WhenFn ?P) (MeasureFn ?N MinuteDuration))` (also `DayDuration`, `WeekDuration`, `MonthDuration`) |
+| the first and the last day of a process | `(starts ?DAY (WhenFn ?P))`, `(finishes ?DAY (WhenFn ?P))` |
+| a person's birth date and birthday | `birthdate`, `(birthday ?P (DayFn 14 March))` |
+| a holiday | `ChristmasDay`, `USThanksgivingDay`, `USHoliday`, `FixedHoliday`, `MoveableHoliday` (Media.kif) |
+| a loan and its due date | `Loan`, `maturityDate` (FinancialOntology.kif) |
+| a distance, a speed, a pace | `path`, `length`, `(measure ?P (SpeedFn ...))` |
+| a weight | `(weight ?X (MeasureFn 6 PoundMass))` |
+| what a rental costs | `Renting`, `transactionAmount` |
+
+New holidays are defined the way Media.kif defines `ChristmasDay`, for
+example `(subclass USIndependenceDay (DayFn 4 July))`.
+
+A problem adds a relation of its own only for an idea SUMO has no term for:
+
+| Relation | Problems | Why SUMO's terms are not enough |
+|---|---|---|
+| `dayOffset` | many | a day ?N days after another.  It abbreviates `(duration (TimeIntervalFn (BeginFn ?D1) (BeginFn ?D2)) (MeasureFn ?N DayDuration))`, which background.kif states as its meaning, and also covers 0 and negative ?N |
+| `ageInYearsOn` | 42, 43, 74 | a person's age on a given day.  It means `(holdsDuring ?DAY (age ?P (MeasureFn ?N YearDuration)))`, which background.kif states, but `holdsDuring` takes a formula, and Sigma-rs leaves such axioms out of FOF and TFF problems (defect 9) |
+| `businessDayCount` | 27, 50, 65, 96 | counting the business days in a span |
+| `scheduledRepaymentDay` | 1 | the due date before it is moved off a weekend; the date after that is `maturityDate` |
+| `dailyRentInDollars` | 8 | `contractedRentalPrice` prices a class of objects under an `Agreement`, not one object |
+| `nthDose`, `nthMeetingDay`, `nthWateringDay` | 34, 35, 55 | the ?K-th occurrence of a recurring event (`frequency` gives the interval, but not an ordinal) |
+| `fiscalQuarterOf` | 53 | `QuarterFn` names calendar quarters of a `Year`, not fiscal quarters |
+| `centuryOfYear` | 57 | `CenturyDuration` is a unit of time, not the numbered century of a year |
+| `twelveHourReading` | 59 | how a time reads on a 12-hour clock (`PostMeridiem` is used) |
+| `dayLengthInHours`, `clockSetbackHours` | 80 | SUMO says every `Day` lasts one `DayDuration`, so a 25-hour civil day cannot be stated with `duration` |
+| `spansClockChange` | 78, 79 | a clock change during a process |
+| `monthOffset` | 83 | a date a number of months earlier or later |
+| `observedOn` | 63, 64 | the day a holiday is observed; SUMO's `observesHoliday` says who observes it |
+| the clock, schedule and count relations of single problems | 13, 25, 45, 49, 54, 60, 61, 65, 66, 73, 76, 89, 90, 91 | opening hours, work schedules, bus timetables, clock drift, chimes, how many snoozes or episodes, and the like |
+| `USDaylightSavingTimeStartDay`, `USDaylightSavingTimeEndDay` | 22, 23, 80 | SUMO has no daylight saving time |
+
 """
 
 WORKAROUNDS = """## Defects found, and the workarounds used
@@ -224,11 +277,26 @@ with fixes 1 to 3 applied; it skips any fix the Merge.kif already has.
   status `H`.
 * **Defect 7: LMDB reader slots leak** when `sumo` is killed.  The runner gives
   each run its own copy of the database.
-* **Real typing (compare defect 2).**  `MeasureFn` amounts, and `DivisionFn`, are typed
-  `$real` in TFF, which cuts them off from the theory's integer arithmetic.  So
-  the problems measure durations with the integer relation
-  `durationInMinutes` and day spans with `dayOffset`, not
-  `(duration ?P (MeasureFn ?N MinuteDuration))`.
+* **Real typing (defect 9).**  The number in `MeasureFn` is a `RealNumber`,
+  and `FloorFn` becomes TPTP's `$floor`, whose value is also `$real`.  So a rule
+  cannot pass a duration stated with SUMO's `(duration (WhenFn ?P) (MeasureFn ?N
+  MinuteDuration))` to a relation of the theory that takes an `Integer`, such
+  as `clockTimeAddition` or `dayOffset`.  Sigma-rs then makes a separate
+  real-valued copy of that relation, which no other axiom uses.  The problems
+  that add a duration to a clock time or count days from one (WP007, WP014,
+  WP052, WP062, WP093) are stated with SUMO's terms anyway; their assisted
+  tests, which proved when the durations were integers, now fail for this
+  reason.  `DivisionFn` is typed `$real` for the same
+  reason, so the problems avoid division.
+* **RemainderFn has the wrong sign (defect 10).**  Sigma-rs translates
+  `RemainderFn` to `$remainder_t`, which takes the sign of the dividend; SUMO's
+  takes the sign of the divisor (`$remainder_f`).  With the Integer guards now
+  in Merge.kif, SUMO's axiom relating `RemainderFn` to `FloorFn` then
+  contradicts the translation for any negative number, and the assisted tests
+  of WP002, WP054 and WP077, which subtract minutes, are refuted by their
+  axioms alone (U).
+* **`holdsDuring` is dropped (defect 9).**  Axioms that use it never reach the
+  prover, so a person's age on a day is stated with `ageInYearsOn`.
 * **SInE leaves out the clock-arithmetic rules** unless
   `SIGMA_PINNED_OWNERSHIP_DISABLE=1` is set; the runner sets it.
 * **The default strategy is weak.**  Sigma-rs's default `--mode vampire` single
@@ -292,6 +360,7 @@ formalizations classed as "wrong or partial" are deliberately partial: they
 check the answer without expressing all of the question (a count, a "first",
 an unformalized rule).
 """)
+    out.append(TERMS)
     out.append(WORKAROUNDS)
     out.append("""## Per-problem results
 
@@ -323,11 +392,9 @@ Status: `T Ns` proved in N seconds, `-` time limit, `H` hung (killed),
   * reclaim stale LMDB readers (defect 7);
   * make `--vampire-portfolio`, or a strategy schedule like
     `scripts/vampire-temporal`, the default for arithmetic problems.
-* **Adopt background.kif's rules into SUMO or the theory.**  `dayOffset`,
-  `durationInMinutes` with its start/end rules, and the holiday date rules are
-  general, and almost every word problem needs them.  Measuring with
-  `MeasureFn` would be preferable once Sigma-rs can keep integer amounts
-  integer.
+* **Adopt background.kif's rules into SUMO or the theory.**  `dayOffset`, the
+  clock rules for a process's `duration`, the dates of the US holidays and the
+  day-of-month-class rule are general, and almost every word problem needs them.
 * **Time zones and daylight saving time** need a theory of their own: a
   UTC offset per zone and date, cities in zones, and the US DST rule.
 """)

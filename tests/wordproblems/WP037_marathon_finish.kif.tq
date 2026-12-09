@@ -15,18 +15,15 @@
 (agent Race1 Runner1)
 (path Race1 RacePath)
 (length RacePath (MeasureFn 26.2 Mile))
-(minutesPerMile Race1 8.5)
+(measure Race1 (SpeedFn (MeasureFn 1 Mile) (MeasureFn 8.5 MinuteDuration)))
 
 ;; She starts at 7:00 AM.
 (forall (?S) (=> (starts ?S (WhenFn Race1)) (instance ?S (MinuteFn 0 (HourFn 7 Day)))))
 
 ;; Background knowledge this problem needs that is in neither SUMO nor
 ;; the temporal theory (see also tests/wordproblems/background.kif).
-(instance minutesPerMile BinaryPredicate)
-(domain minutesPerMile 1 Process)
-(domain minutesPerMile 2 RealNumber)
 ;; time = distance x pace, in whole minutes (the minute in which the race ends)
-(=> (and (path ?P ?PATH) (length ?PATH (MeasureFn ?L Mile)) (minutesPerMile ?P ?R)) (durationInMinutes ?P (FloorFn (MultiplicationFn ?L ?R))))
+(=> (and (path ?P ?PATH) (length ?PATH (MeasureFn ?L Mile)) (measure ?P (SpeedFn (MeasureFn 1 Mile) (MeasureFn ?R MinuteDuration)))) (duration (WhenFn ?P) (MeasureFn (FloorFn (MultiplicationFn ?L ?R)) MinuteDuration)))
 
 ;; At what time does she finish?
 ;; (the things the question asks about, named)

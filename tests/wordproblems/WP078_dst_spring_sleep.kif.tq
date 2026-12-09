@@ -12,7 +12,7 @@
 
 ;; On the night daylight saving time starts in the US, clocks jump from 2:00 AM to 3:00
 ;; AM.
-(=> (and (spansClockChange ?P 60) (starts ?S (WhenFn ?P)) (instance ?S (MinuteFn ?SM (HourFn ?SH Day))) (meetsTemporally (WhenFn ?P) ?F) (instance ?F (MinuteFn ?FM (HourFn ?FH Day))) (clockTimeAddition (MinuteFn ?SM (HourFn ?SH Day)) 0 (FloorFn (AdditionFn ?N 60)) (MinuteFn ?FM (HourFn ?FH Day)) ?DAYS)) (durationInMinutes ?P ?N))
+(=> (and (spansClockChange ?P 60) (starts ?S (WhenFn ?P)) (instance ?S (MinuteFn ?SM (HourFn ?SH Day))) (meetsTemporally (WhenFn ?P) ?F) (instance ?F (MinuteFn ?FM (HourFn ?FH Day))) (clockTimeAddition (MinuteFn ?SM (HourFn ?SH Day)) 0 (FloorFn (AdditionFn ?N 60)) (MinuteFn ?FM (HourFn ?FH Day)) ?DAYS)) (duration (WhenFn ?P) (MeasureFn ?N MinuteDuration)))
 
 ;; Pat goes to bed at 11:00 PM and wakes at 7:00 AM by the clock.
 (instance Pat Human)
@@ -30,6 +30,6 @@
 
 ;; How long did Pat sleep?
 (query
-  (durationInMinutes PatsSleep 420))
+  (duration (WhenFn PatsSleep) (MeasureFn 420 MinuteDuration)))
 
 (answer yes)

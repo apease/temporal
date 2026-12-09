@@ -14,18 +14,10 @@
 (birthdate Baby2 Baby2BirthDay)
 (instance Baby2BirthDay (DayFn 8 (MonthFn December (YearFn 2025))))
 
-;; Background knowledge this problem needs that is in neither SUMO nor
-;; the temporal theory (see also tests/wordproblems/background.kif).
-(instance nthBirthday TernaryPredicate)
-(domain nthBirthday 1 Human)
-(domain nthBirthday 2 Integer)
-(domain nthBirthday 3 Day)
-;; the ?N-th birthday is the same day of the same month, ?N years later (not for February 29)
-(=> (and (birthdate ?P ?B) (instance ?B (DayFn ?D (MonthFn ?M (YearFn ?Y)))) (nthBirthday ?P ?N ?X)) (instance ?X (DayFn ?D (MonthFn ?M (YearFn (FloorFn (AdditionFn ?Y ?N)))))))
-
 ;; On what day of the week is the baby's first birthday?
 ;; (the things the question asks about, named)
-(nthBirthday Baby2 1 FirstBirthday)
+(=> (birthday Baby2 ?C) (instance FirstBirthday ?C))
+(ageInYearsOn Baby2 FirstBirthday 1)
 (query
   (instance FirstBirthday Tuesday))
 

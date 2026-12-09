@@ -18,10 +18,10 @@
 ;; He hits snooze three times, and each snooze lasts 9 minutes.
 (instance Snoozing1 Process)
 (meetsTemporally (WhenFn Alarm1) (WhenFn Snoozing1))
-(=> (and (snoozeCount Snoozing1 ?K) (snoozeLengthMinutes Snoozing1 ?L)) (durationInMinutes Snoozing1 (FloorFn (MultiplicationFn ?K ?L))))
+(=> (and (snoozeCount Snoozing1 ?K) (snoozeLengthMinutes Snoozing1 ?L)) (duration (WhenFn Snoozing1) (MeasureFn (FloorFn (MultiplicationFn ?K ?L)) MinuteDuration)))
 (snoozeCount Snoozing1 3)
 (snoozeLengthMinutes Snoozing1 9)
-(durationInMinutes Alarm1 0)
+(duration (WhenFn Alarm1) (MeasureFn 0 MinuteDuration))
 
 ;; He gets up immediately after the last snooze ends.
 (instance GettingUp1 Process)

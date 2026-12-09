@@ -12,14 +12,14 @@
 ;; A meeting starts at 9:40 AM and lasts 1 hour and 35 minutes.
 (instance Meeting1 Meeting)
 (forall (?S) (=> (starts ?S (WhenFn Meeting1)) (instance ?S (MinuteFn 40 (HourFn 9 Day)))))
-(durationInMinutes Meeting1 95)
+(duration (WhenFn Meeting1) (MeasureFn 95 MinuteDuration))
 
 ;; Immediately after the meeting, Ana eats lunch for 45 minutes.
 (instance Ana Human)
 (instance Lunch1 Eating)
 (agent Lunch1 Ana)
 (meetsTemporally (WhenFn Meeting1) (WhenFn Lunch1))
-(durationInMinutes Lunch1 45)
+(duration (WhenFn Lunch1) (MeasureFn 45 MinuteDuration))
 
 ;; At what time does her lunch end?
 ;; (the things the question asks about, named)

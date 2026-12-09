@@ -12,17 +12,11 @@
 ;; Jo swims every 4 days and Al swims every 6 days.
 (instance Jo Human)
 (instance Al Human)
-(=> (and (dayOffset Today ?N ?D) (greaterThanOrEqualTo ?N 0) (equal (RemainderFn ?N 4) 0)) (swimsOn Jo ?D))
-(=> (and (dayOffset Today ?N ?D) (greaterThanOrEqualTo ?N 0) (equal (RemainderFn ?N 6) 0)) (swimsOn Al ?D))
+(=> (and (dayOffset Today ?N ?D) (greaterThanOrEqualTo ?N 0) (equal (RemainderFn ?N 4) 0)) (exists (?S) (and (instance ?S Swimming) (agent ?S Jo) (during (WhenFn ?S) ?D))))
+(=> (and (dayOffset Today ?N ?D) (greaterThanOrEqualTo ?N 0) (equal (RemainderFn ?N 6) 0)) (exists (?S) (and (instance ?S Swimming) (agent ?S Al) (during (WhenFn ?S) ?D))))
 
 ;; They both swim today, December 8, 2026.
 (instance Today (DayFn 8 (MonthFn December (YearFn 2026))))
-
-;; Background knowledge this problem needs that is in neither SUMO nor
-;; the temporal theory (see also tests/wordproblems/background.kif).
-(instance swimsOn BinaryPredicate)
-(domain swimsOn 1 Human)
-(domain swimsOn 2 Day)
 
 ;; The core computation, asserted (diagnostic variant)
 (gregorianDayIndexDate 20 12 2026 (DayFn 20 (MonthFn December (YearFn 2026))))
@@ -31,6 +25,6 @@
 ;; (the things the question asks about, named)
 (instance BothSwimDay (DayFn 20 (MonthFn December (YearFn 2026))))
 (query
-  (and (swimsOn Jo BothSwimDay) (swimsOn Al BothSwimDay)))
+  (and (exists (?S1) (and (instance ?S1 Swimming) (agent ?S1 Jo) (during (WhenFn ?S1) BothSwimDay))) (exists (?S2) (and (instance ?S2 Swimming) (agent ?S2 Al) (during (WhenFn ?S2) BothSwimDay)))))
 
 (answer yes)

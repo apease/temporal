@@ -20,6 +20,6 @@
 
 ;; How long is his shift?
 (query
-  (durationInMinutes DansShift 510))
+  (duration (WhenFn DansShift) (MeasureFn 510 MinuteDuration)))
 
 (answer yes)

@@ -25,7 +25,7 @@
 ;; Background knowledge this problem needs that is in neither SUMO nor
 ;; the temporal theory (see also tests/wordproblems/background.kif).
 ;; time = distance / speed, in whole minutes rounded up
-(=> (and (path ?P ?PATH) (length ?PATH (MeasureFn ?L Mile)) (measure ?P (SpeedFn (MeasureFn ?V Mile) (MeasureFn 1 HourDuration)))) (durationInMinutes ?P (CeilingFn (MultiplicationFn 60 (DivisionFn ?L ?V)))))
+(=> (and (path ?P ?PATH) (length ?PATH (MeasureFn ?L Mile)) (measure ?P (SpeedFn (MeasureFn ?V Mile) (MeasureFn 1 HourDuration)))) (duration (WhenFn ?P) (MeasureFn (CeilingFn (MultiplicationFn 60 (DivisionFn ?L ?V))) MinuteDuration)))
 
 ;; The core computation, asserted (diagnostic variant)
 (clockTimeAddition (MinuteFn 0 (HourFn 15 Day)) 0 -131 (MinuteFn 49 (HourFn 12 Day)) 0)

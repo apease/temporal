@@ -25,7 +25,7 @@ def clk(h, m):
 
 
 def mins(proc, n):
-    return f"(durationInMinutes {proc} {n})"
+    return f"(duration (WhenFn {proc}) (MeasureFn {n} MinuteDuration))"
 
 
 def starts(minute, proc, h, m):
@@ -88,29 +88,27 @@ def P(n, slug, facts, question, query, core, answer, background=(), **kw):
 # ---------------------------------------------------------------------------
 P(1, "loan_due",
   [("My loan is due in 90 days.",
-    ["(instance MyLoan Borrowing)", "(scheduledRepaymentDay MyLoan LoanDay90)",
+    ["(instance MyLoan Loan)", "(scheduledRepaymentDay MyLoan LoanDay90)",
      days_after("Today", "LoanDay90", 90)]),
    ("Today is November 2, 2026.",
     [f"(instance Today {day(2, 'November', 2026)})"]),
    ("If the due date falls on a weekend or a US federal holiday, then it is due the next business day.",
-    ["(=> (and (scheduledRepaymentDay ?L ?D) (not (instance ?D Saturday)) (not (instance ?D Sunday)) (not (instance ?D Holiday))) (repaymentDay ?L ?D))",
+    ["(=> (and (scheduledRepaymentDay ?L ?D) (not (instance ?D Saturday)) (not (instance ?D Sunday)) (not (instance ?D Holiday))) (maturityDate ?L ?D))",
      "(=> (and (scheduledRepaymentDay ?L ?D) (or (instance ?D Saturday) (instance ?D Sunday) (instance ?D Holiday)) (meetsTemporally ?D ?N)) (scheduledRepaymentDay ?L ?N))"])],
   "On what date is the loan due?",
-  f"(exists (?D) (and (repaymentDay MyLoan ?D) (instance ?D {day(1, 'February', 2027)})))",
+  f"(exists (?D) (and (maturityDate MyLoan ?D) (instance ?D {day(1, 'February', 2027)})))",
   f"(and (gregorianDayIndexDate 92 11 2026 {day(31, 'January', 2027)}) (dayOfWeek {day(31, 'January', 2027)} Sunday) (dayOfWeek {day(1, 'February', 2027)} Monday))",
   "Monday, February 1, 2027 (January 31, 2027 is a Sunday)",
   background=[
-      "(instance scheduledRepaymentDay BinaryPredicate)",
-      "(domain scheduledRepaymentDay 1 FinancialTransaction)",
-      "(domain scheduledRepaymentDay 2 Day)",
-      "(instance repaymentDay BinaryPredicate)",
-      "(domain repaymentDay 1 FinancialTransaction)",
-      "(domain repaymentDay 2 Day)",
+      ";; a candidate due date, before it is moved off weekends and holidays; the",
+      ";; date that results is SUMO's maturityDate (FinancialOntology.kif)",
+  ] + decl("scheduledRepaymentDay", "FinancialAccount", "Day") + [
       ";; holiday calendar: February 1, 2027 is not a US federal holiday",
       f"(=> (instance ?X {day(1, 'February', 2027)}) (not (instance ?X Holiday)))",
       ";; the days of the week are disjoint",
       "(=> (instance ?X Monday) (and (not (instance ?X Saturday)) (not (instance ?X Sunday))))",
   ])
+
 
 P(2, "walk_start",
   [("John walks for five miles.",
@@ -127,7 +125,7 @@ P(2, "walk_start",
   given=["(starts WalkStart (WhenFn JohnsWalk))"],
   background=[
       ";; time = distance / speed, in whole minutes rounded up",
-      "(=> (and (path ?P ?PATH) (length ?PATH (MeasureFn ?L Mile)) (measure ?P (SpeedFn (MeasureFn ?V Mile) (MeasureFn 1 HourDuration)))) (durationInMinutes ?P (CeilingFn (MultiplicationFn 60 (DivisionFn ?L ?V)))))",
+      "(=> (and (path ?P ?PATH) (length ?PATH (MeasureFn ?L Mile)) (measure ?P (SpeedFn (MeasureFn ?V Mile) (MeasureFn 1 HourDuration)))) (duration (WhenFn ?P) (MeasureFn (CeilingFn (MultiplicationFn 60 (DivisionFn ?L ?V))) MinuteDuration)))",
   ])
 
 P(3, "thanksgiving_2034",
@@ -142,18 +140,13 @@ P(3, "thanksgiving_2034",
 
 P(4, "birthday_weekday",
   [("Maria's birthday is March 14.",
-    [person("Maria"), "(=> (birthdayIn Maria ?Y ?B) (instance ?B (DayFn 14 (MonthFn March (YearFn ?Y)))))"])],
+    [person("Maria"), "(birthday Maria (DayFn 14 March))"])],
   "On what day of the week is her birthday in 2027?",
   "(instance MariasBirthday2027 Sunday)",
   f"(dayOfWeek {day(14, 'March', 2027)} Sunday)",
   "Sunday",
-  given=["(birthdayIn Maria 2027 MariasBirthday2027)"],
-  background=[
-      "(instance birthdayIn TernaryPredicate)",
-      "(domain birthdayIn 1 Human)",
-      "(domain birthdayIn 2 Integer)",
-      "(domain birthdayIn 3 Day)",
-  ])
+  given=["(=> (birthday Maria ?C) (instance MariasBirthday2027 ?C))"] + in_year("MariasBirthday2027", 2027))
+
 
 P(7, "meeting_lunch",
   [("A meeting starts at 9:40 AM and lasts 1 hour and 35 minutes.",
@@ -192,18 +185,22 @@ P(6, "trial_period_end",
 
 P(8, "parking_february",
   [("A parking space costs $40 per day.",
-    ["(instance ParkingSpace1 Region)", "(dailyRentInDollars ParkingSpace1 40)"]),
+    ["(instance ParkingSpace1 ParkingRegion)", "(dailyRentInDollars ParkingSpace1 40)"]),
    ("Kim rents it for every day during February 2028.",
     [person("Kim"), "(instance KimsRenting Renting)", "(agent KimsRenting Kim)",
-     "(patient KimsRenting ParkingSpace1)", "(rentalMonth KimsRenting 2 2028)"])],
+     "(patient KimsRenting ParkingSpace1)", "(equal (WhenFn KimsRenting) February2028)",
+     "(instance February2028 (MonthFn February (YearFn 2028)))"])],
   "How much does she pay?",
-  "(totalRentInDollars KimsRenting 1160)",
+  "(transactionAmount KimsRenting (MeasureFn 1160 UnitedStatesDollar))",
   "(daysInGregorianMonth 2 2028 29)",
   "$1160 (February 2028 has 29 days)",
-  background=decl("dailyRentInDollars", "Object", "Integer") + decl("rentalMonth", "Process", "Integer", "Integer")
-  + decl("totalRentInDollars", "Process", "Integer") + [
+  background=[
+      ";; SUMO's contractedRentalPrice (Catalog.kif) prices a class of objects under",
+      ";; an agreement; a rate for one object needs a relation of its own",
+  ] + decl("dailyRentInDollars", "Object", "Integer") + [
       ";; renting for every day of a month costs the daily rent times the days of the month",
-      "(=> (and (rentalMonth ?R ?M ?Y) (patient ?R ?X) (dailyRentInDollars ?X ?P) (daysInGregorianMonth ?M ?Y ?N)) (totalRentInDollars ?R (FloorFn (MultiplicationFn ?P ?N))))"])
+      "(=> (and (patient ?R ?X) (dailyRentInDollars ?X ?P) (equal (WhenFn ?R) ?I) (instance ?I (MonthFn ?MONTH (YearFn ?Y))) (gregorianMonthNumber ?MONTH ?M) (daysInGregorianMonth ?M ?Y ?N)) (transactionAmount ?R (MeasureFn (MultiplicationFn ?P ?N) UnitedStatesDollar)))"])
+
 
 P(9, "leap_birthdays",
   [("Lee was born on February 29, 2004.",
@@ -368,15 +365,16 @@ P(24, "library_late",
 P(25, "work_week_hours",
   [("Ella works from 9:00 AM until 5:30 PM, Monday through Friday, and takes a 30-minute lunch break during each workday.",
     [person("Ella"), f"(workSchedule Ella {clk(9, 0)} {clk(17, 30)})", "(workDaysPerWeek Ella 5)",
-     "(lunchBreakMinutes Ella 30)"])],
+     "(instance EllasLunch Eating)", "(agent EllasLunch Ella)", mins("EllasLunch", 30)])],
   "How many hours does she work each week?",
   "(weeklyWorkMinutes Ella 2400)",
   f"(clockTimeAddition {clk(9, 0)} 0 510 {clk(17, 30)} 0)",
   "8 hours x 5 days = 40 hours",
   nl_answer="40 hours",
   background=decl("workSchedule", "Human", "Minute", "Minute") + decl("workDaysPerWeek", "Human", "Integer")
-  + decl("lunchBreakMinutes", "Human", "Integer") + decl("weeklyWorkMinutes", "Human", "Integer") + [
-      "(=> (and (workSchedule ?P ?A ?B) (clockTimeAddition ?A 0 ?N ?B 0) (lunchBreakMinutes ?P ?L) (workDaysPerWeek ?P ?K)) (weeklyWorkMinutes ?P (FloorFn (MultiplicationFn ?K (SubtractionFn ?N ?L)))))"])
+  + decl("weeklyWorkMinutes", "Human", "RealNumber") + [
+      ";; a work week is the workdays times the time between the start and end of work, less the lunch break",
+      "(=> (and (workSchedule ?P ?A ?B) (clockTimeAddition ?A 0 ?N ?B 0) (instance ?L Eating) (agent ?L ?P) (duration (WhenFn ?L) (MeasureFn ?M MinuteDuration)) (workDaysPerWeek ?P ?K)) (weeklyWorkMinutes ?P (FloorFn (MultiplicationFn ?K (SubtractionFn ?N ?M)))))"])
 
 P(26, "february_2100", [],
   "How many days are in February 2100?",
@@ -433,7 +431,7 @@ P(32, "flight_length",
   [("A plane leaves at 4:10 PM and lands at 7:55 PM the same day, in the same time zone.",
     ["(instance Flight1 Flying)", start_at("Flight1", 16, 10), end_at("Flight1", 19, 55)])],
   "How long is the flight?",
-  "(durationInMinutes Flight1 225)",
+  "(duration (WhenFn Flight1) (MeasureFn 225 MinuteDuration))",
   f"(clockTimeAddition {clk(16, 10)} 0 225 {clk(19, 55)} 0)",
   "3 hours 45 minutes")
 
@@ -442,7 +440,7 @@ P(33, "sleep_length",
     [person("Tom"), "(instance TomsSleep Sleeping)", "(experiencer TomsSleep Tom)",
      start_at("TomsSleep", 22, 50), end_at("TomsSleep", 6, 20)])],
   "How long did he sleep?",
-  "(durationInMinutes TomsSleep 450)",
+  "(duration (WhenFn TomsSleep) (MeasureFn 450 MinuteDuration))",
   f"(clockTimeAddition {clk(22, 50)} 0 450 {clk(6, 20)} 1)",
   "7 hours 30 minutes")
 
@@ -485,32 +483,37 @@ P(36, "vacation_last_day",
 P(37, "marathon_finish",
   [("A runner runs a 26.2-mile race at 8 minutes 30 seconds per mile.",
     ["(instance Runner1 Human)", "(instance Race1 Running)", "(agent Race1 Runner1)", "(path Race1 RacePath)",
-     "(length RacePath (MeasureFn 26.2 Mile))", "(minutesPerMile Race1 8.5)"]),
+     "(length RacePath (MeasureFn 26.2 Mile))",
+     "(measure Race1 (SpeedFn (MeasureFn 1 Mile) (MeasureFn 8.5 MinuteDuration)))"]),
    ("She starts at 7:00 AM.", [start_at("Race1", 7, 0)])],
   "At what time does she finish?",
   f"(instance RaceFinishMinute {clk(10, 42)})",
   f"(clockTimeAddition {clk(7, 0)} 0 222 {clk(10, 42)} 0)",
   "about 10:42:42 AM (she finishes during the minute 10:42)",
   given=["(meetsTemporally (WhenFn Race1) RaceFinishMinute)"],
-  background=decl("minutesPerMile", "Process", "RealNumber") + [
+  background=[
       ";; time = distance x pace, in whole minutes (the minute in which the race ends)",
-      "(=> (and (path ?P ?PATH) (length ?PATH (MeasureFn ?L Mile)) (minutesPerMile ?P ?R)) (durationInMinutes ?P (FloorFn (MultiplicationFn ?L ?R))))"])
+      "(=> (and (path ?P ?PATH) (length ?PATH (MeasureFn ?L Mile)) (measure ?P (SpeedFn (MeasureFn 1 Mile) (MeasureFn ?R MinuteDuration)))) (duration (WhenFn ?P) (MeasureFn (FloorFn (MultiplicationFn ?L ?R)) MinuteDuration)))"])
+
 
 P(38, "drive_arrival",
   [("Raj drives 180 miles at 60 miles per hour.",
-    [person("Raj"), "(instance RajsTrip Driving)", "(agent RajsTrip Raj)", "(tripMiles RajsTrip 180)",
-     "(tripSpeedMph RajsTrip 60)"]),
+    [person("Raj"), "(instance RajsTrip Driving)", "(agent RajsTrip Raj)", "(path RajsTrip RajsRoute)",
+     "(length RajsRoute (MeasureFn 180 Mile))",
+     "(measure RajsTrip (SpeedFn (MeasureFn 60 Mile) (MeasureFn 1 HourDuration)))"]),
    ("He leaves at 1:30 PM and stops for lunch for 20 minutes during the trip.",
-    [start_at("RajsTrip", 13, 30), "(stopMinutes RajsTrip 20)"])],
+    [start_at("RajsTrip", 13, 30), "(instance RajsLunch Eating)", "(agent RajsLunch Raj)",
+     "(during (WhenFn RajsLunch) (WhenFn RajsTrip))", mins("RajsLunch", 20)])],
   "At what time does he arrive?",
   f"(instance RajsArrival {clk(16, 50)})",
   f"(clockTimeAddition {clk(13, 30)} 0 200 {clk(16, 50)} 0)",
   "4:50 PM",
   given=["(meetsTemporally (WhenFn RajsTrip) RajsArrival)"],
-  background=decl("tripMiles", "Process", "Integer") + decl("tripSpeedMph", "Process", "Integer")
-  + decl("stopMinutes", "Process", "Integer") + [
-      ";; driving time is distance / speed; the trip also includes its stops",
-      "(=> (and (tripMiles ?T ?L) (tripSpeedMph ?T ?V) (stopMinutes ?T ?S) (equal (MultiplicationFn ?V ?M) (MultiplicationFn 60 ?L))) (durationInMinutes ?T (FloorFn (AdditionFn ?M ?S))))"])
+  background=[
+      ";; driving time is distance / speed (stated without division); the trip also",
+      ";; includes the stop made during it",
+      "(=> (and (path ?T ?P) (length ?P (MeasureFn ?L Mile)) (measure ?T (SpeedFn (MeasureFn ?V Mile) (MeasureFn 1 HourDuration))) (equal (MultiplicationFn ?V ?M) (MultiplicationFn 60 ?L)) (during (WhenFn ?S) (WhenFn ?T)) (duration (WhenFn ?S) (MeasureFn ?K MinuteDuration))) (duration (WhenFn ?T) (MeasureFn (FloorFn (AdditionFn ?M ?K)) MinuteDuration)))"])
+
 
 P(39, "fridays_october_2027", [],
   "How many Fridays are there in October 2027?",
@@ -555,17 +558,17 @@ P(43, "age_carl",
 
 P(44, "lease_last_day",
   [("A 12-month lease starts on September 1, 2026.",
-    ["(instance Lease1 Contract)", f"(instance LeaseStartDay {day(1, 'September', 2026)})",
-     "(leaseStart Lease1 LeaseStartDay)", "(leaseLengthInMonths Lease1 12)"])],
+    ["(instance Lease1 Renting)", f"(instance LeaseStartDay {day(1, 'September', 2026)})",
+     "(starts LeaseStartDay (WhenFn Lease1))", "(duration (WhenFn Lease1) (MeasureFn 12 MonthDuration))"])],
   "What is the last day of the lease?",
   f"(instance LeaseLastDay {day(31, 'August', 2027)})",
   f"(gregorianDayIndexDate 0 9 2027 {day(31, 'August', 2027)})",
   "Tuesday, August 31, 2027",
-  given=["(leaseLastDay Lease1 LeaseLastDay)"],
-  background=decl("leaseStart", "Contract", "Day") + decl("leaseLengthInMonths", "Contract", "Integer")
-  + decl("leaseLastDay", "Contract", "Day") + [
-      ";; a lease of ?K months from the first of month ?M ends on the day before the first of month ?M + ?K",
-      "(=> (and (leaseStart ?L ?S) (instance ?S (DayFn 1 (MonthFn ?MONTH (YearFn ?Y)))) (gregorianMonthNumber ?MONTH ?M) (leaseLengthInMonths ?L 12) (leaseLastDay ?L ?E) (gregorianDayIndexDate 0 ?M (FloorFn (AdditionFn ?Y 1)) ?DAY)) (instance ?E ?DAY))"])
+  given=["(instance LeaseLastDay Day)", "(finishes LeaseLastDay (WhenFn Lease1))"],
+  background=[
+      ";; a 12-month period from the first of month ?M ends on the day before the first of month ?M a year later",
+      "(=> (and (starts ?S (WhenFn ?L)) (instance ?S (DayFn 1 (MonthFn ?MONTH (YearFn ?Y)))) (gregorianMonthNumber ?MONTH ?M) (duration (WhenFn ?L) (MeasureFn 12 MonthDuration)) (finishes ?E (WhenFn ?L)) (instance ?E Day) (gregorianDayIndexDate 0 ?M (FloorFn (AdditionFn ?Y 1)) ?DAY)) (instance ?E ?DAY))"])
+
 
 P(45, "bus_wait",
   [("A bus comes every 25 minutes, starting at 6:05 AM.",
@@ -583,7 +586,7 @@ P(46, "shift_length",
     [person("Dan"), "(instance DansShift Working)", "(agent DansShift Dan)", start_at("DansShift", 15, 30),
      end_at("DansShift", 0, 0)])],
   "How long is his shift?",
-  "(durationInMinutes DansShift 510)",
+  "(duration (WhenFn DansShift) (MeasureFn 510 MinuteDuration))",
   f"(clockTimeAddition {clk(15, 30)} 0 510 {clk(0, 0)} 1)",
   "8 hours 30 minutes")
 
@@ -610,7 +613,7 @@ P(49, "concert_music_time",
   f"(clockTimeAddition {clk(20, 0)} 0 195 {clk(23, 15)} 0)",
   "2 hours 55 minutes",
   background=decl("musicMinutes", "Process", "Integer") + [
-      "(=> (and (durationInMinutes ?C ?T) (during (WhenFn ?B) (WhenFn ?C)) (durationInMinutes ?B ?K)) (musicMinutes ?C (FloorFn (SubtractionFn ?T ?K))))"])
+      "(=> (and (duration (WhenFn ?C) (MeasureFn ?T MinuteDuration)) (during (WhenFn ?B) (WhenFn ?C)) (duration (WhenFn ?B) (MeasureFn ?K MinuteDuration))) (musicMinutes ?C (FloorFn (SubtractionFn ?T ?K))))"])
 
 P(50, "painting_finish",
   [("Kim starts painting a house on Thursday, April 1, 2027.",
@@ -635,17 +638,17 @@ P(51, "election_day_2028",
 
 P(52, "free_trial_charge",
   [("A 30-day free trial starts today, December 8, 2026, and today counts as the first day.",
-    ["(instance Trial1 Process)", f"(instance Today {day(8, 'December', 2026)})", "(trialFirstDay Trial1 Today)",
-     "(trialLengthInDays Trial1 30)"]),
+    ["(instance Trial1 Process)", f"(instance Today {day(8, 'December', 2026)})", "(starts Today (WhenFn Trial1))",
+     "(duration (WhenFn Trial1) (MeasureFn 30 DayDuration))"]),
    ("You are charged the day after the trial ends.",
-    ["(=> (and (trialFirstDay ?T ?F) (trialLengthInDays ?T ?N) (chargeDay ?T ?C)) (dayOffset ?F ?N ?C))"])],
+    ["(instance Charge1 FinancialTransaction)",
+     "(=> (and (finishes ?L (WhenFn Trial1)) (instance ?L Day) (dayOffset ?L 1 ?C)) (during (WhenFn Charge1) ?C))"])],
   "On what date are you charged?",
-  f"(instance TrialChargeDay {day(7, 'January', 2027)})",
+  f"(exists (?C) (and (during (WhenFn Charge1) ?C) (instance ?C {day(7, 'January', 2027)})))",
   f"(gregorianDayIndexDate 38 12 2026 {day(7, 'January', 2027)})",
   "Thursday, January 7, 2027",
-  given=["(instance TrialChargeDay Day)", "(chargeDay Trial1 TrialChargeDay)"],
-  background=decl("trialFirstDay", "Process", "Day") + decl("trialLengthInDays", "Process", "Integer")
-  + decl("chargeDay", "Process", "Day"))
+  given=["(instance TrialLastDay Day)", "(finishes TrialLastDay (WhenFn Trial1))"])
+
 
 P(53, "fiscal_quarter",
   [("A company's year begins on October 1, and each quarter is three months.",
@@ -687,15 +690,15 @@ P(55, "tenth_watering",
 P(56, "swim_together",
   [("Jo swims every 4 days and Al swims every 6 days.",
     [person("Jo"), person("Al"),
-     "(=> (and (dayOffset Today ?N ?D) (greaterThanOrEqualTo ?N 0) (equal (RemainderFn ?N 4) 0)) (swimsOn Jo ?D))",
-     "(=> (and (dayOffset Today ?N ?D) (greaterThanOrEqualTo ?N 0) (equal (RemainderFn ?N 6) 0)) (swimsOn Al ?D))"]),
+     "(=> (and (dayOffset Today ?N ?D) (greaterThanOrEqualTo ?N 0) (equal (RemainderFn ?N 4) 0)) (exists (?S) (and (instance ?S Swimming) (agent ?S Jo) (during (WhenFn ?S) ?D))))",
+     "(=> (and (dayOffset Today ?N ?D) (greaterThanOrEqualTo ?N 0) (equal (RemainderFn ?N 6) 0)) (exists (?S) (and (instance ?S Swimming) (agent ?S Al) (during (WhenFn ?S) ?D))))"]),
    ("They both swim today, December 8, 2026.", [f"(instance Today {day(8, 'December', 2026)})"])],
   "On what date will they next both swim on the same day?",
-  "(and (swimsOn Jo BothSwimDay) (swimsOn Al BothSwimDay))",
+  "(and (exists (?S1) (and (instance ?S1 Swimming) (agent ?S1 Jo) (during (WhenFn ?S1) BothSwimDay))) (exists (?S2) (and (instance ?S2 Swimming) (agent ?S2 Al) (during (WhenFn ?S2) BothSwimDay))))",
   f"(gregorianDayIndexDate 20 12 2026 {day(20, 'December', 2026)})",
   "Sunday, December 20, 2026 (12 days later; the query checks only that both swim then, not that no earlier day qualifies)",
-  given=[f"(instance BothSwimDay {day(20, 'December', 2026)})"],
-  background=decl("swimsOn", "Human", "Day"))
+  given=[f"(instance BothSwimDay {day(20, 'December', 2026)})"])
+
 
 P(57, "century_2026", [],
   "In which century is the year 2026?",
@@ -749,17 +752,16 @@ P(61, "blinks_per_day",
 
 P(62, "forty_week_course",
   [("A 40-week course starts on Monday, January 11, 2027.",
-    ["(instance Course1 EducationalCourse)", f"(instance CourseStartDay {day(11, 'January', 2027)})",
-     "(courseStartDay Course1 CourseStartDay)", "(courseLengthInWeeks Course1 40)"]),
+    ["(instance Course1 EducationalProcess)", f"(instance CourseStartDay {day(11, 'January', 2027)})",
+     "(starts CourseStartDay (WhenFn Course1))", "(duration (WhenFn Course1) (MeasureFn 40 WeekDuration))"]),
    ("Each course week runs Monday through Sunday.",
-    ["(=> (and (courseStartDay ?C ?S) (courseLengthInWeeks ?C ?W) (courseLastDay ?C ?E)) (dayOffset ?S (FloorFn (SubtractionFn (MultiplicationFn 7 ?W) 1)) ?E))"])],
+    ["(=> (and (finishes ?E (WhenFn Course1)) (instance ?E Day)) (instance ?E Sunday))"])],
   "On what date does the course end?",
   f"(instance CourseLastDay {day(17, 'October', 2027)})",
   f"(gregorianDayIndexDate 290 1 2027 {day(17, 'October', 2027)})",
   "Sunday, October 17, 2027",
-  given=["(instance CourseLastDay Day)", "(courseLastDay Course1 CourseLastDay)"],
-  background=decl("courseStartDay", "Process", "Day") + decl("courseLengthInWeeks", "Process", "Integer")
-  + decl("courseLastDay", "Process", "Day"))
+  given=["(instance CourseLastDay Day)", "(finishes CourseLastDay (WhenFn Course1))"])
+
 
 OBSERVED = [
     "(=> (and (observedOn ?H ?O) (not (instance ?H Saturday)) (not (instance ?H Sunday))) (dayOffset ?H 0 ?O))",
@@ -830,7 +832,7 @@ P(68, "soup_time",
   [("A pot of soup cooks from 3:10 PM until 5:45 PM.",
     ["(instance SoupCooking Cooking)", start_at("SoupCooking", 15, 10), end_at("SoupCooking", 17, 45)])],
   "How long does it cook?",
-  "(durationInMinutes SoupCooking 155)",
+  "(duration (WhenFn SoupCooking) (MeasureFn 155 MinuteDuration))",
   f"(clockTimeAddition {clk(15, 10)} 0 155 {clk(17, 45)} 0)",
   "2 hours 35 minutes")
 
@@ -839,7 +841,7 @@ P(69, "test_break",
     ["(instance Test1 EducationalProcess)", start_at("Test1", 13, 30), mins("Test1", 180)]),
    ("Students get a break at the halfway point.",
     ["(instance TestBreak RecreationOrExercise)",
-     "(=> (and (starts ?S (WhenFn Test1)) (instance ?S (MinuteFn ?M (HourFn ?H Day))) (durationInMinutes Test1 ?N) (equal (MultiplicationFn 2 ?HALF) ?N) (clockTimeAddition (MinuteFn ?M (HourFn ?H Day)) 0 ?HALF ?C ?DAYS) (starts ?B (WhenFn TestBreak))) (instance ?B ?C))"])],
+     "(=> (and (starts ?S (WhenFn Test1)) (instance ?S (MinuteFn ?M (HourFn ?H Day))) (duration (WhenFn Test1) (MeasureFn ?N MinuteDuration)) (equal (MultiplicationFn 2 ?HALF) ?N) (clockTimeAddition (MinuteFn ?M (HourFn ?H Day)) 0 ?HALF ?C ?DAYS) (starts ?B (WhenFn TestBreak))) (instance ?B ?C))"])],
   "At what time does the break start?",
   f"(instance TestBreakStart {clk(15, 0)})",
   f"(clockTimeAddition {clk(13, 30)} 0 90 {clk(15, 0)} 0)",
@@ -882,10 +884,9 @@ P(74, "first_birthday_weekday",
   "(instance FirstBirthday Tuesday)",
   f"(dayOfWeek {day(8, 'December', 2026)} Tuesday)",
   "Tuesday",
-  given=["(nthBirthday Baby2 1 FirstBirthday)"],
-  background=decl("nthBirthday", "Human", "Integer", "Day") + [
-      ";; the ?N-th birthday is the same day of the same month, ?N years later (not for February 29)",
-      "(=> (and (birthdate ?P ?B) (instance ?B (DayFn ?D (MonthFn ?M (YearFn ?Y)))) (nthBirthday ?P ?N ?X)) (instance ?X (DayFn ?D (MonthFn ?M (YearFn (FloorFn (AdditionFn ?Y ?N)))))))"])
+  given=["(=> (birthday Baby2 ?C) (instance FirstBirthday ?C))",
+         "(ageInYearsOn Baby2 FirstBirthday 1)"])
+
 
 P(75, "black_friday_sale",
   [("A sale runs from the day after Thanksgiving 2027 until the Monday immediately after it, including both days.",
@@ -901,7 +902,7 @@ P(75, "black_friday_sale",
 P(76, "phone_charging",
   [("A phone gains 1% of charge every 1.5 minutes.",
     ["(instance Phone1 Telephone)", "(instance Charging1 Process)", "(patient Charging1 Phone1)",
-     "(=> (and (chargePercentAtStart Charging1 ?P) (equal (MultiplicationFn 2 ?N) (MultiplicationFn 3 (SubtractionFn 100 ?P)))) (durationInMinutes Charging1 ?N))"]),
+     "(=> (and (chargePercentAtStart Charging1 ?P) (equal (MultiplicationFn 2 ?N) (MultiplicationFn 3 (SubtractionFn 100 ?P)))) (duration (WhenFn Charging1) (MeasureFn ?N MinuteDuration)))"]),
    ("It is at 20% at 10:00 PM.", ["(chargePercentAtStart Charging1 20)", start_at("Charging1", 22, 0)])],
   "At what time will it be fully charged?",
   f"(instance FullChargeMinute {clk(0, 0)})",
@@ -913,36 +914,36 @@ P(76, "phone_charging",
 P(77, "turkey_start",
   [("A turkey roasts for 20 minutes per pound plus 15 minutes, then rests for 30 minutes.",
     ["(instance Turkey1 (FoodForFn Human))", "(instance Roasting1 Cooking)", "(patient Roasting1 Turkey1)",
-     "(=> (and (patient Roasting1 ?T) (weightInPounds ?T ?W)) (durationInMinutes Roasting1 (FloorFn (AdditionFn (MultiplicationFn 20 ?W) 15))))",
+     "(=> (and (patient Roasting1 ?T) (weight ?T (MeasureFn ?W PoundMass))) (duration (WhenFn Roasting1) (MeasureFn (FloorFn (AdditionFn (MultiplicationFn 20 ?W) 15)) MinuteDuration)))",
      "(instance Resting1 Process)", "(patient Resting1 Turkey1)", mins("Resting1", 30),
      "(meetsTemporally (WhenFn Roasting1) (WhenFn Resting1))"]),
-   ("A 6-pound turkey must be ready at 5:00 PM.", ["(weightInPounds Turkey1 6)", end_at("Resting1", 17, 0)])],
+   ("A 6-pound turkey must be ready at 5:00 PM.", ["(weight Turkey1 (MeasureFn 6 PoundMass))", end_at("Resting1", 17, 0)])],
   "At what time must it go in the oven?",
   f"(instance RoastingStart {clk(14, 15)})",
   f"(clockTimeAddition {clk(17, 0)} 0 -165 {clk(14, 15)} 0)",
   "2:15 PM",
-  given=["(starts RoastingStart (WhenFn Roasting1))"],
-  background=decl("weightInPounds", "Object", "Integer"))
+  given=["(starts RoastingStart (WhenFn Roasting1))"])
+
 
 P(78, "dst_spring_sleep",
   [("On the night daylight saving time starts in the US, clocks jump from 2:00 AM to 3:00 AM.",
-    ["(=> (and (spansClockChange ?P 60) (starts ?S (WhenFn ?P)) (instance ?S (MinuteFn ?SM (HourFn ?SH Day))) (meetsTemporally (WhenFn ?P) ?F) (instance ?F (MinuteFn ?FM (HourFn ?FH Day))) (clockTimeAddition (MinuteFn ?SM (HourFn ?SH Day)) 0 (FloorFn (AdditionFn ?N 60)) (MinuteFn ?FM (HourFn ?FH Day)) ?DAYS)) (durationInMinutes ?P ?N))"]),
+    ["(=> (and (spansClockChange ?P 60) (starts ?S (WhenFn ?P)) (instance ?S (MinuteFn ?SM (HourFn ?SH Day))) (meetsTemporally (WhenFn ?P) ?F) (instance ?F (MinuteFn ?FM (HourFn ?FH Day))) (clockTimeAddition (MinuteFn ?SM (HourFn ?SH Day)) 0 (FloorFn (AdditionFn ?N 60)) (MinuteFn ?FM (HourFn ?FH Day)) ?DAYS)) (duration (WhenFn ?P) (MeasureFn ?N MinuteDuration)))"]),
    ("Pat goes to bed at 11:00 PM and wakes at 7:00 AM by the clock.",
     [person("Pat"), "(instance PatsSleep Sleeping)", "(experiencer PatsSleep Pat)", "(spansClockChange PatsSleep 60)",
      start_at("PatsSleep", 23, 0), end_at("PatsSleep", 7, 0)])],
   "How long did Pat sleep?",
-  "(durationInMinutes PatsSleep 420)",
+  "(duration (WhenFn PatsSleep) (MeasureFn 420 MinuteDuration))",
   f"(clockTimeAddition {clk(23, 0)} 0 480 {clk(7, 0)} 1)",
   "7 hours",
   background=decl("spansClockChange", "Process", "Integer"))
 
 P(79, "dst_fall_party",
   [("On the night daylight saving time ends, clocks go back from 2:00 AM to 1:00 AM.",
-    ["(=> (and (spansClockChange ?P -60) (starts ?S (WhenFn ?P)) (instance ?S (MinuteFn ?SM (HourFn ?SH Day))) (meetsTemporally (WhenFn ?P) ?F) (instance ?F (MinuteFn ?FM (HourFn ?FH Day))) (clockTimeAddition (MinuteFn ?SM (HourFn ?SH Day)) 0 (FloorFn (SubtractionFn ?N 60)) (MinuteFn ?FM (HourFn ?FH Day)) ?DAYS)) (durationInMinutes ?P ?N))"]),
+    ["(=> (and (spansClockChange ?P -60) (starts ?S (WhenFn ?P)) (instance ?S (MinuteFn ?SM (HourFn ?SH Day))) (meetsTemporally (WhenFn ?P) ?F) (instance ?F (MinuteFn ?FM (HourFn ?FH Day))) (clockTimeAddition (MinuteFn ?SM (HourFn ?SH Day)) 0 (FloorFn (SubtractionFn ?N 60)) (MinuteFn ?FM (HourFn ?FH Day)) ?DAYS)) (duration (WhenFn ?P) (MeasureFn ?N MinuteDuration)))"]),
    ("A party runs from 11:00 PM until 3:00 AM by the clock.",
     ["(instance Party2 SocialParty)", "(spansClockChange Party2 -60)", start_at("Party2", 23, 0), end_at("Party2", 3, 0)])],
   "How long is the party?",
-  "(durationInMinutes Party2 300)",
+  "(duration (WhenFn Party2) (MeasureFn 300 MinuteDuration))",
   f"(clockTimeAddition {clk(23, 0)} 0 240 {clk(3, 0)} 1)",
   "5 hours",
   background=decl("spansClockChange", "Process", "Integer"))
@@ -1048,7 +1049,7 @@ P(90, "snooze_alarm",
     [person("Joe"), "(instance Alarm1 Process)", start_at("Alarm1", 6, 45)]),
    ("He hits snooze three times, and each snooze lasts 9 minutes.",
     ["(instance Snoozing1 Process)", "(meetsTemporally (WhenFn Alarm1) (WhenFn Snoozing1))",
-     "(=> (and (snoozeCount Snoozing1 ?K) (snoozeLengthMinutes Snoozing1 ?L)) (durationInMinutes Snoozing1 (FloorFn (MultiplicationFn ?K ?L))))",
+     "(=> (and (snoozeCount Snoozing1 ?K) (snoozeLengthMinutes Snoozing1 ?L)) (duration (WhenFn Snoozing1) (MeasureFn (FloorFn (MultiplicationFn ?K ?L)) MinuteDuration)))",
      "(snoozeCount Snoozing1 3)", "(snoozeLengthMinutes Snoozing1 9)", mins("Alarm1", 0)]),
    ("He gets up immediately after the last snooze ends.",
     ["(instance GettingUp1 Process)", "(agent GettingUp1 Joe)", "(meetsTemporally (WhenFn Snoozing1) (WhenFn GettingUp1))"])],
@@ -1064,15 +1065,14 @@ P(91, "binge_watching",
     [person("Mia"), "(instance Watching1 Process)", "(experiencer Watching1 Mia)", "(episodeCount Watching1 8)",
      "(episodeLengthMinutes Watching1 42)", start_at("Watching1", 19, 30)]),
    ("She takes a 10-minute break immediately after the fourth episode.",
-    ["(breakMinutes Watching1 10)",
-     "(=> (and (episodeCount ?W ?K) (episodeLengthMinutes ?W ?L) (breakMinutes ?W ?B)) (durationInMinutes ?W (FloorFn (AdditionFn (MultiplicationFn ?K ?L) ?B))))"])],
+    ["(instance MiasBreak RecreationOrExercise)", "(during (WhenFn MiasBreak) (WhenFn Watching1))", mins("MiasBreak", 10),
+     "(=> (and (episodeCount ?W ?K) (episodeLengthMinutes ?W ?L) (during (WhenFn ?B) (WhenFn ?W)) (duration (WhenFn ?B) (MeasureFn ?M MinuteDuration))) (duration (WhenFn ?W) (MeasureFn (FloorFn (AdditionFn (MultiplicationFn ?K ?L) ?M)) MinuteDuration)))"])],
   "At what time does she finish?",
   f"(instance WatchingEnd {clk(1, 16)})",
   f"(clockTimeAddition {clk(19, 30)} 0 346 {clk(1, 16)} 1)",
   "1:16 AM the next day",
   given=["(meetsTemporally (WhenFn Watching1) WatchingEnd)"],
-  background=decl("episodeCount", "Process", "Integer") + decl("episodeLengthMinutes", "Process", "Integer")
-  + decl("breakMinutes", "Process", "Integer"))
+  background=decl("episodeCount", "Process", "Integer") + decl("episodeLengthMinutes", "Process", "Integer"))
 
 P(92, "event_chain",
   [("Event C is on Saturday, January 30, 2027.",
@@ -1091,15 +1091,13 @@ P(92, "event_chain",
 P(93, "three_week_trip",
   [("A 3-week trip starts on Saturday, June 19, 2027.",
     ["(instance Trip1 Translocation)", f"(instance TripFirstDay {day(19, 'June', 2027)})",
-     "(=> (and (tripFirstDay ?T ?F) (tripLengthInDays ?T ?N) (tripLastDay ?T ?L)) (dayOffset ?F (FloorFn (SubtractionFn ?N 1)) ?L))",
-     "(tripFirstDay Trip1 TripFirstDay)", "(tripLengthInDays Trip1 21)"])],
+     "(starts TripFirstDay (WhenFn Trip1))", "(duration (WhenFn Trip1) (MeasureFn 3 WeekDuration))"])],
   "On what date is the last day of the trip?",
   f"(instance TripLastDay {day(9, 'July', 2027)})",
   f"(gregorianDayIndexDate 39 6 2027 {day(9, 'July', 2027)})",
   "Friday, July 9, 2027",
-  given=["(instance TripLastDay Day)", "(tripLastDay Trip1 TripLastDay)"],
-  background=decl("tripFirstDay", "Process", "Day") + decl("tripLengthInDays", "Process", "Integer")
-  + decl("tripLastDay", "Process", "Day"))
+  given=["(instance TripLastDay Day)", "(finishes TripLastDay (WhenFn Trip1))"])
+
 
 P(94, "days_to_valentines",
   [("Today is January 20.", [f"(instance Today {day(20, 'January', 2027)})"])],
@@ -1153,7 +1151,7 @@ P(99, "night_length",
     ["(instance Night1 NightTime)", "(instance Night1Process Process)", "(equal (WhenFn Night1Process) Night1)",
      start_at("Night1Process", 16, 31), end_at("Night1Process", 7, 12)])],
   "How long is the night?",
-  "(durationInMinutes Night1Process 881)",
+  "(duration (WhenFn Night1Process) (MeasureFn 881 MinuteDuration))",
   f"(clockTimeAddition {clk(16, 31)} 0 881 {clk(7, 12)} 1)",
   "14 hours 41 minutes")
 

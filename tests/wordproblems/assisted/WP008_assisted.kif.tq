@@ -10,7 +10,7 @@
 (time 60)
 
 ;; A parking space costs $40 per day.
-(instance ParkingSpace1 Region)
+(instance ParkingSpace1 ParkingRegion)
 (dailyRentInDollars ParkingSpace1 40)
 
 ;; Kim rents it for every day during February 2028.
@@ -18,28 +18,24 @@
 (instance KimsRenting Renting)
 (agent KimsRenting Kim)
 (patient KimsRenting ParkingSpace1)
-(rentalMonth KimsRenting 2 2028)
+(equal (WhenFn KimsRenting) February2028)
+(instance February2028 (MonthFn February (YearFn 2028)))
 
 ;; Background knowledge this problem needs that is in neither SUMO nor
 ;; the temporal theory (see also tests/wordproblems/background.kif).
+;; SUMO's contractedRentalPrice (Catalog.kif) prices a class of objects under
+;; an agreement; a rate for one object needs a relation of its own
 (instance dailyRentInDollars BinaryPredicate)
 (domain dailyRentInDollars 1 Object)
 (domain dailyRentInDollars 2 Integer)
-(instance rentalMonth TernaryPredicate)
-(domain rentalMonth 1 Process)
-(domain rentalMonth 2 Integer)
-(domain rentalMonth 3 Integer)
-(instance totalRentInDollars BinaryPredicate)
-(domain totalRentInDollars 1 Process)
-(domain totalRentInDollars 2 Integer)
 ;; renting for every day of a month costs the daily rent times the days of the month
-(=> (and (rentalMonth ?R ?M ?Y) (patient ?R ?X) (dailyRentInDollars ?X ?P) (daysInGregorianMonth ?M ?Y ?N)) (totalRentInDollars ?R (FloorFn (MultiplicationFn ?P ?N))))
+(=> (and (patient ?R ?X) (dailyRentInDollars ?X ?P) (equal (WhenFn ?R) ?I) (instance ?I (MonthFn ?MONTH (YearFn ?Y))) (gregorianMonthNumber ?MONTH ?M) (daysInGregorianMonth ?M ?Y ?N)) (transactionAmount ?R (MeasureFn (MultiplicationFn ?P ?N) UnitedStatesDollar)))
 
 ;; The core computation, asserted (diagnostic variant)
 (daysInGregorianMonth 2 2028 29)
 
 ;; How much does she pay?
 (query
-  (totalRentInDollars KimsRenting 1160))
+  (transactionAmount KimsRenting (MeasureFn 1160 UnitedStatesDollar)))
 
 (answer yes)

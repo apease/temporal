@@ -12,8 +12,9 @@
 #
 # Environment:
 #   SUMO      the sumo executable (default: sumo)
-#   KBDIR     the directory holding Merge.kif and Mid-level-ontology.kif
-#             (default: ~/.sigmakee/KBs)
+#   KBDIR     the directory holding the SUMO files the tests use: Merge.kif,
+#             Mid-level-ontology.kif, Media.kif (holidays), FinancialOntology.kif
+#             (loans) and TransportDetail.kif (parking) (default: ~/.sigmakee/KBs)
 #   VAMPIRE   the Vampire executable for the subprocess backend (default: vampire)
 #   DB        the LMDB database to build and use (default: a temporary directory)
 #   LIMIT     the prover time limit in seconds (default: 60)
@@ -119,6 +120,7 @@ EOF
 
 if [ ! -d "$DB" ]; then
   "$SUMO" -q --db "$DB" load -f "$work/Merge.kif" -f "$KBDIR/Mid-level-ontology.kif" \
+    -f "$KBDIR/Media.kif" -f "$KBDIR/FinancialOntology.kif" -f "$KBDIR/TransportDetail.kif" \
     -f "$here/temporal-structural.kif" -f "$here/temporal-core.kif" \
     -f "$here/temporal-accelerators.kif" -f "$here/temporal-anchors.kif" \
     -f "$here/tests/wordproblems/background.kif" </dev/null >/dev/null 2>&1 \

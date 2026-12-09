@@ -28,17 +28,23 @@ Each problem is formalized in `scripts/wordproblems_data.py`, from which
 Comparing the three shows where a failure lies: in the calendar arithmetic,
 in the reasoning about the situation, or only in doing both at once.
 
-The knowledge base is Merge.kif (patched, see below), Mid-level-ontology.kif,
-the four `temporal-*.kif` files and `tests/wordproblems/background.kif`, which
-holds the general rules the problems share:
+The knowledge base is SUMO's Merge.kif, Mid-level-ontology.kif, Media.kif
+(holidays), FinancialOntology.kif (loans) and TransportDetail.kif (parking);
+the four `temporal-*.kif` files; and `tests/wordproblems/background.kif`,
+which holds the general rules the problems share:
 
+* the clock arithmetic of a process: its start minute, its `duration` and the
+  minute that follows it;
 * `dayOffset`: one day is N days after another, with its rules to and from
   dates and weekdays;
-* `durationInMinutes`: a process's length in whole minutes, and the rules
-  linking its start minute, its length and the minute that follows it;
-* `businessDayCount`, `ageInYearsOn`;
-* the date rules of the US holidays (Thanksgiving, Memorial Day, Labor Day,
-  and so on).
+* `businessDayCount`, and `age` on a given day from a `birthdate`;
+* the dates of the US holidays (Thanksgiving, Memorial Day, Labor Day, and
+  so on), and of any day of a recurring day-of-month class such as SUMO's
+  `(DayFn 25 December)`;
+* the last day of a process measured in whole days or weeks.
+
+The formalizations use SUMO's own terms wherever SUMO has one; the next
+section lists the few relations the tests add, and why.
 
 Every test was run with `sumo test --lang tff` (SInE preselection, TFF
 translation), a 60 s prover limit and three Vampire configurations:
@@ -61,7 +67,7 @@ Problems proved, out of 100:
 |---|---|---|---|---|
 | full | 6 | 12 | 1 | 12 |
 | core | 49 | 50 | 14 | 50 |
-| assisted | 29 | 64 | not run | 64 |
+| assisted | 28 | 61 | not run | 62 |
 
 Outcome of each full problem:
 
@@ -70,16 +76,16 @@ Outcome of each full problem:
 | Proved | 12: 015, 020, 026, 042, 043, 053, 055, 057, 059, 061, 080, 098 |
 | Formalization wrong or partial (too hard to fix) | 5: 039, 045, 056, 087, 088 |
 | Information missing from SUMO or the temporal theory | 4: 002, 021, 037, 081 |
-| Proving takes too long | 79: 001, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 016, 017, 018, 019, 022, 023, 024, 025, 027, 028, 029, 030, 031, 032, 033, 034, 035, 036, 038, 040, 041, 044, 046, 047, 048, 049, 050, 051, 052, 054, 058, 060, 062, 063, 064, 065, 066, 067, 068, 069, 070, 071, 072, 073, 074, 075, 076, 077, 078, 079, 082, 083, 084, 085, 086, 089, 090, 091, 092, 093, 094, 095, 096, 097, 099, 100 |
-| Other | 0:  |
+| Proving takes too long | 74: 001, 003, 004, 005, 006, 008, 009, 010, 011, 012, 013, 016, 017, 018, 019, 022, 023, 024, 025, 027, 028, 029, 030, 031, 032, 033, 034, 035, 036, 038, 040, 041, 044, 046, 047, 048, 049, 050, 051, 054, 058, 060, 063, 064, 065, 066, 067, 068, 069, 070, 071, 072, 073, 074, 075, 076, 077, 078, 079, 082, 083, 084, 085, 086, 089, 090, 091, 092, 094, 095, 096, 097, 099, 100 |
+| Other | 5: 007, 014, 052, 062, 093 |
 
-Of the 79 problems that take too long:
+Of the 74 problems that take too long:
 
-* in 47, the calendar or clock computation alone does not prove within
+* in 44, the calendar or clock computation alone does not prove within
   60 s;
-* in 16, the computation proves alone and the problem proves once the
+* in 15, the computation proves alone and the problem proves once the
   computation is asserted.  The prover cannot do both within the limit;
-* in 16, the computation proves alone, but the problem does not prove
+* in 15, the computation proves alone, but the problem does not prove
   even with it asserted.  The reasoning about the situation (start and end
   minutes, day offsets, holiday rules) is what takes too long.
 
@@ -87,6 +93,46 @@ No problem failed because its formalization was found to be wrong.  The
 formalizations classed as "wrong or partial" are deliberately partial: they
 check the answer without expressing all of the question (a count, a "first",
 an unformalized rule).
+
+## SUMO terms, and the relations the tests add
+
+Each problem is stated with SUMO's own vocabulary where SUMO has a term for the
+idea, for example:
+
+| Idea | SUMO term used |
+|---|---|
+| how long a process lasts | `(duration (WhenFn ?P) (MeasureFn ?N MinuteDuration))` (also `DayDuration`, `WeekDuration`, `MonthDuration`) |
+| the first and the last day of a process | `(starts ?DAY (WhenFn ?P))`, `(finishes ?DAY (WhenFn ?P))` |
+| a person's birth date and birthday | `birthdate`, `(birthday ?P (DayFn 14 March))` |
+| a holiday | `ChristmasDay`, `USThanksgivingDay`, `USHoliday`, `FixedHoliday`, `MoveableHoliday` (Media.kif) |
+| a loan and its due date | `Loan`, `maturityDate` (FinancialOntology.kif) |
+| a distance, a speed, a pace | `path`, `length`, `(measure ?P (SpeedFn ...))` |
+| a weight | `(weight ?X (MeasureFn 6 PoundMass))` |
+| what a rental costs | `Renting`, `transactionAmount` |
+
+New holidays are defined the way Media.kif defines `ChristmasDay`, for
+example `(subclass USIndependenceDay (DayFn 4 July))`.
+
+A problem adds a relation of its own only for an idea SUMO has no term for:
+
+| Relation | Problems | Why SUMO's terms are not enough |
+|---|---|---|
+| `dayOffset` | many | a day ?N days after another.  It abbreviates `(duration (TimeIntervalFn (BeginFn ?D1) (BeginFn ?D2)) (MeasureFn ?N DayDuration))`, which background.kif states as its meaning, and also covers 0 and negative ?N |
+| `ageInYearsOn` | 42, 43, 74 | a person's age on a given day.  It means `(holdsDuring ?DAY (age ?P (MeasureFn ?N YearDuration)))`, which background.kif states, but `holdsDuring` takes a formula, and Sigma-rs leaves such axioms out of FOF and TFF problems (defect 9) |
+| `businessDayCount` | 27, 50, 65, 96 | counting the business days in a span |
+| `scheduledRepaymentDay` | 1 | the due date before it is moved off a weekend; the date after that is `maturityDate` |
+| `dailyRentInDollars` | 8 | `contractedRentalPrice` prices a class of objects under an `Agreement`, not one object |
+| `nthDose`, `nthMeetingDay`, `nthWateringDay` | 34, 35, 55 | the ?K-th occurrence of a recurring event (`frequency` gives the interval, but not an ordinal) |
+| `fiscalQuarterOf` | 53 | `QuarterFn` names calendar quarters of a `Year`, not fiscal quarters |
+| `centuryOfYear` | 57 | `CenturyDuration` is a unit of time, not the numbered century of a year |
+| `twelveHourReading` | 59 | how a time reads on a 12-hour clock (`PostMeridiem` is used) |
+| `dayLengthInHours`, `clockSetbackHours` | 80 | SUMO says every `Day` lasts one `DayDuration`, so a 25-hour civil day cannot be stated with `duration` |
+| `spansClockChange` | 78, 79 | a clock change during a process |
+| `monthOffset` | 83 | a date a number of months earlier or later |
+| `observedOn` | 63, 64 | the day a holiday is observed; SUMO's `observesHoliday` says who observes it |
+| the clock, schedule and count relations of single problems | 13, 25, 45, 49, 54, 60, 61, 65, 66, 73, 76, 89, 90, 91 | opening hours, work schedules, bus timetables, clock drift, chimes, how many snoozes or episodes, and the like |
+| `USDaylightSavingTimeStartDay`, `USDaylightSavingTimeEndDay` | 22, 23, 80 | SUMO has no daylight saving time |
+
 
 ## Defects found, and the workarounds used
 
@@ -140,11 +186,26 @@ with fixes 1 to 3 applied; it skips any fix the Merge.kif already has.
   status `H`.
 * **Defect 7: LMDB reader slots leak** when `sumo` is killed.  The runner gives
   each run its own copy of the database.
-* **Real typing (compare defect 2).**  `MeasureFn` amounts, and `DivisionFn`, are typed
-  `$real` in TFF, which cuts them off from the theory's integer arithmetic.  So
-  the problems measure durations with the integer relation
-  `durationInMinutes` and day spans with `dayOffset`, not
-  `(duration ?P (MeasureFn ?N MinuteDuration))`.
+* **Real typing (defect 9).**  The number in `MeasureFn` is a `RealNumber`,
+  and `FloorFn` becomes TPTP's `$floor`, whose value is also `$real`.  So a rule
+  cannot pass a duration stated with SUMO's `(duration (WhenFn ?P) (MeasureFn ?N
+  MinuteDuration))` to a relation of the theory that takes an `Integer`, such
+  as `clockTimeAddition` or `dayOffset`.  Sigma-rs then makes a separate
+  real-valued copy of that relation, which no other axiom uses.  The problems
+  that add a duration to a clock time or count days from one (WP007, WP014,
+  WP052, WP062, WP093) are stated with SUMO's terms anyway; their assisted
+  tests, which proved when the durations were integers, now fail for this
+  reason.  `DivisionFn` is typed `$real` for the same
+  reason, so the problems avoid division.
+* **RemainderFn has the wrong sign (defect 10).**  Sigma-rs translates
+  `RemainderFn` to `$remainder_t`, which takes the sign of the dividend; SUMO's
+  takes the sign of the divisor (`$remainder_f`).  With the Integer guards now
+  in Merge.kif, SUMO's axiom relating `RemainderFn` to `FloorFn` then
+  contradicts the translation for any negative number, and the assisted tests
+  of WP002, WP054 and WP077, which subtract minutes, are refuted by their
+  axioms alone (U).
+* **`holdsDuring` is dropped (defect 9).**  Axioms that use it never reach the
+  prover, so a person's age on a day is stated with `ageInYearsOn`.
 * **SInE leaves out the clock-arithmetic rules** unless
   `SIGMA_PINNED_OWNERSHIP_DISABLE=1` is set; the runner sets it.
 * **The default strategy is weak.**  Sigma-rs's default `--mode vampire` single
@@ -159,105 +220,105 @@ Status: `T Ns` proved in N seconds, `-` time limit, `H` hung (killed),
 | Problem | Expected answer | Full sub | Full port | Full emb | Core sub | Core port | Core emb | Assisted sub | Assisted port | Outcome | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | WP001 loan_due | Monday, February 1, 2027 (January 31, 2027 is a Sunday) | - | - | H | - | - | H | - | - | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP002 walk_start | about 12:49 PM (the walk takes 130.4 minutes) | - | - | H | T 2s | T 3s | H | - | - | Information missing from SUMO or the temporal theory | The walking time is distance / speed (5 / 2.3 h). SUMO has no rule relating SpeedFn, a path's length and a duration, so the problem states one; it needs real division and CeilingFn, which Sigma-rs leaves as reals, and the prover cannot connect a real to the integer clock arithmetic. |
-| WP003 thanksgiving_2034 | Thursday, November 23, 2034 | - | - | H | - | - | H | T 7s | T 3s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP004 birthday_weekday | Sunday | - | - | H | - | - | H | - | T 3s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP005 train_arrival | 6:15 AM the next day | - | - | H | T 16s | T 8s | H | - | T 3s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP006 trial_period_end | Sunday, August 30, 2026 | - | - | H | - | - | H | - | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP007 meeting_lunch | 12:00 PM | - | - | H | T 16s | T 3s | H | - | T 32s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP008 parking_february | $1160 (February 2028 has 29 days) | - | - | H | - | - | H | T 9s | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP009 leap_birthdays | 5 times (2008, 2012, 2016, 2020, 2024) | - | - | H | T 2s | T 3s | H | T 2s | T 4s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP010 memorial_day_2027 | Monday, May 31, 2027 | - | - | H | - | - | H | T 8s | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP011 labor_day_2027 | Monday, September 6, 2027 | - | - | H | - | - | H | T 7s | T 3s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP012 mothers_day_2027 | Sunday, May 9, 2027 | - | - | H | - | - | H | T 8s | T 3s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP013 store_weekly_hours | 13 hours x 7 days = 91 hours | - | - | H | T 2s | T 3s | H | T 4s | T 3s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP014 movie_home | 10:03 PM (the movie ends at 9:43 PM) | - | - | H | T 16s | T 3s | H | - | T 5s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP015 hundred_days_weekday | Friday (100 = 14 weeks + 2 days) | - | T 3s | H | T 2s | T 2s | T 2s | - | T 4s | Proved |  |
-| WP016 christmas_2027_weekday | Saturday | - | - | H | - | - | H | - | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP002 walk_start | about 12:49 PM (the walk takes 130.4 minutes) | - | - | H | T 2s | T 2s | H | U | U | Information missing from SUMO or the temporal theory | The walking time is distance / speed (5 / 2.3 h). SUMO has no rule relating SpeedFn, a path's length and a duration, so the problem states one; it needs real division and CeilingFn, which Sigma-rs leaves as reals, and the prover cannot connect a real to the integer clock arithmetic. The assisted test is refuted by its axioms alone (U): Sigma-rs translates RemainderFn to $remainder_t, but SUMO's RemainderFn takes the sign of the divisor ($remainder_f), and the two disagree on the negative clock offset (defect 10). |
+| WP003 thanksgiving_2034 | Thursday, November 23, 2034 | - | - | H | - | - | H | T 5s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP004 birthday_weekday | Sunday | - | - | H | - | - | H | - | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP005 train_arrival | 6:15 AM the next day | - | - | H | T 16s | T 6s | H | - | T 20s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
+| WP006 trial_period_end | Sunday, August 30, 2026 | - | - | H | - | - | H | - | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP007 meeting_lunch | 12:00 PM | - | - | H | T 15s | T 2s | H | - | - | Other | A duration stated with SUMO's (duration (WhenFn ?P) (MeasureFn ?N UNIT)) has a real number, which Sigma-rs cannot pass to the theory's integer clockTimeAddition (bugreports/ defect 9). |
+| WP008 parking_february | $1160 (February 2028 has 29 days) | - | - | H | - | - | H | - | T 3s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP009 leap_birthdays | 5 times (2008, 2012, 2016, 2020, 2024) | - | - | H | T 1s | T 2s | H | T 2s | T 2s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
+| WP010 memorial_day_2027 | Monday, May 31, 2027 | - | - | H | - | - | H | T 5s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP011 labor_day_2027 | Monday, September 6, 2027 | - | - | H | - | - | H | T 5s | T 3s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP012 mothers_day_2027 | Sunday, May 9, 2027 | - | - | H | - | - | H | T 6s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP013 store_weekly_hours | 13 hours x 7 days = 91 hours | - | - | H | T 2s | T 2s | H | T 2s | T 2s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
+| WP014 movie_home | 10:03 PM (the movie ends at 9:43 PM) | - | - | H | T 15s | T 2s | H | - | - | Other | A duration stated with SUMO's (duration (WhenFn ?P) (MeasureFn ?N UNIT)) has a real number, which Sigma-rs cannot pass to the theory's integer clockTimeAddition (bugreports/ defect 9). |
+| WP015 hundred_days_weekday | Friday (100 = 14 weeks + 2 days) | - | T 2s | H | T 1s | T 1s | T 2s | - | T 2s | Proved |  |
+| WP016 christmas_2027_weekday | Saturday | - | - | H | - | - | H | - | T 3s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
 | WP017 july4_to_christmas | 174 days | - | - | H | - | - | H | - | T 3s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP018 baby_checkup | Saturday, March 28, 2026 | - | - | H | - | - | H | - | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP019 bread_start | 3:35 PM | - | - | H | T 3s | T 3s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
-| WP020 thousand_minutes | 12:40 AM the next day | T 16s | T 11s | H | T 16s | T 9s | H | T 2s | T 2s | Proved |  |
-| WP021 new_york_to_los_angeles | 9:00 AM (Pacific time is 3 hours behind Eastern time) | - | - | H | T 2s | T 2s | T 2s | - | - | Information missing from SUMO or the temporal theory | Merge.kif relates RelativeTimeFn only for a few zone pairs, in one direction, with no rule for a time of day in another zone; it has no mapping from a city to its time zone and no daylight saving time. |
-| WP022 dst_start_2027 | Sunday, March 14, 2027 | - | - | H | - | - | H | T 8s | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP023 dst_end_2027 | Sunday, November 7, 2027 | - | - | H | - | - | H | T 8s | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP018 baby_checkup | Saturday, March 28, 2026 | - | - | H | - | - | H | - | T 3s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP019 bread_start | 3:35 PM | - | - | H | T 2s | T 2s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP020 thousand_minutes | 12:40 AM the next day | T 16s | T 6s | H | T 16s | T 6s | H | T 2s | T 2s | Proved |  |
+| WP021 new_york_to_los_angeles | 9:00 AM (Pacific time is 3 hours behind Eastern time) | - | - | H | T 1s | T 1s | T 1s | - | - | Information missing from SUMO or the temporal theory | Merge.kif relates RelativeTimeFn only for a few zone pairs, in one direction, with no rule for a time of day in another zone; it has no mapping from a city to its time zone and no daylight saving time. |
+| WP022 dst_start_2027 | Sunday, March 14, 2027 | - | - | H | - | - | H | T 5s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP023 dst_end_2027 | Sunday, November 7, 2027 | - | - | H | - | - | H | T 5s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
 | WP024 library_late | 4 days late (it was due November 10, 2026) | - | - | H | - | - | H | - | - | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP025 work_week_hours | 8 hours x 5 days = 40 hours | - | - | H | T 2s | T 3s | H | - | T 3s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP026 february_2100 | 28 (2100 is divisible by 100 but not by 400) | T 2s | T 2s | T 2s | T 2s | T 2s | H | T 2s | T 2s | Proved |  |
+| WP025 work_week_hours | 8 hours x 5 days = 40 hours | - | - | H | T 2s | T 2s | H | - | T 2s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
+| WP026 february_2100 | 28 (2100 is divisible by 100 but not by 400) | T 1s | T 1s | T 2s | T 1s | T 2s | H | T 1s | T 2s | Proved |  |
 | WP027 fifteen_workdays | Friday, March 19, 2027 | - | - | H | - | - | H | - | - | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP028 fathers_day_2027 | Sunday, June 20, 2027 | - | - | H | - | - | H | T 9s | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP029 mlk_day_2027 | Monday, January 18, 2027 | - | - | H | - | - | H | T 8s | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP030 presidents_day_2027 | Monday, February 15, 2027 | - | - | H | - | - | H | T 8s | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP031 halloween_2027_weekday | Sunday | - | - | H | - | - | H | - | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP032 flight_length | 3 hours 45 minutes | - | - | H | T 3s | T 3s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
-| WP033 sleep_length | 7 hours 30 minutes | - | - | H | T 16s | T 8s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
-| WP034 fourth_pill | 7:00 AM the next day | - | - | H | T 17s | T 9s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
-| WP035 sixth_club_meeting | Tuesday, March 16, 2027 | - | - | H | - | - | H | - | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP036 vacation_last_day | Monday, July 26, 2027 | - | - | H | - | - | H | - | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP037 marathon_finish | about 10:42:42 AM (she finishes during the minute 10:42) | - | - | H | T 2s | T 3s | H | - | - | Information missing from SUMO or the temporal theory | The race time is distance x pace (26.2 x 8.5), real arithmetic, as in WP002. With an older Mid-level-ontology.kif the problem is refuted by its axioms alone, through the unguarded StreetAddressFn axioms (now fixed in SUMO); its full and assisted results are from a run with the fixed SUMO. |
-| WP038 drive_arrival | 4:50 PM | - | - | H | T 3s | T 3s | H | - | - | Proving takes too long | Distance / speed is stated without division (V x M = 60 x L), as the theory avoids DivisionFn. |
-| WP039 fridays_october_2027 | 5 (a month has at most five of any weekday, and October 2027 has a fifth Friday, October 29) | - | - | H | - | - | H | T 2s | T 2s | Formalization wrong or partial (too hard to fix) | Formalized only as 'October 2027 has a fifth Friday'. 'How many' needs the count itself, which SUMO cannot express without a cardinality of a class of days (CardinalityFn over a set the prover would have to enumerate). |
+| WP028 fathers_day_2027 | Sunday, June 20, 2027 | - | - | H | - | - | H | T 5s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP029 mlk_day_2027 | Monday, January 18, 2027 | - | - | H | - | - | H | T 5s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP030 presidents_day_2027 | Monday, February 15, 2027 | - | - | H | - | - | H | T 5s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP031 halloween_2027_weekday | Sunday | - | - | H | - | - | H | - | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP032 flight_length | 3 hours 45 minutes | - | - | H | T 2s | T 2s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP033 sleep_length | 7 hours 30 minutes | - | - | H | T 16s | T 6s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP034 fourth_pill | 7:00 AM the next day | - | - | H | T 16s | T 6s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP035 sixth_club_meeting | Tuesday, March 16, 2027 | - | - | H | - | - | H | - | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP036 vacation_last_day | Monday, July 26, 2027 | - | - | H | - | - | H | - | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP037 marathon_finish | about 10:42:42 AM (she finishes during the minute 10:42) | - | - | H | T 2s | T 2s | H | - | T 35s | Information missing from SUMO or the temporal theory | The race time is distance x pace (26.2 x 8.5), real arithmetic, as in WP002. With an older Mid-level-ontology.kif the problem is refuted by its axioms alone, through the unguarded StreetAddressFn axioms (now fixed in SUMO). |
+| WP038 drive_arrival | 4:50 PM | - | - | H | T 2s | T 2s | H | - | T 35s | Proving takes too long | Distance / speed is stated without division (V x M = 60 x L), as the theory avoids DivisionFn. |
+| WP039 fridays_october_2027 | 5 (a month has at most five of any weekday, and October 2027 has a fifth Friday, October 29) | - | - | H | - | - | H | T 1s | T 2s | Formalization wrong or partial (too hard to fix) | Formalized only as 'October 2027 has a fifth Friday'. 'How many' needs the count itself, which SUMO cannot express without a cardinality of a class of days (CardinalityFn over a set the prover would have to enumerate). |
 | WP040 friday_13ths_2027 | August only | - | - | H | - | - | H | - | - | Proving takes too long | The answer 'August only' needs 12 weekday computations, 11 of them negative (the 13th is not a Friday). |
 | WP041 end_of_february_2027 | Sunday, February 28, 2027 | - | - | H | - | - | H | - | - | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP042 age_ruth | 36 | - | T 4s | H | T 2s | T 2s | T 2s | - | T 4s | Proved |  |
-| WP043 age_carl | 25 (he turns 26 the next day) | T 4s | T 10s | H | T 2s | T 2s | T 2s | T 3s | T 10s | Proved |  |
-| WP044 lease_last_day | Tuesday, August 31, 2027 | - | - | H | - | T 5s | H | - | T 4s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP045 bus_wait | 10 minutes (buses at 7:45 and 8:10) | - | - | H | T 16s | T 3s | H | - | - | Formalization wrong or partial (too hard to fix) | Checks that buses arrive at 7:45 and 8:10 and that the wait is 10 minutes, but not that no bus comes between 8:00 and 8:10 (minimality needs a negative over all K). |
-| WP046 shift_length | 8 hours 30 minutes | - | - | H | T 16s | T 3s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
-| WP047 days_to_new_year | 24 days | - | - | H | - | - | H | - | T 3s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP048 march_first_day_of_year | Day 60 in 2027 and day 61 in 2028 (a leap year) | - | - | H | - | - | H | T 2s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP049 concert_music_time | 2 hours 55 minutes | - | - | H | T 2s | T 3s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP042 age_ruth | 36 | - | T 2s | H | T 1s | T 1s | T 1s | - | T 2s | Proved |  |
+| WP043 age_carl | 25 (he turns 26 the next day) | T 2s | T 3s | H | T 1s | T 1s | T 1s | T 2s | T 3s | Proved |  |
+| WP044 lease_last_day | Tuesday, August 31, 2027 | - | - | H | - | T 3s | H | - | T 2s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
+| WP045 bus_wait | 10 minutes (buses at 7:45 and 8:10) | - | - | H | T 15s | T 2s | H | - | - | Formalization wrong or partial (too hard to fix) | Checks that buses arrive at 7:45 and 8:10 and that the wait is 10 minutes, but not that no bus comes between 8:00 and 8:10 (minimality needs a negative over all K). |
+| WP046 shift_length | 8 hours 30 minutes | - | - | H | T 16s | T 2s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP047 days_to_new_year | 24 days | - | - | H | - | - | H | - | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP048 march_first_day_of_year | Day 60 in 2027 and day 61 in 2028 (a leap year) | - | - | H | - | - | H | T 1s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP049 concert_music_time | 2 hours 55 minutes | - | - | H | T 2s | T 2s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
 | WP050 painting_finish | Tuesday, April 6, 2027 | - | - | H | - | - | H | - | - | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP051 election_day_2028 | Tuesday, November 7, 2028 | - | - | H | - | - | H | T 7s | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP052 free_trial_charge | Thursday, January 7, 2027 | - | - | H | - | - | H | - | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP053 fiscal_quarter | The second quarter (January 1 - March 31) | T 2s | T 5s | H | T 2s | T 2s | T 2s | T 2s | T 3s | Proved |  |
-| WP054 slow_clock | 5:48 PM | - | - | H | T 31s | T 3s | H | - | T 3s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP055 tenth_watering | Sunday (27 days after a Monday) | - | T 4s | H | T 2s | T 2s | T 2s | - | T 5s | Proved |  |
-| WP056 swim_together | Sunday, December 20, 2026 (12 days later; the query checks only that both swim then, not that no earlier day qualifies) | - | - | H | T 3s | T 2s | H | - | - | Formalization wrong or partial (too hard to fix) | Checks that both swim on December 20, but not that it is the first such day (minimality). |
-| WP057 century_2026 | The 21st century (2001-2100) | T 5s | T 6s | H | T 2s | T 2s | T 2s | T 5s | T 6s | Proved |  |
-| WP058 leap_years_2001_2100 | 24 (every 4th year, but not 2100) | - | - | H | T 2s | T 3s | H | T 2s | T 3s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP059 military_time | 5:45 PM | T 2s | T 2s | H | T 2s | T 2s | T 2s | T 2s | T 3s | Proved |  |
-| WP060 pizza_deadline | 12:18 AM the next day | - | - | H | T 16s | T 9s | H | - | T 4s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP061 blinks_per_day | 86,400 / 15 = 5,760 times | - | T 3s | H | T 2s | T 2s | T 2s | - | T 3s | Proved |  |
-| WP062 forty_week_course | Sunday, October 17, 2027 | - | - | H | - | - | H | - | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP063 july4_observed_2027 | Monday, July 5, 2027 (July 4, 2027 is a Sunday) | - | - | H | - | - | H | - | T 37s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP064 christmas_observed_2027 | Friday, December 24, 2027 (Christmas 2027 is a Saturday) | - | - | H | - | - | H | - | T 13s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP051 election_day_2028 | Tuesday, November 7, 2028 | - | - | H | - | - | H | T 5s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP052 free_trial_charge | Thursday, January 7, 2027 | - | - | H | - | - | H | - | - | Other | A duration stated with SUMO's (duration (WhenFn ?P) (MeasureFn ?N UNIT)) has a real number, which Sigma-rs cannot pass to the theory's integer dayOffset (bugreports/ defect 9). |
+| WP053 fiscal_quarter | The second quarter (January 1 - March 31) | T 2s | T 3s | H | T 1s | T 1s | T 1s | T 1s | T 2s | Proved |  |
+| WP054 slow_clock | 5:48 PM | - | - | H | T 15s | T 2s | H | U | T 2s | Proving takes too long | The assisted test is refuted by its axioms alone (U): Sigma-rs translates RemainderFn to $remainder_t, but SUMO's RemainderFn takes the sign of the divisor ($remainder_f), and the two disagree on the negative clock offset (defect 10). The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
+| WP055 tenth_watering | Sunday (27 days after a Monday) | - | T 2s | H | T 1s | T 1s | T 2s | - | T 2s | Proved |  |
+| WP056 swim_together | Sunday, December 20, 2026 (12 days later; the query checks only that both swim then, not that no earlier day qualifies) | - | - | H | T 2s | T 2s | H | - | - | Formalization wrong or partial (too hard to fix) | Checks that both swim on December 20, but not that it is the first such day (minimality). |
+| WP057 century_2026 | The 21st century (2001-2100) | T 2s | T 4s | H | T 1s | T 1s | T 1s | T 2s | T 4s | Proved |  |
+| WP058 leap_years_2001_2100 | 24 (every 4th year, but not 2100) | - | - | H | T 1s | T 2s | H | T 2s | - | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
+| WP059 military_time | 5:45 PM | T 2s | T 2s | H | T 1s | T 1s | T 1s | T 2s | T 2s | Proved |  |
+| WP060 pizza_deadline | 12:18 AM the next day | - | - | H | T 16s | T 6s | H | - | T 2s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
+| WP061 blinks_per_day | 86,400 / 15 = 5,760 times | - | T 2s | H | T 2s | T 1s | T 1s | - | T 2s | Proved |  |
+| WP062 forty_week_course | Sunday, October 17, 2027 | - | - | H | - | - | H | - | - | Other | A duration stated with SUMO's (duration (WhenFn ?P) (MeasureFn ?N UNIT)) has a real number, which Sigma-rs cannot pass to the theory's integer dayOffset (bugreports/ defect 9). |
+| WP063 july4_observed_2027 | Monday, July 5, 2027 (July 4, 2027 is a Sunday) | - | - | H | - | - | H | - | T 7s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP064 christmas_observed_2027 | Friday, December 24, 2027 (Christmas 2027 is a Saturday) | - | - | H | - | - | H | - | T 9s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
 | WP065 payment_business_days | Tuesday, November 30, 2027 (Thanksgiving is November 25) | - | - | H | - | - | H | - | - | Proving takes too long | The sentence defining business days is not in the problem: the rule is background.kif's businessDayCount (BG6). The calendar or clock computation alone does not prove within 60 s. |
-| WP066 halfway_time | 1:00 PM | - | - | H | T 15s | T 3s | H | - | T 3s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP067 party_arrivals | 7:10 PM | - | - | H | T 16s | T 3s | H | T 2s | T 2s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP068 soup_time | 2 hours 35 minutes | - | - | H | T 2s | T 3s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
-| WP069 test_break | 3:00 PM | - | - | H | T 3s | T 3s | H | T 3s | T 4s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP070 new_year_2030_weekday | Tuesday | - | - | H | - | - | H | - | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP071 first_quarter_days | 90 in 2027 and 91 in 2028 | - | - | H | - | - | H | T 2s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP072 july4_1776_weekday | Thursday | - | - | H | - | - | H | T 2s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP073 mondays_in_2027 | 52 (2027 starts on a Friday and has 365 days, so only Friday occurs 53 times) | - | - | H | - | - | H | T 6s | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP074 first_birthday_weekday | Tuesday | - | - | H | - | - | H | T 9s | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP066 halfway_time | 1:00 PM | - | - | H | T 15s | T 2s | H | - | T 2s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
+| WP067 party_arrivals | 7:10 PM | - | - | H | T 15s | T 2s | H | T 2s | T 2s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
+| WP068 soup_time | 2 hours 35 minutes | - | - | H | T 2s | T 2s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP069 test_break | 3:00 PM | - | - | H | T 2s | T 2s | H | T 2s | T 2s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
+| WP070 new_year_2030_weekday | Tuesday | - | - | H | - | - | H | - | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP071 first_quarter_days | 90 in 2027 and 91 in 2028 | - | - | H | - | - | H | T 1s | T 1s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP072 july4_1776_weekday | Thursday | - | - | H | - | - | H | T 1s | T 1s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP073 mondays_in_2027 | 52 (2027 starts on a Friday and has 365 days, so only Friday occurs 53 times) | - | - | H | - | - | H | T 2s | T 3s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP074 first_birthday_weekday | Tuesday | - | - | H | - | - | H | - | T 34s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
 | WP075 black_friday_sale | 4 days, from Friday, November 26, 2027 through Monday, November 29, 2027 | - | - | H | - | - | H | - | - | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP076 phone_charging | 12:00 AM (midnight); 80 x 1.5 = 120 minutes | - | - | H | T 16s | T 3s | H | - | T 18s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP077 turkey_start | 2:15 PM | - | - | H | T 3s | T 3s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
-| WP078 dst_spring_sleep | 7 hours | - | - | H | T 16s | T 10s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
-| WP079 dst_fall_party | 5 hours | - | - | H | T 32s | T 10s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
-| WP080 dst_end_day_length | 25 hours | - | T 3s | H | T 2s | T 2s | T 2s | - | T 3s | Proved |  |
-| WP081 london_to_new_york | 7:00 AM | - | - | H | T 2s | T 2s | T 2s | - | - | Information missing from SUMO or the temporal theory | As WP021: no usable time-zone arithmetic in SUMO. |
-| WP082 thousand_days | Thursday, September 27, 2029 | - | - | H | - | - | H | - | T 3s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP083 ann_birth_date | Thursday, April 5, 2012 | - | - | H | T 2s | T 2s | T 2s | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP076 phone_charging | 12:00 AM (midnight); 80 x 1.5 = 120 minutes | - | - | H | T 16s | T 2s | H | - | T 32s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
+| WP077 turkey_start | 2:15 PM | - | - | H | T 2s | T 2s | H | - | U | Proving takes too long | The assisted test is refuted by its axioms alone (U): Sigma-rs translates RemainderFn to $remainder_t, but SUMO's RemainderFn takes the sign of the divisor ($remainder_f), and the two disagree on the negative clock offset (defect 10). The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP078 dst_spring_sleep | 7 hours | - | - | H | T 16s | T 6s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP079 dst_fall_party | 5 hours | - | - | H | T 16s | T 6s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP080 dst_end_day_length | 25 hours | - | T 2s | H | T 1s | T 1s | T 1s | - | T 2s | Proved |  |
+| WP081 london_to_new_york | 7:00 AM | - | - | H | T 1s | T 1s | T 1s | - | - | Information missing from SUMO or the temporal theory | As WP021: no usable time-zone arithmetic in SUMO. |
+| WP082 thousand_days | Thursday, September 27, 2029 | - | - | H | - | - | H | - | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP083 ann_birth_date | Thursday, April 5, 2012 | - | - | H | T 1s | T 1s | T 1s | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
 | WP084 next_monday_christmas | 2028 | - | - | H | - | - | H | - | - | Proving takes too long | Needs Christmas 2027 not to be a Monday as well as Christmas 2028 to be one. |
 | WP085 next_sunday_new_year | 2034 | - | - | H | - | - | H | - | - | Proving takes too long | Needs eight negative weekday computations (2027-2033) before 2034. |
 | WP086 same_calendar_as_2026 | 2037 | - | - | H | - | - | H | - | - | Proving takes too long | Needs the weekday of January 1 and the leap status of every year from 2027 to 2037. |
 | WP087 payday_october_2027 | Friday, October 29, 2027 (October 31 is a Sunday) | - | - | H | - | - | H | - | - | Formalization wrong or partial (too hard to fix) | 'Last business day of the month' is not formalized; the question checks only the weekdays of October 29-31, 2027. |
-| WP088 paydays_january_2027 | Friday, January 15, 2027 and Friday, January 29, 2027 | - | - | H | - | - | H | - | - | Formalization wrong or partial (too hard to fix) | 'Paid on the 15th and the last business day' is not formalized; the question checks only the weekdays of January 15, 29 and 31, 2027. |
-| WP089 clock_chimes | 2 + 3 + 4 + 5 + 6 = 20 times | - | - | H | T 2s | T 2s | T 2s | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
-| WP090 snooze_alarm | 7:12 AM | - | - | H | T 2s | T 3s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
-| WP091 binge_watching | 1:16 AM the next day | - | - | H | T 16s | T 9s | H | - | T 4s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP092 event_chain | Thursday, January 28, 2027 | - | - | H | T 3s | T 3s | H | - | T 16s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
-| WP093 three_week_trip | Friday, July 9, 2027 | - | - | H | - | - | H | - | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP094 days_to_valentines | 25 days (the year is taken to be 2027) | - | - | H | - | - | H | - | T 4s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
-| WP095 leap_day_2028_weekday | Tuesday | - | - | H | - | - | H | T 2s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP088 paydays_january_2027 | Friday, January 15, 2027 and Friday, January 29, 2027 | - | - | H | - | - | H | - | T 8s | Formalization wrong or partial (too hard to fix) | 'Paid on the 15th and the last business day' is not formalized; the question checks only the weekdays of January 15, 29 and 31, 2027. |
+| WP089 clock_chimes | 2 + 3 + 4 + 5 + 6 = 20 times | - | - | H | T 1s | T 1s | T 1s | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP090 snooze_alarm | 7:12 AM | - | - | H | T 2s | T 2s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP091 binge_watching | 1:16 AM the next day | - | - | H | T 16s | T 6s | H | - | T 2s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
+| WP092 event_chain | Thursday, January 28, 2027 | - | - | H | T 2s | T 2s | H | - | T 10s | Proving takes too long | The computation proves alone, and the problem proves when the computation is asserted; together they exceed 60 s. |
+| WP093 three_week_trip | Friday, July 9, 2027 | - | - | H | - | - | H | - | - | Other | A duration stated with SUMO's (duration (WhenFn ?P) (MeasureFn ?N UNIT)) has a real number, which Sigma-rs cannot pass to the theory's integer dayOffset (bugreports/ defect 9). |
+| WP094 days_to_valentines | 25 days (the year is taken to be 2027) | - | - | H | - | - | H | - | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP095 leap_day_2028_weekday | Tuesday | - | - | H | - | - | H | T 1s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
 | WP096 cold_weekdays | 8 weekdays | - | - | H | - | - | H | - | - | Proving takes too long | 'Stays home on every weekday' is counted with background.kif's businessDayCount (BG6); the sentence itself is not formalized. The calendar or clock computation alone does not prove within 60 s. |
-| WP097 tea_kettle | 7:21 AM | - | - | H | T 2s | T 4s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
-| WP098 birthday_in_17_days | Monday | - | T 3s | H | T 2s | T 2s | T 2s | - | T 4s | Proved |  |
-| WP099 night_length | 14 hours 41 minutes | - | - | H | T 17s | T 10s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
-| WP100 hotel_nights | 6 nights | - | - | H | - | - | H | - | T 3s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
+| WP097 tea_kettle | 7:21 AM | - | - | H | T 2s | T 2s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP098 birthday_in_17_days | Monday | - | T 2s | H | T 1s | T 2s | T 1s | - | T 2s | Proved |  |
+| WP099 night_length | 14 hours 41 minutes | - | - | H | T 16s | T 6s | H | - | - | Proving takes too long | The computation proves alone, but the reasoning about the situation (start and end minutes, day offsets, holiday rules) does not prove within 60 s even with the computation asserted. |
+| WP100 hotel_nights | 6 nights | - | - | H | - | - | H | T 61s | T 2s | Proving takes too long | The calendar or clock computation alone does not prove within 60 s. |
 
 ## Recommendations
 
@@ -272,10 +333,8 @@ Status: `T Ns` proved in N seconds, `-` time limit, `H` hung (killed),
   * reclaim stale LMDB readers (defect 7);
   * make `--vampire-portfolio`, or a strategy schedule like
     `scripts/vampire-temporal`, the default for arithmetic problems.
-* **Adopt background.kif's rules into SUMO or the theory.**  `dayOffset`,
-  `durationInMinutes` with its start/end rules, and the holiday date rules are
-  general, and almost every word problem needs them.  Measuring with
-  `MeasureFn` would be preferable once Sigma-rs can keep integer amounts
-  integer.
+* **Adopt background.kif's rules into SUMO or the theory.**  `dayOffset`, the
+  clock rules for a process's `duration`, the dates of the US holidays and the
+  day-of-month-class rule are general, and almost every word problem needs them.
 * **Time zones and daylight saving time** need a theory of their own: a
   UTC offset per zone and date, cities in zones, and the US DST rule.

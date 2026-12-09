@@ -12,11 +12,11 @@
 
 ;; A kettle takes 4 minutes to boil.
 (instance KettleBoiling Boiling)
-(durationInMinutes KettleBoiling 4)
+(duration (WhenFn KettleBoiling) (MeasureFn 4 MinuteDuration))
 
 ;; Tea steeps for 5 minutes immediately after the water boils.
 (instance Steeping1 Process)
-(durationInMinutes Steeping1 5)
+(duration (WhenFn Steeping1) (MeasureFn 5 MinuteDuration))
 (meetsTemporally (WhenFn KettleBoiling) (WhenFn Steeping1))
 
 ;; Gus wants to drink tea at 7:30 AM.

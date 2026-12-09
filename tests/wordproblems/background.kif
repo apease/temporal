@@ -1,11 +1,14 @@
 ;; ============================================================================
 ;; background.kif -- general knowledge used by the temporal word problems
-;; (tests/wordproblems/WP*.kif.tq) that neither SUMO (Merge.kif,
-;; Mid-level-ontology.kif) nor the temporal theory (temporal-*.kif) states.
+;; (tests/wordproblems/WP*.kif.tq) that neither SUMO nor the temporal theory
+;; (temporal-*.kif) states.  It uses SUMO's own terms (duration, age,
+;; birthdate, the holiday classes of Media.kif, ...) and adds a new relation
+;; only where SUMO has none.
 ;;
-;; Load it with the theory when running the word problems:
+;; Load it with SUMO and the theory when running the word problems:
 ;;
 ;;   sumo --db wp.lmdb load -f Merge.kif -f Mid-level-ontology.kif \
+;;        -f Media.kif -f FinancialOntology.kif -f TransportDetail.kif \
 ;;        -f temporal-structural.kif -f temporal-core.kif \
 ;;        -f temporal-accelerators.kif -f temporal-anchors.kif \
 ;;        -f tests/wordproblems/background.kif
@@ -54,13 +57,9 @@
 
 ;; ----------------------------------------------------------------------------
 ;; BG1  Day offsets.  (dayOffset ?T1 ?N ?T2): day ?T2 begins ?N days after day
-;; ?T1 begins.  SUMO would say this with (duration (TimeIntervalFn (BeginFn
-;; ?T1) (BeginFn ?T2)) (MeasureFn ?N DayDuration)), but (1) TimeIntervalFn is
-;; a total function in Merge.kif, so (TimeIntervalFn ?P ?P) is an interval
-;; that begins and ends at the same point, which contradicts Merge.kif's
-;; (before (BeginFn ?I) (EndFn ?I)); any problem that uses TimeIntervalFn
-;; is refuted by its axioms alone; and (2) Sigma-rs types the number of
-;; MeasureFn as $real, which the theory's integer arithmetic cannot use.
+;; ?T1 begins.  SUMO has no relation for this; it is a shorthand for the
+;; SUMO expression in the first axiom below, which the date rules can match
+;; directly and which also covers ?N = 0 and negative ?N.
 ;; ----------------------------------------------------------------------------
 (instance dayOffset TernaryPredicate)
 (domain dayOffset 1 Day)
@@ -68,6 +67,14 @@
 (domain dayOffset 3 Day)
 (documentation dayOffset EnglishWrittenLanguage "(&%dayOffset ?DAY1 ?N ?DAY2) means that the &%Day ?DAY2 begins ?N days after the &%Day ?DAY1 begins (before it if ?N is negative).")
 (format EnglishWrittenLanguage dayOffset "%3 is %2 days after %1")
+
+(=>
+  (and
+    (dayOffset ?T1 ?N ?T2)
+    (greaterThan ?N 0))
+  (duration
+    (TimeIntervalFn (BeginFn ?T1) (BeginFn ?T2))
+    (MeasureFn ?N DayDuration)))
 
 (=>
   (and
@@ -119,28 +126,16 @@
   (instance ?T1 ?DAY))
 
 ;; ----------------------------------------------------------------------------
-;; BG2  Clock times of a process.  (durationInMinutes ?P ?N): process ?P
-;; lasts ?N minutes; it implies SUMO's (duration (WhenFn ?P) (MeasureFn ?N
-;; MinuteDuration)), which Sigma-rs types as $real and so cannot feed
-;; clockTimeAddition.  A process that starts in clock minute ?SM of hour ?SH
-;; and lasts ?N minutes is immediately followed by the clock minute ?N
-;; minutes later (forward), and conversely (backward).
+;; BG2  Clock times of a process.  A process that starts in clock minute ?SM
+;; of hour ?SH and lasts ?N minutes (SUMO's &%duration of its &%WhenFn) is
+;; immediately followed by the clock minute ?N minutes later (forward), and
+;; conversely (backward).
 ;; ----------------------------------------------------------------------------
-(instance durationInMinutes BinaryPredicate)
-(domain durationInMinutes 1 Process)
-(domain durationInMinutes 2 Integer)
-(documentation durationInMinutes EnglishWrittenLanguage "(&%durationInMinutes ?PROCESS ?N) means that ?PROCESS lasts ?N minutes.")
-(format EnglishWrittenLanguage durationInMinutes "%1 lasts %2 minutes")
-
-(=>
-  (durationInMinutes ?P ?N)
-  (duration (WhenFn ?P) (MeasureFn ?N MinuteDuration)))
-
 (=>
   (and
     (starts ?S (WhenFn ?P))
     (instance ?S (MinuteFn ?SM (HourFn ?SH Day)))
-    (durationInMinutes ?P ?N)
+    (duration (WhenFn ?P) (MeasureFn ?N MinuteDuration))
     (clockTimeAddition (MinuteFn ?SM (HourFn ?SH Day)) 0 ?N ?END ?DAYS)
     (meetsTemporally (WhenFn ?P) ?F))
   (instance ?F ?END))
@@ -149,7 +144,7 @@
   (and
     (meetsTemporally (WhenFn ?P) ?F)
     (instance ?F (MinuteFn ?FM (HourFn ?FH Day)))
-    (durationInMinutes ?P ?N)
+    (duration (WhenFn ?P) (MeasureFn ?N MinuteDuration))
     (clockTimeAddition (MinuteFn ?FM (HourFn ?FH Day)) 0 (FloorFn (SubtractionFn 0 ?N)) ?START ?DAYS)
     (starts ?S (WhenFn ?P)))
   (instance ?S ?START))
@@ -184,7 +179,7 @@
     (meetsTemporally (WhenFn ?P1) (WhenFn ?P2))
     (starts ?S1 (WhenFn ?P1))
     (instance ?S1 (MinuteFn ?M (HourFn ?H Day)))
-    (durationInMinutes ?P1 ?N)
+    (duration (WhenFn ?P1) (MeasureFn ?N MinuteDuration))
     (clockTimeAddition (MinuteFn ?M (HourFn ?H Day)) 0 ?N ?C ?DAYS)
     (starts ?S2 (WhenFn ?P2)))
   (instance ?S2 ?C))
@@ -195,7 +190,7 @@
     (meetsTemporally (WhenFn ?P1) (WhenFn ?P2))
     (starts ?S2 (WhenFn ?P2))
     (instance ?S2 (MinuteFn ?M (HourFn ?H Day)))
-    (durationInMinutes ?P1 ?N)
+    (duration (WhenFn ?P1) (MeasureFn ?N MinuteDuration))
     (clockTimeAddition (MinuteFn ?M (HourFn ?H Day)) 0 (FloorFn (SubtractionFn 0 ?N)) ?C ?DAYS)
     (starts ?S1 (WhenFn ?P1)))
   (instance ?S1 ?C))
@@ -245,14 +240,20 @@
 
 ;; ----------------------------------------------------------------------------
 ;; BG7  Age in whole years.  (ageInYearsOn ?P ?DAY ?N): on ?DAY, ?P is ?N
-;; years old.  SUMO's &%age has no day argument, and its &%MeasureFn number
-;; is typed $real by Sigma-rs.
+;; years old, that is (holdsDuring ?DAY (age ?P (MeasureFn ?N YearDuration))).
+;; That SUMO form is not first order (&%holdsDuring takes a formula), so
+;; Sigma-rs leaves it out of the FOF and TFF problems; this relation is its
+;; first-order stand-in.
 ;; ----------------------------------------------------------------------------
 (instance ageInYearsOn TernaryPredicate)
 (domain ageInYearsOn 1 Organism)
 (domain ageInYearsOn 2 Day)
 (domain ageInYearsOn 3 Integer)
-(documentation ageInYearsOn EnglishWrittenLanguage "(&%ageInYearsOn ?P ?DAY ?N) means that on the &%Day ?DAY the &%Organism ?P is ?N whole years old.")
+(documentation ageInYearsOn EnglishWrittenLanguage "(&%ageInYearsOn ?P ?DAY ?N) means that on the &%Day ?DAY the &%Organism ?P is ?N whole years old: (&%holdsDuring ?DAY (&%age ?P (&%MeasureFn ?N &%YearDuration))).")
+
+(=>
+  (ageInYearsOn ?P ?DAY ?N)
+  (holdsDuring ?DAY (age ?P (MeasureFn ?N YearDuration))))
 
 (=>
   (and
@@ -282,48 +283,74 @@
         (lessThan ?D2 ?D1))))
   (ageInYearsOn ?P ?T (FloorFn (SubtractionFn (SubtractionFn ?Y2 ?Y1) 1))))
 
-;; ----------------------------------------------------------------------------
-;; BG4  Fixed-date and weekday-rule holidays.  SUMO has the classes but not
-;; their dates.  Each rule places the instance of the holiday that falls
-;; within (&%during) an instance of Gregorian year ?Y.
-;; ----------------------------------------------------------------------------
-(subclass USThanksgivingDay Holiday)
-(subclass USThanksgivingDay Day)
-(subclass USMemorialDay Holiday)
-(subclass USMemorialDay Day)
-(subclass USLaborDay Holiday)
-(subclass USLaborDay Day)
-(subclass USMothersDay Holiday)
-(subclass USMothersDay Day)
-(subclass USFathersDay Holiday)
-(subclass USFathersDay Day)
-(subclass MartinLutherKingJrDay Holiday)
-(subclass MartinLutherKingJrDay Day)
-(subclass USPresidentsDay Holiday)
-(subclass USPresidentsDay Day)
-(subclass USElectionDay Day)
-(subclass USIndependenceDay Holiday)
-(subclass USIndependenceDay Day)
-(subclass HalloweenDay Day)
-(subclass ValentinesDay Day)
-(subclass ChristmasDay Holiday)
-(subclass ChristmasDay Day)
-(subclass NewYearsDay Holiday)
-(subclass NewYearsDay Day)
+;; BG7b  The &%birthday of a person is the day and month of their
+;; &%birthdate (Mid-level-ontology.kif states this only as an existence
+;; claim), and the birthday on which a person is ?N years old is ?N years
+;; after the year of their birth.
+(=>
+  (and
+    (birthdate ?P ?B)
+    (instance ?B (DayFn ?D (MonthFn ?MONTH (YearFn ?Y)))))
+  (birthday ?P (DayFn ?D ?MONTH)))
 
-(documentation USThanksgivingDay EnglishWrittenLanguage "The fourth &%Thursday of &%November, a national holiday of the United States.")
-(documentation USMemorialDay EnglishWrittenLanguage "The last &%Monday of &%May, a national holiday of the United States.")
-(documentation USLaborDay EnglishWrittenLanguage "The first &%Monday of &%September, a national holiday of the United States.")
-(documentation USMothersDay EnglishWrittenLanguage "The second &%Sunday of &%May, Mother's Day in the United States.")
-(documentation USFathersDay EnglishWrittenLanguage "The third &%Sunday of &%June, Father's Day in the United States.")
-(documentation MartinLutherKingJrDay EnglishWrittenLanguage "The third &%Monday of &%January, a national holiday of the United States.")
-(documentation USPresidentsDay EnglishWrittenLanguage "The third &%Monday of &%February, a national holiday of the United States.")
-(documentation USElectionDay EnglishWrittenLanguage "The &%Tuesday immediately after the first &%Monday of &%November, the day of US federal elections.")
+(=>
+  (and
+    (birthdate ?P ?B)
+    (instance ?B (DayFn ?D (MonthFn ?MONTH (YearFn ?Y0))))
+    (instance ?X (DayFn ?D ?MONTH))
+    (ageInYearsOn ?P ?X ?N))
+  (instance ?X (DayFn ?D (MonthFn ?MONTH (YearFn (FloorFn (AdditionFn ?Y0 ?N)))))))
+
+;; ----------------------------------------------------------------------------
+;; BG4  Holidays.  &%ChristmasDay and &%USThanksgivingDay are SUMO's own
+;; (Media.kif); the rest are defined here the same way.  A fixed-date holiday
+;; is a subclass of a SUMO day-of-month class such as (DayFn 4 July), whose
+;; date in a given year BG8 supplies; a moveable one gets its date from a
+;; rule of the temporal theory (nthWeekdayOfMonth, lastWeekdayOfMonth).
+;; ----------------------------------------------------------------------------
+(subclass USIndependenceDay USHoliday)
+(subclass USIndependenceDay FixedHoliday)
+(subclass USIndependenceDay Day)
+(subclass USIndependenceDay (DayFn 4 July))
+(subclass NewYearsDay USHoliday)
+(subclass NewYearsDay FixedHoliday)
+(subclass NewYearsDay Day)
+(subclass NewYearsDay (DayFn 1 January))
+(subclass HalloweenDay FixedHoliday)
+(subclass HalloweenDay Day)
+(subclass HalloweenDay (DayFn 31 October))
+(subclass ValentinesDay FixedHoliday)
+(subclass ValentinesDay Day)
+(subclass ValentinesDay (DayFn 14 February))
+(subclass USMemorialDay USHoliday)
+(subclass USMemorialDay MoveableHoliday)
+(subclass USMemorialDay Monday)
+(subclass USLaborDay USHoliday)
+(subclass USLaborDay MoveableHoliday)
+(subclass USLaborDay Monday)
+(subclass MartinLutherKingJrDay USHoliday)
+(subclass MartinLutherKingJrDay MoveableHoliday)
+(subclass MartinLutherKingJrDay Monday)
+(subclass USPresidentsDay USHoliday)
+(subclass USPresidentsDay MoveableHoliday)
+(subclass USPresidentsDay Monday)
+(subclass USMothersDay MoveableHoliday)
+(subclass USMothersDay Sunday)
+(subclass USFathersDay MoveableHoliday)
+(subclass USFathersDay Sunday)
+(subclass USElectionDay Tuesday)
+
 (documentation USIndependenceDay EnglishWrittenLanguage "July 4, a national holiday of the United States.")
+(documentation NewYearsDay EnglishWrittenLanguage "January 1, a national holiday of the United States.")
 (documentation HalloweenDay EnglishWrittenLanguage "October 31.")
 (documentation ValentinesDay EnglishWrittenLanguage "February 14.")
-(documentation ChristmasDay EnglishWrittenLanguage "December 25.  (&%ChristmasDay is defined in Media.kif, which this knowledge base does not load.)")
-(documentation NewYearsDay EnglishWrittenLanguage "January 1, a national holiday of the United States.")
+(documentation USMemorialDay EnglishWrittenLanguage "The last &%Monday of &%May, a national holiday of the United States.")
+(documentation USLaborDay EnglishWrittenLanguage "The first &%Monday of &%September, a national holiday of the United States.")
+(documentation MartinLutherKingJrDay EnglishWrittenLanguage "The third &%Monday of &%January, a national holiday of the United States.")
+(documentation USPresidentsDay EnglishWrittenLanguage "The third &%Monday of &%February, a national holiday of the United States.")
+(documentation USMothersDay EnglishWrittenLanguage "The second &%Sunday of &%May, Mother's Day in the United States.")
+(documentation USFathersDay EnglishWrittenLanguage "The third &%Sunday of &%June, Father's Day in the United States.")
+(documentation USElectionDay EnglishWrittenLanguage "The &%Tuesday immediately after the first &%Monday of &%November, the day of US federal elections.")
 
 (=>
   (and
@@ -390,6 +417,23 @@
       (DayFn ?D (MonthFn November (YearFn ?Y)))))
   (instance ?H (DayFn (FloorFn (AdditionFn ?D 1)) (MonthFn November (YearFn ?Y)))))
 
+;; ----------------------------------------------------------------------------
+;; BG8  A day of a recurring day-of-month class, such as SUMO's (DayFn 25
+;; December) or the day of a &%birthday, that falls during year ?Y is that
+;; date of year ?Y.
+;; ----------------------------------------------------------------------------
+(=>
+  (and
+    (instance ?X (DayFn ?D ?MONTH))
+    (gregorianMonthNumber ?MONTH ?M)
+    (during ?X ?YEAR)
+    (instance ?YEAR (YearFn ?Y)))
+  (instance ?X (DayFn ?D (MonthFn ?MONTH (YearFn ?Y)))))
+
+;; BG8b  The same for each fixed-date holiday.  These follow from BG8 and the
+;; holiday's subclass axiom, but the prover finds the date much faster with
+;; them.
+
 (=>
   (and
     (instance ?H ChristmasDay)
@@ -406,6 +450,13 @@
 
 (=>
   (and
+    (instance ?H NewYearsDay)
+    (during ?H ?YEAR)
+    (instance ?YEAR (YearFn ?Y)))
+  (instance ?H (DayFn 1 (MonthFn January (YearFn ?Y)))))
+
+(=>
+  (and
     (instance ?H HalloweenDay)
     (during ?H ?YEAR)
     (instance ?YEAR (YearFn ?Y)))
@@ -418,12 +469,24 @@
     (instance ?YEAR (YearFn ?Y)))
   (instance ?H (DayFn 14 (MonthFn February (YearFn ?Y)))))
 
+;; ----------------------------------------------------------------------------
+;; BG9  Processes measured in whole days.  A process whose first day is ?D1
+;; (&%starts) and whose last day is ?D2 (&%finishes) lasts ?N days when ?D2
+;; is ?N - 1 days after ?D1.  A duration in weeks is seven times as many days
+;; (Merge.kif states this only for one week).
+;; ----------------------------------------------------------------------------
 (=>
   (and
-    (instance ?H NewYearsDay)
-    (during ?H ?YEAR)
-    (instance ?YEAR (YearFn ?Y)))
-  (instance ?H (DayFn 1 (MonthFn January (YearFn ?Y)))))
+    (starts ?D1 (WhenFn ?P))
+    (instance ?D1 Day)
+    (finishes ?D2 (WhenFn ?P))
+    (instance ?D2 Day)
+    (duration (WhenFn ?P) (MeasureFn ?N DayDuration)))
+  (dayOffset ?D1 (FloorFn (SubtractionFn ?N 1)) ?D2))
+
+(=>
+  (duration ?I (MeasureFn ?N WeekDuration))
+  (duration ?I (MeasureFn (FloorFn (MultiplicationFn 7 ?N)) DayDuration)))
 
 ;; ----------------------------------------------------------------------------
 ;; Related concepts, as in temporal-core.kif: they let Sigma-rs's SInE
@@ -431,9 +494,12 @@
 ;; ----------------------------------------------------------------------------
 (relatedInternalConcept dayOffset gregorianDayIndexDate)
 (relatedInternalConcept dayOffset weekdayZellerCode)
-(relatedInternalConcept durationInMinutes clockTimeAddition)
+(relatedInternalConcept duration clockTimeAddition)
 (relatedInternalConcept businessDayCount dayOffset)
+(relatedInternalConcept ageInYearsOn age)
 (relatedInternalConcept ageInYearsOn gregorianMonthNumber)
+(relatedInternalConcept birthday gregorianMonthNumber)
+(relatedInternalConcept finishes dayOffset)
 (relatedInternalConcept USThanksgivingDay nthWeekdayOfMonth)
 (relatedInternalConcept USMemorialDay lastWeekdayOfMonth)
 (relatedInternalConcept USLaborDay nthWeekdayOfMonth)

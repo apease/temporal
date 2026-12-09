@@ -148,3 +148,64 @@ way.  With `--lang tff` the sorts of the arithmetic functions keep this from
 happening.  The guards are now written out in SUMO's Merge.kif, but any other
 axiom that constrains a variable only through a function's domain is exposed
 in the same way.
+
+## 9. Real-valued measures cannot reach integer relations, and `holdsDuring` is dropped (2.4.1)
+
+The number in `MeasureFn` is a `RealNumber`, and `FloorFn` is translated to
+TPTP's `$floor`, whose value is `$real` although `FloorFn`'s range is
+`Integer`.  `dayOffset` takes an `Integer` second argument, yet
+
+```
+sumo translate --lang tff '(=> (duration ?I (MeasureFn ?N DayDuration)) (dayOffset ?I (FloorFn ?N) ?I))'
+```
+
+gives
+
+```
+![X1: $real] : ![X0: $i] : (s__duration(X0,s__MeasureFn__1ReFn(X1,s__DayDuration))
+  => s__dayOffset__1RePred(X0,$floor(X1),X0))
+```
+
+`s__dayOffset__1RePred` is a real-valued copy of the relation that no other
+axiom uses; the theory's rules use `s__dayOffset__1InPred`.  Writing the
+number as an `Integer` variable instead gives `MeasureFn__1ReFn($to_real(X),
+...)`, which does not unify with a stated amount such as `95.0`.  So a duration
+stated with SUMO's `(duration (WhenFn ?P) (MeasureFn ?N MinuteDuration))` cannot
+be added to a clock time (`clockTimeAddition`) or a date (`dayOffset`).  The
+word problems WP007, WP014, WP052, WP062 and WP093 fail for this reason.
+Translating `FloorFn` (and `CeilingFn`, `RoundFn`) of a real to `$to_int`
+would give an `$int` term with the declared range.
+
+Separately, an axiom that uses `holdsDuring` (whose second argument is a
+formula) is left out of FOF and TFF problems without a warning:
+
+```
+sumo translate --lang fof '(holdsDuring Today (age Ruth (MeasureFn 36 YearDuration)))'
+```
+
+prints nothing.  A query of that form is not posed at all.  This is the
+expected treatment of a higher-order axiom, but a warning would help; the word
+problems state a person's age on a day with the first-order `ageInYearsOn`.
+
+## 10. `RemainderFn` is translated with the wrong sign (2.4.1)
+
+Merge.kif documents `(RemainderFn ?NUMBER ?DIVISOR)` as having "the same sign
+as ?DIVISOR", and relates it to `FloorFn`:
+
+```
+(=> (and (instance ?NUMBER1 Integer) (instance ?NUMBER2 Integer)
+         (equal (RemainderFn ?NUMBER1 ?NUMBER2) ?NUMBER) (not (equal ?NUMBER2 0)))
+    (equal (AdditionFn (MultiplicationFn (FloorFn (DivisionFn ?NUMBER1 ?NUMBER2)) ?NUMBER2) ?NUMBER) ?NUMBER1))
+```
+
+That is TPTP's `$remainder_f`.  Sigma-rs translates `RemainderFn` to
+`$remainder_t` (`crates/core/src/trans/builtins.rs`), which takes the sign of
+the dividend.  For -165 and 60, `$remainder_t` gives -45, and
+floor(-165 / 60) x 60 - 45 = -225, not -165.  So any problem that has a
+negative `RemainderFn` argument and selects this axiom is refuted by its
+axioms alone.  In the word problems this happens to the assisted tests of
+WP002, WP054 and WP077, whose clock arithmetic subtracts minutes
+(`clockTimeAddition` with a negative amount): Vampire reports
+`ContradictoryAxioms` from this axiom and one `clockTimeAddition` fact.
+Replacing `$remainder_t` with `$remainder_f` in the generated problems removes
+the contradiction.

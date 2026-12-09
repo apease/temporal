@@ -12,21 +12,8 @@
 ;; A 3-week trip starts on Saturday, June 19, 2027.
 (instance Trip1 Translocation)
 (instance TripFirstDay (DayFn 19 (MonthFn June (YearFn 2027))))
-(=> (and (tripFirstDay ?T ?F) (tripLengthInDays ?T ?N) (tripLastDay ?T ?L)) (dayOffset ?F (FloorFn (SubtractionFn ?N 1)) ?L))
-(tripFirstDay Trip1 TripFirstDay)
-(tripLengthInDays Trip1 21)
-
-;; Background knowledge this problem needs that is in neither SUMO nor
-;; the temporal theory (see also tests/wordproblems/background.kif).
-(instance tripFirstDay BinaryPredicate)
-(domain tripFirstDay 1 Process)
-(domain tripFirstDay 2 Day)
-(instance tripLengthInDays BinaryPredicate)
-(domain tripLengthInDays 1 Process)
-(domain tripLengthInDays 2 Integer)
-(instance tripLastDay BinaryPredicate)
-(domain tripLastDay 1 Process)
-(domain tripLastDay 2 Day)
+(starts TripFirstDay (WhenFn Trip1))
+(duration (WhenFn Trip1) (MeasureFn 3 WeekDuration))
 
 ;; The core computation, asserted (diagnostic variant)
 (gregorianDayIndexDate 39 6 2027 (DayFn 9 (MonthFn July (YearFn 2027))))
@@ -34,7 +21,7 @@
 ;; On what date is the last day of the trip?
 ;; (the things the question asks about, named)
 (instance TripLastDay Day)
-(tripLastDay Trip1 TripLastDay)
+(finishes TripLastDay (WhenFn Trip1))
 (query
   (instance TripLastDay (DayFn 9 (MonthFn July (YearFn 2027)))))
 

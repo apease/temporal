@@ -13,26 +13,22 @@
 (instance Raj Human)
 (instance RajsTrip Driving)
 (agent RajsTrip Raj)
-(tripMiles RajsTrip 180)
-(tripSpeedMph RajsTrip 60)
+(path RajsTrip RajsRoute)
+(length RajsRoute (MeasureFn 180 Mile))
+(measure RajsTrip (SpeedFn (MeasureFn 60 Mile) (MeasureFn 1 HourDuration)))
 
 ;; He leaves at 1:30 PM and stops for lunch for 20 minutes during the trip.
 (forall (?S) (=> (starts ?S (WhenFn RajsTrip)) (instance ?S (MinuteFn 30 (HourFn 13 Day)))))
-(stopMinutes RajsTrip 20)
+(instance RajsLunch Eating)
+(agent RajsLunch Raj)
+(during (WhenFn RajsLunch) (WhenFn RajsTrip))
+(duration (WhenFn RajsLunch) (MeasureFn 20 MinuteDuration))
 
 ;; Background knowledge this problem needs that is in neither SUMO nor
 ;; the temporal theory (see also tests/wordproblems/background.kif).
-(instance tripMiles BinaryPredicate)
-(domain tripMiles 1 Process)
-(domain tripMiles 2 Integer)
-(instance tripSpeedMph BinaryPredicate)
-(domain tripSpeedMph 1 Process)
-(domain tripSpeedMph 2 Integer)
-(instance stopMinutes BinaryPredicate)
-(domain stopMinutes 1 Process)
-(domain stopMinutes 2 Integer)
-;; driving time is distance / speed; the trip also includes its stops
-(=> (and (tripMiles ?T ?L) (tripSpeedMph ?T ?V) (stopMinutes ?T ?S) (equal (MultiplicationFn ?V ?M) (MultiplicationFn 60 ?L))) (durationInMinutes ?T (FloorFn (AdditionFn ?M ?S))))
+;; driving time is distance / speed (stated without division); the trip also
+;; includes the stop made during it
+(=> (and (path ?T ?P) (length ?P (MeasureFn ?L Mile)) (measure ?T (SpeedFn (MeasureFn ?V Mile) (MeasureFn 1 HourDuration))) (equal (MultiplicationFn ?V ?M) (MultiplicationFn 60 ?L)) (during (WhenFn ?S) (WhenFn ?T)) (duration (WhenFn ?S) (MeasureFn ?K MinuteDuration))) (duration (WhenFn ?T) (MeasureFn (FloorFn (AdditionFn ?M ?K)) MinuteDuration)))
 
 ;; At what time does he arrive?
 ;; (the things the question asks about, named)

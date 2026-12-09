@@ -20,8 +20,10 @@
 (forall (?S) (=> (starts ?S (WhenFn Watching1)) (instance ?S (MinuteFn 30 (HourFn 19 Day)))))
 
 ;; She takes a 10-minute break immediately after the fourth episode.
-(breakMinutes Watching1 10)
-(=> (and (episodeCount ?W ?K) (episodeLengthMinutes ?W ?L) (breakMinutes ?W ?B)) (durationInMinutes ?W (FloorFn (AdditionFn (MultiplicationFn ?K ?L) ?B))))
+(instance MiasBreak RecreationOrExercise)
+(during (WhenFn MiasBreak) (WhenFn Watching1))
+(duration (WhenFn MiasBreak) (MeasureFn 10 MinuteDuration))
+(=> (and (episodeCount ?W ?K) (episodeLengthMinutes ?W ?L) (during (WhenFn ?B) (WhenFn ?W)) (duration (WhenFn ?B) (MeasureFn ?M MinuteDuration))) (duration (WhenFn ?W) (MeasureFn (FloorFn (AdditionFn (MultiplicationFn ?K ?L) ?M)) MinuteDuration)))
 
 ;; Background knowledge this problem needs that is in neither SUMO nor
 ;; the temporal theory (see also tests/wordproblems/background.kif).
@@ -31,9 +33,6 @@
 (instance episodeLengthMinutes BinaryPredicate)
 (domain episodeLengthMinutes 1 Process)
 (domain episodeLengthMinutes 2 Integer)
-(instance breakMinutes BinaryPredicate)
-(domain breakMinutes 1 Process)
-(domain breakMinutes 2 Integer)
 
 ;; The core computation, asserted (diagnostic variant)
 (clockTimeAddition (MinuteFn 30 (HourFn 19 Day)) 0 346 (MinuteFn 16 (HourFn 1 Day)) 1)

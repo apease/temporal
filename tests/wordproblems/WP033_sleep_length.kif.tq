@@ -18,6 +18,6 @@
 
 ;; How long did he sleep?
 (query
-  (durationInMinutes TomsSleep 450))
+  (duration (WhenFn TomsSleep) (MeasureFn 450 MinuteDuration)))
 
 (answer yes)

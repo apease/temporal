@@ -15,14 +15,14 @@
 (forall (?F) (=> (meetsTemporally (WhenFn Concert1) ?F) (instance ?F (MinuteFn 15 (HourFn 23 Day)))))
 (instance Break1 RecreationOrExercise)
 (during (WhenFn Break1) (WhenFn Concert1))
-(durationInMinutes Break1 20)
+(duration (WhenFn Break1) (MeasureFn 20 MinuteDuration))
 
 ;; Background knowledge this problem needs that is in neither SUMO nor
 ;; the temporal theory (see also tests/wordproblems/background.kif).
 (instance musicMinutes BinaryPredicate)
 (domain musicMinutes 1 Process)
 (domain musicMinutes 2 Integer)
-(=> (and (durationInMinutes ?C ?T) (during (WhenFn ?B) (WhenFn ?C)) (durationInMinutes ?B ?K)) (musicMinutes ?C (FloorFn (SubtractionFn ?T ?K))))
+(=> (and (duration (WhenFn ?C) (MeasureFn ?T MinuteDuration)) (during (WhenFn ?B) (WhenFn ?C)) (duration (WhenFn ?B) (MeasureFn ?K MinuteDuration))) (musicMinutes ?C (FloorFn (SubtractionFn ?T ?K))))
 
 ;; How much time is spent playing music?
 (query

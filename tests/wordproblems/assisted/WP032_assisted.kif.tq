@@ -19,6 +19,6 @@
 
 ;; How long is the flight?
 (query
-  (durationInMinutes Flight1 225))
+  (duration (WhenFn Flight1) (MeasureFn 225 MinuteDuration)))
 
 (answer yes)

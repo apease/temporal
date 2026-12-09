@@ -10,7 +10,7 @@
 (time 60)
 
 ;; On the night daylight saving time ends, clocks go back from 2:00 AM to 1:00 AM.
-(=> (and (spansClockChange ?P -60) (starts ?S (WhenFn ?P)) (instance ?S (MinuteFn ?SM (HourFn ?SH Day))) (meetsTemporally (WhenFn ?P) ?F) (instance ?F (MinuteFn ?FM (HourFn ?FH Day))) (clockTimeAddition (MinuteFn ?SM (HourFn ?SH Day)) 0 (FloorFn (SubtractionFn ?N 60)) (MinuteFn ?FM (HourFn ?FH Day)) ?DAYS)) (durationInMinutes ?P ?N))
+(=> (and (spansClockChange ?P -60) (starts ?S (WhenFn ?P)) (instance ?S (MinuteFn ?SM (HourFn ?SH Day))) (meetsTemporally (WhenFn ?P) ?F) (instance ?F (MinuteFn ?FM (HourFn ?FH Day))) (clockTimeAddition (MinuteFn ?SM (HourFn ?SH Day)) 0 (FloorFn (SubtractionFn ?N 60)) (MinuteFn ?FM (HourFn ?FH Day)) ?DAYS)) (duration (WhenFn ?P) (MeasureFn ?N MinuteDuration)))
 
 ;; A party runs from 11:00 PM until 3:00 AM by the clock.
 (instance Party2 SocialParty)
@@ -29,6 +29,6 @@
 
 ;; How long is the party?
 (query
-  (durationInMinutes Party2 300))
+  (duration (WhenFn Party2) (MeasureFn 300 MinuteDuration)))
 
 (answer yes)

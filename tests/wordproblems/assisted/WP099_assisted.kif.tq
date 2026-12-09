@@ -21,6 +21,6 @@
 
 ;; How long is the night?
 (query
-  (durationInMinutes Night1Process 881))
+  (duration (WhenFn Night1Process) (MeasureFn 881 MinuteDuration)))
 
 (answer yes)

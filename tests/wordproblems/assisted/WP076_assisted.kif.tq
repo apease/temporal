@@ -13,7 +13,7 @@
 (instance Phone1 Telephone)
 (instance Charging1 Process)
 (patient Charging1 Phone1)
-(=> (and (chargePercentAtStart Charging1 ?P) (equal (MultiplicationFn 2 ?N) (MultiplicationFn 3 (SubtractionFn 100 ?P)))) (durationInMinutes Charging1 ?N))
+(=> (and (chargePercentAtStart Charging1 ?P) (equal (MultiplicationFn 2 ?N) (MultiplicationFn 3 (SubtractionFn 100 ?P)))) (duration (WhenFn Charging1) (MeasureFn ?N MinuteDuration)))
 
 ;; It is at 20% at 10:00 PM.
 (chargePercentAtStart Charging1 20)

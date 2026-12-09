@@ -18,6 +18,6 @@
 
 ;; How long does it cook?
 (query
-  (durationInMinutes SoupCooking 155))
+  (duration (WhenFn SoupCooking) (MeasureFn 155 MinuteDuration)))
 
 (answer yes)

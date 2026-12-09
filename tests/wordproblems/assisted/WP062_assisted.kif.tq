@@ -10,25 +10,13 @@
 (time 60)
 
 ;; A 40-week course starts on Monday, January 11, 2027.
-(instance Course1 EducationalCourse)
+(instance Course1 EducationalProcess)
 (instance CourseStartDay (DayFn 11 (MonthFn January (YearFn 2027))))
-(courseStartDay Course1 CourseStartDay)
-(courseLengthInWeeks Course1 40)
+(starts CourseStartDay (WhenFn Course1))
+(duration (WhenFn Course1) (MeasureFn 40 WeekDuration))
 
 ;; Each course week runs Monday through Sunday.
-(=> (and (courseStartDay ?C ?S) (courseLengthInWeeks ?C ?W) (courseLastDay ?C ?E)) (dayOffset ?S (FloorFn (SubtractionFn (MultiplicationFn 7 ?W) 1)) ?E))
-
-;; Background knowledge this problem needs that is in neither SUMO nor
-;; the temporal theory (see also tests/wordproblems/background.kif).
-(instance courseStartDay BinaryPredicate)
-(domain courseStartDay 1 Process)
-(domain courseStartDay 2 Day)
-(instance courseLengthInWeeks BinaryPredicate)
-(domain courseLengthInWeeks 1 Process)
-(domain courseLengthInWeeks 2 Integer)
-(instance courseLastDay BinaryPredicate)
-(domain courseLastDay 1 Process)
-(domain courseLastDay 2 Day)
+(=> (and (finishes ?E (WhenFn Course1)) (instance ?E Day)) (instance ?E Sunday))
 
 ;; The core computation, asserted (diagnostic variant)
 (gregorianDayIndexDate 290 1 2027 (DayFn 17 (MonthFn October (YearFn 2027))))
@@ -36,7 +24,7 @@
 ;; On what date does the course end?
 ;; (the things the question asks about, named)
 (instance CourseLastDay Day)
-(courseLastDay Course1 CourseLastDay)
+(finishes CourseLastDay (WhenFn Course1))
 (query
   (instance CourseLastDay (DayFn 17 (MonthFn October (YearFn 2027)))))
 
