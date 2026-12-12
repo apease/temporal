@@ -8,6 +8,13 @@
 (category TemporalWordProblems)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
+(file background.kif)
 
 ;; US Election Day is the Tuesday immediately after the first Monday in November.
 (=> (and (instance ?H USElectionDay) (during ?H ?YEAR) (instance ?YEAR (YearFn ?Y)) (nthWeekdayOfMonth 1 Monday (MonthFn November (YearFn ?Y)) (DayFn ?D (MonthFn November (YearFn ?Y))))) (instance ?H (DayFn (FloorFn (AdditionFn ?D 1)) (MonthFn November (YearFn ?Y)))))

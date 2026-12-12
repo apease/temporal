@@ -7,12 +7,19 @@
 (category TemporalWordProblems)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
+(file background.kif)
 
 ;; Background knowledge this problem needs that is in neither SUMO nor
 ;; the temporal theory (see also tests/wordproblems/background.kif).
 (instance weekdayCountInYear TernaryPredicate)
 (domain weekdayCountInYear 1 Integer)
-(domain weekdayCountInYear 2 Class)
+(domainSubclass weekdayCountInYear 2 Day)
 (domain weekdayCountInYear 3 Integer)
 ;; a 365-day year has 53 of the weekday it starts on and 52 of each other weekday
 (=> (and (daysInGregorianYear ?Y 365) (dayOfWeek (DayFn 1 (MonthFn January (YearFn ?Y))) ?F) (weekdayZellerCode ?F ?CF) (weekdayZellerCode ?W ?C) (not (equal ?C ?CF))) (weekdayCountInYear ?Y ?W 52))

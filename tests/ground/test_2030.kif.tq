@@ -2,6 +2,12 @@
 ;; tff(test_2030, conjecture, ?[N:day_name]: (weekday(ymd(2030, 1, 1), N) & N=tuesday)).
 (note test_2030)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?N)
     (and

@@ -2,6 +2,12 @@
 ;; tff(test_fwd_M8_35, conjecture, ?[Y:$int, M:$int, D:$int]: (calc_date(35, 8, 2024, ymd(Y, M, D)) & Y=2024 & M=9 & D=4 & valid_day(D))).
 (note test_fwd_M8_35)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?Y ?M ?D)
     (and

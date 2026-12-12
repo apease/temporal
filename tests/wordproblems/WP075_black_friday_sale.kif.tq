@@ -9,6 +9,14 @@
 (category TemporalWordProblems)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Media.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
+(file background.kif)
 
 ;; A sale runs from the day after Thanksgiving 2027 until the Monday immediately after
 ;; it, including both days.

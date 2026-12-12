@@ -2,6 +2,12 @@
 ;; tff(test_sub_10, conjecture, ?[H:$int, M:$int]: (normalize_time(0, 0, $difference(0, 1), $difference(0, 1), H, M, -1) & H=22 & M=59)).
 (note test_sub_10)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?H ?M)
     (and

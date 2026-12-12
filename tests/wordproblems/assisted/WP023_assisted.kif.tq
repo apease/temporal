@@ -8,6 +8,13 @@
 (category TemporalWordProblems)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
+(file background.kif)
 
 ;; In the US, daylight saving time ends on the first Sunday in November.
 (=> (and (instance ?H USDaylightSavingTimeEndDay) (during ?H ?YEAR) (instance ?YEAR (YearFn ?Y)) (nthWeekdayOfMonth 1 Sunday (MonthFn November (YearFn ?Y)) ?DAY)) (instance ?H ?DAY))

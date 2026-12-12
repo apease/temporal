@@ -60,11 +60,16 @@ def end_at(proc, h, m):
 
 
 def decl(name, *types):
-    """Declarations of a relation local to one problem."""
+    """Declarations of a relation local to one problem.
+
+    A type written with a trailing '+' (e.g. "Minute+") declares that argument
+    with domainSubclass: the argument is a subclass of the class, not an
+    instance of it."""
     arity = {1: "UnaryPredicate", 2: "BinaryPredicate", 3: "TernaryPredicate",
              4: "QuaternaryPredicate", 5: "QuintaryPredicate"}[len(types)]
     return [f"(instance {name} {arity})"] + [
-        f"(domain {name} {i} {t})" for i, t in enumerate(types, 1)]
+        f"(domainSubclass {name} {i} {t[:-1]})" if t.endswith("+")
+        else f"(domain {name} {i} {t})" for i, t in enumerate(types, 1)]
 
 
 def holiday_rule(cls, n, weekday, month):
@@ -671,8 +676,8 @@ P(54, "slow_clock",
   f"(clockShowsAt Clock1 {clk(18, 0)} {clk(17, 48)})",
   f"(and (clockTimeAddition {clk(12, 0)} 6 0 {clk(18, 0)} 0) (clockTimeAddition {clk(18, 0)} 0 -12 {clk(17, 48)} 0))",
   "5:48 PM",
-  background=decl("minutesLostPerHour", "Device", "Integer") + decl("setCorrectAt", "Device", "Minute")
-  + decl("clockShowsAt", "Device", "Minute", "Minute") + [
+  background=decl("minutesLostPerHour", "Device", "Integer") + decl("setCorrectAt", "Device", "Minute+")
+  + decl("clockShowsAt", "Device", "Minute+", "Minute+") + [
       "(=> (and (setCorrectAt ?C ?T0) (minutesLostPerHour ?C ?L) (clockTimeAddition ?T0 ?H 0 ?T 0) (clockTimeAddition ?T 0 (FloorFn (SubtractionFn 0 (MultiplicationFn ?L ?H))) ?S ?D)) (clockShowsAt ?C ?T ?S))"])
 
 P(55, "tenth_watering",
@@ -813,7 +818,7 @@ P(66, "halfway_time", [],
   f"(halfwayBetween {clk(9, 20)} {clk(16, 40)} {clk(13, 0)})",
   f"(and (clockTimeAddition {clk(9, 20)} 0 440 {clk(16, 40)} 0) (clockTimeAddition {clk(9, 20)} 0 220 {clk(13, 0)} 0))",
   "1:00 PM",
-  background=decl("halfwayBetween", "Minute", "Minute", "Minute") + [
+  background=decl("halfwayBetween", "Minute+", "Minute+", "Minute+") + [
       "(=> (and (clockTimeAddition ?A 0 ?N ?B 0) (clockTimeAddition ?A 0 ?H ?M 0) (equal (MultiplicationFn 2 ?H) ?N)) (halfwayBetween ?A ?B ?M))"])
 
 P(67, "party_arrivals",
@@ -873,7 +878,7 @@ P(73, "mondays_in_2027", [],
   f"(and (daysInGregorianYear 2027 365) (dayOfWeek {day(1, 'January', 2027)} Friday))",
   "52 (2027 starts on a Friday and has 365 days, so only Friday occurs 53 times)",
   nl_answer="52",
-  background=decl("weekdayCountInYear", "Integer", "Class", "Integer") + [
+  background=decl("weekdayCountInYear", "Integer", "Day+", "Integer") + [
       ";; a 365-day year has 53 of the weekday it starts on and 52 of each other weekday",
       "(=> (and (daysInGregorianYear ?Y 365) (dayOfWeek (DayFn 1 (MonthFn January (YearFn ?Y))) ?F) (weekdayZellerCode ?F ?CF) (weekdayZellerCode ?W ?C) (not (equal ?C ?CF))) (weekdayCountInYear ?Y ?W 52))"])
 

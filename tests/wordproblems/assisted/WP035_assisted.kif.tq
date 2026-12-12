@@ -8,6 +8,13 @@
 (category TemporalWordProblems)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
+(file background.kif)
 
 ;; A club meets every other Tuesday.
 (instance Club1 Club)

@@ -2,6 +2,12 @@
 ;; tff(q8_fifth_thursday_feb2024_unique, conjecture, (nth_weekday_date(5,thursday,2,2024,ymd(2024,2,29)) & ![D:$int]: (nth_weekday_date(5,thursday,2,2024,ymd(2024,2,D)) => D=29))).
 (note q8_fifth_thursday_feb2024_unique)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (and
     (nthWeekdayOfMonth

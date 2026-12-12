@@ -2,6 +2,12 @@
 ;; tff(q10_last_weekday_always_valid, conjecture, ![W:day_name,M:$int,Y:$int,D:$int]: (last_weekday_date(W,M,Y,ymd(Y,M,D)) => valid_date(Y,M,D))).
 (note q10_last_weekday_always_valid)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (forall (?W ?M ?MMONTH ?Y ?D)
     (=>

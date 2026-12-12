@@ -2,6 +2,12 @@
 ;; tff(test_first_monday, conjecture, ?[Y:$int, M:$int, D:$int]: ( nth_weekday_date(1, monday, 1, 2024, ymd(Y, M, D)) & D=1 & valid_day(D) )).
 (note test_first_monday)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?Y ?M ?D)
     (and

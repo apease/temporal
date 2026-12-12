@@ -2,6 +2,12 @@
 ;; tff(test_comb_date_wk_back, conjecture, ?[Y:$int, M:$int, D:$int, N:day_name] : ( calc_date($sum(1, -365), 1, 2024, ymd(Y, M, D)) & weekday(ymd(2023, 1, D), N) & Y = 2023 & M = 1 & D = 1 & N = sunday & valid_day(D) )).
 (note test_comb_date_wk_back)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?Y ?M ?D ?N)
     (and

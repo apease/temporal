@@ -9,6 +9,13 @@
 (category TemporalWordProblems)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
+(file background.kif)
 
 ;; US Independence Day is July 4.
 (=> (and (instance ?H USIndependenceDay) (during ?H ?YEAR) (instance ?YEAR (YearFn ?Y))) (instance ?H (DayFn 4 (MonthFn July (YearFn ?Y)))))

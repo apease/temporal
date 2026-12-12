@@ -2,6 +2,12 @@
 ;; tff(test_dec_plus_30, conjecture, ?[Y:$int, M:$int, D:$int]: (calc_date(45, 12, 2024, ymd(Y, M, D)) & Y=2025 & M=1 & D=14 & valid_day(D))).
 (note test_dec_plus_30)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?Y ?M ?D)
     (and

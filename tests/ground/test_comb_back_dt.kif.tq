@@ -2,6 +2,12 @@
 ;; tff(test_comb_back_dt, conjecture, ?[Y:$int, M:$int, D:$int, H:$int, Min:$int] : ( calc_datetime(2024, 3, 1, 0, 0, -1, 0, 0, dt(Y, M, D, H, Min)) & Y = 2024 & M = 2 & D = 29 & H = 0 & Min = 0 )).
 (note test_comb_back_dt)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?Y ?M ?D ?H ?Min)
     (and

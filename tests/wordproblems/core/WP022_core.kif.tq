@@ -4,6 +4,12 @@
 (category TemporalWordProblemsCore)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 
 (query
   (nthWeekdayOfMonth 2 Sunday (MonthFn March (YearFn 2027)) (DayFn 14 (MonthFn March (YearFn 2027)))))

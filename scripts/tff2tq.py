@@ -34,6 +34,11 @@ arithmetically keeps its number and is tied to a month-class variable by
 """
 import re, sys, os, argparse
 
+# The files every converted conjecture needs: SUMO's upper and mid-level
+# ontologies and the four theory files, written as TQ (file F) meta-predicates.
+THEORY_FILES = ['Merge.kif', 'Mid-level-ontology.kif', 'temporal-structural.kif',
+                'temporal-core.kif', 'temporal-accelerators.kif', 'temporal-anchors.kif']
+
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
           'August', 'September', 'October', 'November', 'December']
 DAYS = {d: d.capitalize() for d in
@@ -306,7 +311,9 @@ def main():
         with open(path, 'w') as out:
             out.write(f';; Converted from pstanica/temporal_vampire {os.path.basename(a.src)}\n')
             out.write(f';; tff({name}, conjecture, {original}).\n')
-            out.write(f'(note {a.prefix}{name})\n(time {a.time})\n(query\n')
+            out.write(f'(note {a.prefix}{name})\n(time {a.time})\n')
+            out.write(''.join(f'(file {f})\n' for f in THEORY_FILES))
+            out.write('(query\n')
             out.write('\n'.join('  ' + l for l in kif.split('\n')) + ')\n(answer yes)\n')
         n += 1
     print(f'[OK] {n} tests written to {a.outdir}')

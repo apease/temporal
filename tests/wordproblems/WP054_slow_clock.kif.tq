@@ -8,6 +8,13 @@
 (category TemporalWordProblems)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
+(file background.kif)
 
 ;; A clock loses 2 minutes every hour.
 (instance Clock1 Clock)
@@ -23,11 +30,11 @@
 (domain minutesLostPerHour 2 Integer)
 (instance setCorrectAt BinaryPredicate)
 (domain setCorrectAt 1 Device)
-(domain setCorrectAt 2 Minute)
+(domainSubclass setCorrectAt 2 Minute)
 (instance clockShowsAt TernaryPredicate)
 (domain clockShowsAt 1 Device)
-(domain clockShowsAt 2 Minute)
-(domain clockShowsAt 3 Minute)
+(domainSubclass clockShowsAt 2 Minute)
+(domainSubclass clockShowsAt 3 Minute)
 (=> (and (setCorrectAt ?C ?T0) (minutesLostPerHour ?C ?L) (clockTimeAddition ?T0 ?H 0 ?T 0) (clockTimeAddition ?T 0 (FloorFn (SubtractionFn 0 (MultiplicationFn ?L ?H))) ?S ?D)) (clockShowsAt ?C ?T ?S))
 
 ;; What time does it show at 6:00 PM?

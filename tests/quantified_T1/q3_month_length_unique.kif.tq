@@ -2,6 +2,12 @@
 ;; tff(q3_month_length_unique, conjecture, ![Y:$int,M:$int,L1:$int,L2:$int]: ((is_days_in_month(M,Y,L1) & is_days_in_month(M,Y,L2)) => L1=L2)).
 (note q3_month_length_unique)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (forall (?Y ?M ?L1 ?L2)
     (=>

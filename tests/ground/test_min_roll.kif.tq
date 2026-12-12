@@ -2,6 +2,12 @@
 ;; tff(test_min_roll, conjecture, ?[Y:$int, M:$int, D:$int, H:$int, Min:$int]: ( calc_datetime(2025, 1, 1, 10, 50, 0, 0, 20, dt(Y, M, D, H, Min)) & Y = 2025 & M = 1 & D = 1 & H = 11 & Min = 10 & valid_day(D) )).
 (note test_min_roll)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?Y ?M ?D ?H ?Min)
     (and

@@ -2,6 +2,12 @@
 ;; tff(test_quad_fwd_norm_1, conjecture, ?[Y:$int, M:$int, D:$int]: (calc_date($sum(1, 1461), 1, 2025, ymd(Y, M, D)) & Y=2029 & M=1 & D=1 & valid_day(D))).
 (note test_quad_fwd_norm_1)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?Y ?M ?D)
     (and

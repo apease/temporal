@@ -2,6 +2,12 @@
 ;; tff(test_comb_sch_5th_aug, conjecture, ?[Ysch:$int, Msch:$int, D:$int, N:day_name] : ( nth_weekday_date(5, friday, 8, 2024, ymd(Ysch, Msch, D)) & Ysch = 2024 & Msch = 8 & D = 30 & N = friday & valid_day(D))).
 (note test_comb_sch_5th_aug)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?Ysch ?Msch ?D ?N)
     (and

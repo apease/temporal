@@ -8,6 +8,13 @@
 (category TemporalWordProblems)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
+(file background.kif)
 
 ;; Labor Day in the US is the first Monday in September.
 (=> (and (instance ?H USLaborDay) (during ?H ?YEAR) (instance ?YEAR (YearFn ?Y)) (nthWeekdayOfMonth 1 Monday (MonthFn September (YearFn ?Y)) ?DAY)) (instance ?H ?DAY))

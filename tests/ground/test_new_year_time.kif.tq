@@ -2,6 +2,12 @@
 ;; tff(test_new_year_time, conjecture, ?[Y:$int, M:$int, D:$int, H:$int, Min:$int]: ( calc_datetime(2024, 12, 31, 23, 59, 0, 0, 2, dt(Y, M, D, H, Min)) & Y = 2025 & M = 1 & D = 1 & H = 0 & Min = 1 & valid_day(D) )).
 (note test_new_year_time)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?Y ?M ?D ?H ?Min)
     (and

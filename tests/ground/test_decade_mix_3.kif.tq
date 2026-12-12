@@ -2,6 +2,12 @@
 ;; tff(test_decade_mix_3, conjecture, calc_date($sum(1, $sum($product(3652, 9), 10)), 1, 2025, ymd(2115, 1, 8))).
 (note test_decade_mix_3)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (gregorianDayIndexDate
     (FloorFn (AdditionFn 1 (AdditionFn (MultiplicationFn 3652 9) 10)))

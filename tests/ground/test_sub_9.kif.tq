@@ -2,6 +2,12 @@
 ;; tff(test_sub_9, conjecture, calc_date($sum(1, $difference(0, 731)), 1, 2025, ymd(2023, 1, 1))).
 (note test_sub_9)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (gregorianDayIndexDate
     (FloorFn (AdditionFn 1 (SubtractionFn 0 731)))

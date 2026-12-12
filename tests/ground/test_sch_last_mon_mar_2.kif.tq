@@ -2,6 +2,12 @@
 ;; tff(test_sch_last_mon_mar_2, conjecture, ?[D:$int]: (last_weekday_date(monday, 3, 2025, ymd(2025, 3, D)) & D=31 & valid_day(D))).
 (note test_sch_last_mon_mar_2)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?D)
     (and

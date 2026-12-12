@@ -2,6 +2,12 @@
 ;; tff(q9_nth_weekday_always_valid, conjecture, ![N:$int,W:day_name,M:$int,Y:$int,D:$int]: (nth_weekday_date(N,W,M,Y,ymd(Y,M,D)) => valid_date(Y,M,D))).
 (note q9_nth_weekday_always_valid)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (forall (?N ?W ?M ?MMONTH ?Y ?D)
     (=>

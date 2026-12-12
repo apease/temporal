@@ -8,6 +8,13 @@
 (category TemporalWordProblems)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
+(file background.kif)
 
 ;; Mother's Day in the US is the second Sunday in May.
 (=> (and (instance ?H USMothersDay) (during ?H ?YEAR) (instance ?YEAR (YearFn ?Y)) (nthWeekdayOfMonth 2 Sunday (MonthFn May (YearFn ?Y)) ?DAY)) (instance ?H ?DAY))

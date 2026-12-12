@@ -2,6 +2,12 @@
 ;; tff(test_wk_sept1_2024, conjecture, ?[N:day_name]: (weekday(ymd(2024, 9, 1), N) & N=sunday)).
 (note test_wk_sept1_2024)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?N)
     (and

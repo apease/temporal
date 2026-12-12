@@ -2,6 +2,12 @@
 ;; tff(q12_time_normalization_unique, conjecture, ![SH:$int,SM:$int,AH:$int,AM:$int,H1:$int,M1:$int,D1:$int,H2:$int,M2:$int,D2:$int]: ((normalize_time(SH,SM,AH,AM,H1,M1,D1) & normalize_time(SH,SM,AH,AM,H2,M2,D2)) => (H1=H2 & M1=M2 & D1=D2))).
 (note q12_time_normalization_unique)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (forall (?SH ?SM ?AH ?AM ?H1 ?M1 ?D1 ?H2 ?M2 ?D2)
     (=>

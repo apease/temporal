@@ -2,6 +2,12 @@
 ;; tff(q7_no_fifth_friday_feb2025, conjecture, ~ ?[D:$int]: nth_weekday_date(5,friday,2,2025,ymd(2025,2,D))).
 (note q7_no_fifth_friday_feb2025)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (not
     (exists (?D)

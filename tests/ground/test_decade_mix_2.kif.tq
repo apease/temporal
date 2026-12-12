@@ -2,6 +2,12 @@
 ;; tff(test_decade_mix_2, conjecture, ?[Y:$int, M:$int, D:$int]: (calc_date($sum(1, $product(3652, 5)), 1, 2025, ymd(Y, M, D)) & Y=2074 & M=12 & D=30 & valid_day(D))).
 (note test_decade_mix_2)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?Y ?M ?D)
     (and

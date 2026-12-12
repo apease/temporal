@@ -9,6 +9,14 @@
 (category TemporalWordProblems)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Media.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
+(file background.kif)
 
 ;; When a federal holiday falls on a Sunday, it is observed on the next Monday; when it
 ;; falls on a Saturday, it is observed on the Friday before.

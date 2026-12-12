@@ -2,6 +2,12 @@
 ;; tff(test_bttf, conjecture, ?[N:day_name]: (weekday(ymd(1985, 10, 26), N) & N=saturday)).
 (note test_bttf)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?N)
     (and

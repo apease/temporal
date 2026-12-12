@@ -8,6 +8,14 @@
 (category TemporalWordProblems)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Media.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
+(file background.kif)
 
 ;; How many days are there after July 4, 2026 until Christmas Day 2026 (not counting July 4, counting December 25)?
 ;; (the things the question asks about, named)

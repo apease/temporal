@@ -8,6 +8,13 @@
 (category TemporalWordProblems)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
+(file background.kif)
 
 ;; On the night daylight saving time ends, clocks go back from 2:00 AM to 1:00 AM.
 (=> (and (spansClockChange ?P -60) (starts ?S (WhenFn ?P)) (instance ?S (MinuteFn ?SM (HourFn ?SH Day))) (meetsTemporally (WhenFn ?P) ?F) (instance ?F (MinuteFn ?FM (HourFn ?FH Day))) (clockTimeAddition (MinuteFn ?SM (HourFn ?SH Day)) 0 (FloorFn (SubtractionFn ?N 60)) (MinuteFn ?FM (HourFn ?FH Day)) ?DAYS)) (duration (WhenFn ?P) (MeasureFn ?N MinuteDuration)))

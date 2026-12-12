@@ -7,6 +7,13 @@
 (category TemporalWordProblems)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
+(file background.kif)
 
 ;; It is noon in London in January.
 (instance LondonNoon (HourFn 12 (DayFn 15 (MonthFn January (YearFn 2027)))))

@@ -2,6 +2,12 @@
 ;; tff(test_comb_sch_4th_fri_feb_end, conjecture, nth_weekday_date(4, friday, 2, 2025, ymd(2025, 2, 28))).
 (note test_comb_sch_4th_fri_feb_end)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (nthWeekdayOfMonth
     4

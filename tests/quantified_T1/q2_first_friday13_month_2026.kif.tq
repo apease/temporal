@@ -2,6 +2,12 @@
 ;; tff(q2_first_friday13_month_2026, conjecture, ?[M:$int]: ($lesseq(1,M) & $lesseq(M,12) & valid_date(2026,M,13) & weekday(ymd(2026,M,13),friday) & ![M2:$int]: (($lesseq(1,M2) & $less(M2,M)) => ~weekday(ymd(2026,M2,13),friday)))).
 (note q2_first_friday13_month_2026)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?M ?MMONTH)
     (and

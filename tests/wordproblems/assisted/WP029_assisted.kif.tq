@@ -8,6 +8,13 @@
 (category TemporalWordProblems)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
+(file background.kif)
 
 ;; Martin Luther King Jr. Day is the third Monday in January.
 (=> (and (instance ?H MartinLutherKingJrDay) (during ?H ?YEAR) (instance ?YEAR (YearFn ?Y)) (nthWeekdayOfMonth 3 Monday (MonthFn January (YearFn ?Y)) ?DAY)) (instance ?H ?DAY))

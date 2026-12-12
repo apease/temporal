@@ -3,6 +3,8 @@
 # (Sigma-rs SInE selection + TFF translation + Vampire via the subprocess
 # backend and scripts/vampire-temporal), two tests at a time.
 # Environment: SUMO (sumo executable), VAMPIRE (Vampire executable).
+# KB must hold the files the tests name with (file F): Merge.kif,
+# Mid-level-ontology.kif and the four temporal-*.kif theory files.
 kb=$1; out=$2; shift 2
 here=$(cd "$(dirname "$0")" && pwd)
 export SUMO=${SUMO:-sumo} VAMPIRE=${VAMPIRE:-vampire} KB=$kb HERE=$here

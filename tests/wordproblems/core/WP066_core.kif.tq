@@ -4,6 +4,12 @@
 (category TemporalWordProblemsCore)
 (minLang tff)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 
 (query
   (and (clockTimeAddition (MinuteFn 20 (HourFn 9 Day)) 0 440 (MinuteFn 40 (HourFn 16 Day)) 0) (clockTimeAddition (MinuteFn 20 (HourFn 9 Day)) 0 220 (MinuteFn 0 (HourFn 13 Day)) 0)))

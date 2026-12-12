@@ -2,6 +2,12 @@
 ;; tff(test_wk_2030_dec31, conjecture, weekday(ymd(2030, 12, 31), tuesday)).
 (note test_wk_2030_dec31)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (dayOfWeek (DayFn 31 (MonthFn December (YearFn 2030))) Tuesday))
 (answer yes)

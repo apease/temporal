@@ -2,6 +2,12 @@
 ;; tff(test_trap_wk, conjecture, ?[Y:$int, M:$int, D:$int, N:day_name] : ( calc_date($sum(1, 730), 1, 2024, ymd(Y, M, D)) & weekday(ymd(2025, 12, D), N) & Y = 2025 & M = 12 & D = 31 & N = wednesday & valid_day(D) )).
 (note test_trap_wk)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?Y ?M ?D ?N)
     (and

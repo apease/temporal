@@ -2,6 +2,12 @@
 ;; tff(test_leap_def_2400, conjecture, ?[D:$int]: (is_days_in_month(2, 2400, D) & D=29)).
 (note test_leap_def_2400)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?D) (and (daysInGregorianMonth 2 2400 ?D) (equal ?D 29))))
 (answer yes)

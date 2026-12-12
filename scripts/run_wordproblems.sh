@@ -23,6 +23,9 @@
 #             embedded, subprocess (Sigma-rs's default: Vampire --mode vampire),
 #             portfolio (subprocess with --vampire-portfolio: Vampire's CASC portfolio)
 #   LOGDIR    if set, each run's output is written to LOGDIR/TEST.BACKEND.log
+#   TQFILES   if 1, run each test against a knowledge base of exactly the files
+#             its (file F) meta-predicates name: a check that those files are
+#             enough for the test's answer
 #
 # Each run gets its own copy of the database: a run killed for ignoring its
 # time limit leaves its LMDB reader slot taken, and after about 126 such runs
@@ -118,26 +121,63 @@ open(sys.argv[2], "w").write(text)
 EOF
 [ -f "$work/Merge.kif" ] || exit 1
 
-if [ ! -d "$DB" ]; then
-  "$SUMO" -q --db "$DB" load -f "$work/Merge.kif" -f "$KBDIR/Mid-level-ontology.kif" \
-    -f "$KBDIR/Media.kif" -f "$KBDIR/FinancialOntology.kif" -f "$KBDIR/TransportDetail.kif" \
-    -f "$here/temporal-structural.kif" -f "$here/temporal-core.kif" \
-    -f "$here/temporal-accelerators.kif" -f "$here/temporal-anchors.kif" \
-    -f "$here/tests/wordproblems/background.kif" </dev/null >/dev/null 2>&1 \
-    || { echo "run_wordproblems.sh: loading the knowledge base failed" >&2; exit 1; }
-fi
+resolve() {
+  case "$1" in
+    Merge.kif) echo "$work/Merge.kif" ;;
+    background.kif) echo "$here/tests/wordproblems/background.kif" ;;
+    temporal-*.kif) echo "$here/$1" ;;
+    *) echo "$KBDIR/$1" ;;
+  esac
+}
+files_of() { grep -oE '^\(file [^)]+\)' "$1" | sed 's/^(file //; s/)$//'; }
+load() {
+  local db=$1; shift
+  local args=()
+  for x in "$@"; do args+=(-f "$(resolve "$x")"); done
+  "$SUMO" -q --db "$db" load "${args[@]}" </dev/null >/dev/null 2>&1 \
+    || { echo "run_wordproblems.sh: loading $* failed" >&2; exit 1; }
+}
+loaded=" Merge.kif Mid-level-ontology.kif Media.kif FinancialOntology.kif TransportDetail.kif"
+loaded+=" temporal-structural.kif temporal-core.kif temporal-accelerators.kif"
+loaded+=" temporal-anchors.kif background.kif "
 
 if [ $# -eq 0 ]; then
   set -- "$here"/tests/wordproblems/WP*.kif.tq "$here"/tests/wordproblems/core/WP*_core.kif.tq \
     "$here"/tests/wordproblems/assisted/WP*_assisted.kif.tq
 fi
 
-export SUMO DB LIMIT LOGDIR SIGMA_PINNED_OWNERSHIP_DISABLE=1 SIGMA_VAMPIRE="${VAMPIRE:-vampire}"
+# Each test names the files it needs with (file F); check they are all loaded.
+bad=0
+for f in "$@"; do
+  for x in $(files_of "$f"); do
+    case "$loaded" in
+      *" $x "*) ;;
+      *) echo "run_wordproblems.sh: $f: (file $x) is not loaded" >&2; bad=1 ;;
+    esac
+  done
+done
+[ $bad = 0 ] || exit 1
+
+: > "$work/dbmap"
+if [ "${TQFILES:-0}" = 1 ]; then
+  for f in "$@"; do
+    key=$(files_of "$f" | tr '\n' ' ')
+    db="$work/tq-$(printf "%s" "$key" | md5sum | cut -c1-12).lmdb"
+    [ -d "$db" ] || load "$db" $key
+    printf "%s %s\n" "$f" "$db" >> "$work/dbmap"
+  done
+else
+  [ -d "$DB" ] || load "$DB" $loaded
+  for f in "$@"; do printf "%s %s\n" "$f" "$DB" >> "$work/dbmap"; done
+fi
+
+export SUMO LIMIT LOGDIR SIGMA_PINNED_OWNERSHIP_DISABLE=1 SIGMA_VAMPIRE="${VAMPIRE:-vampire}"
 echo "test,kind,backend,status,seconds" > "$out"
-for f in "$@"; do for b in $BACKENDS; do echo "$b $f"; done; done | xargs -P "$JOBS" -L 1 bash -c '
-  b=$0 f=$1
+while read -r f kbdb; do for b in $BACKENDS; do echo "$b $f $kbdb"; done; done < "$work/dbmap" |
+  xargs -P "$JOBS" -L 1 bash -c '
+  b=$0 f=$1 kbdb=$2
   n=$(basename "$f" .kif.tq); case "$n" in *_core) kind=core ;; *_assisted) kind=assisted ;; *) kind=full ;; esac
-  db=$(mktemp -d); cp "$DB/data.mdb" "$db/"
+  db=$(mktemp -d); cp "$kbdb/data.mdb" "$db/"
   s=$(date +%s.%N)
   case "$b" in
     portfolio) opts="--backend subprocess --vampire-portfolio" ;;

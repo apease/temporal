@@ -2,6 +2,12 @@
 ;; tff(test_feb_boundary_leap_vs_nonleap, conjecture, ?[Y1:$int, M1:$int, D1:$int, Y2:$int, M2:$int, D2:$int]: ( calc_date(29, 2, 2024, ymd(Y1, M1, D1)) & calc_date(29, 2, 2025, ymd(Y2, M2, D2)) & Y1=2024 & M1=2 & D1=29 & Y2=2025 & M2=3 & D2=1 & valid_day(D1) & valid_day(D2) )).
 (note test_feb_boundary_leap_vs_nonleap)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?Y1 ?M1 ?D1 ?Y2 ?M2 ?D2)
     (and

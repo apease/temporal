@@ -2,6 +2,12 @@
 ;; tff(q4_weekday_unique, conjecture, ![Y:$int,M:$int,D:$int,W1:day_name,W2:day_name]: ((weekday(ymd(Y,M,D),W1) & weekday(ymd(Y,M,D),W2)) => W1=W2)).
 (note q4_weekday_unique)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (forall (?Y ?M ?D ?W1 ?W2)
     (=>

@@ -2,6 +2,12 @@
 ;; tff(test_sch_4th_mon_nov, conjecture, ?[D:$int]: (nth_weekday_date(4, monday, 11, 2025, ymd(2025, 11, D)) & D=24 & valid_day(D))).
 (note test_sch_4th_mon_nov)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?D)
     (and

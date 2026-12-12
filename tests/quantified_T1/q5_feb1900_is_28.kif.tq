@@ -2,6 +2,12 @@
 ;; tff(q5_feb1900_is_28, conjecture, ![L:$int]: (is_days_in_month(2,1900,L) => L=28)).
 (note q5_feb1900_is_28)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (forall (?L) (=> (daysInGregorianMonth 2 1900 ?L) (equal ?L 28))))
 (answer yes)

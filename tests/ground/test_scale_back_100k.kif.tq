@@ -2,6 +2,12 @@
 ;; tff(test_scale_back_100k, conjecture, ?[Y:$int, M:$int, D:$int]: (calc_date($sum(1, -100000), 1, 2024, ymd(Y, M, D)) & Y=1750 & M=3 & D=18 & valid_day(D))).
 (note test_scale_back_100k)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (exists (?Y ?M ?D)
     (and

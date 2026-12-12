@@ -17,14 +17,53 @@ Writes, for each problem of time_date_word_problems.md:
                                              translation, in the test format of
                                              nl2kif-rs (tests/nl2kif-tests.txt)
 
+Each test names the files it needs with the TQ meta-predicate (file F): Merge.kif,
+Mid-level-ontology.kif and the four theory files always; for a full or assisted
+problem also tests/wordproblems/background.kif, and Media.kif,
+FinancialOntology.kif or TransportDetail.kif when the problem uses a term one of
+them defines.  These three are read from KBDIR (default: ~/.sigmakee/KBs), as in
+scripts/run_wordproblems.sh.
+
 Usage: scripts/wordproblems.py [OUTDIR]   (default: tests/wordproblems)
 """
 import os
+import re
 import sys
 
 from wordproblems_data import PROBLEMS as _PROBLEMS
 
 PROBLEMS = sorted(_PROBLEMS, key=lambda p: p["id"])
+
+BASE_FILES = ["Merge.kif", "Mid-level-ontology.kif"]
+DOMAIN_FILES = ["Media.kif", "FinancialOntology.kif", "TransportDetail.kif"]
+THEORY_FILES = ["temporal-structural.kif", "temporal-core.kif",
+                "temporal-accelerators.kif", "temporal-anchors.kif"]
+
+
+def domain_terms():
+    """Map each term a domain file declares to that file."""
+    kbdir = os.environ.get("KBDIR", os.path.expanduser("~/.sigmakee/KBs"))
+    decl = re.compile(r"^\((?:instance|subclass|subrelation|subAttribute|domain)"
+                      r" ([A-Za-z0-9_-]+) ", re.M)
+    terms = {}
+    for f in DOMAIN_FILES:
+        with open(os.path.join(kbdir, f), encoding="utf-8", errors="replace") as fh:
+            for m in decl.finditer(fh.read()):
+                terms.setdefault(m.group(1), f)
+    return terms
+
+
+DOMAIN_TERMS = domain_terms()
+
+
+def file_lines(kif_text, background):
+    """The (file F) meta-predicates for a test whose KIF content is kif_text."""
+    code = re.sub(r";[^\n]*", "", kif_text)
+    used = {DOMAIN_TERMS[t] for t in re.findall(r"[A-Za-z][A-Za-z0-9_-]*", code)
+            if t in DOMAIN_TERMS}
+    files = (BASE_FILES + [f for f in DOMAIN_FILES if f in used] + THEORY_FILES
+             + (["background.kif"] if background else []))
+    return "".join(f"(file {f})\n" for f in files)
 
 HEADER = """;; Temporal word problem {id} ({slug}), from time_date_word_problems.md.
 ;; Problem: {english}
@@ -55,9 +94,16 @@ def english(p):
     return " ".join([s for s, _ in p["facts"]] + [p["question"]])
 
 
+def problem_kif(p):
+    """All the KIF of a problem: facts, background, named things, query, core."""
+    return "\n".join([k for _, kifs in p["facts"] for k in kifs] + p.get("background", [])
+                     + p.get("given", []) + [p["query"], p["core"]])
+
+
 def tq(p):
     out = [HEADER.format(id=p["id"], slug=p["slug"], english=english(p),
-                         answer=p["answer"], time=p.get("time", 60))]
+                         answer=p["answer"], time=p.get("time", 60))
+           + file_lines(problem_kif(p), background=True)]
     out[0] = out[0].replace(";; Problem: " + english(p) + "\n",
                             wrap("Problem: " + english(p)) + "\n")
     for sentence, kifs in p["facts"]:
@@ -85,7 +131,8 @@ def core_tq(p):
     return (f";; The computation that problem {p['id']} ({p['slug']}) rests on, over the\n"
             f";; temporal theory alone.  Expected answer: {p['answer']}\n"
             f"(note {p['id']}_core)\n(category TemporalWordProblemsCore)\n(minLang tff)\n"
-            f"(time {p.get('time', 60)})\n\n(query\n  {p['core']})\n\n(answer yes)\n")
+            f"(time {p.get('time', 60)})\n" + file_lines(p["core"], background=False)
+            + f"\n(query\n  {p['core']})\n\n(answer yes)\n")
 
 
 def assisted_tq(p):

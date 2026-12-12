@@ -2,6 +2,12 @@
 ;; tff(q11_date_result_unique, conjecture, ![I:$int,M:$int,Y:$int,R1:date,R2:date]: ((calc_date(I,M,Y,R1) & calc_date(I,M,Y,R2)) => R1=R2)).
 (note q11_date_result_unique)
 (time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file temporal-structural.kif)
+(file temporal-core.kif)
+(file temporal-accelerators.kif)
+(file temporal-anchors.kif)
 (query
   (forall (?I ?M ?Y ?R1 ?R2)
     (=>
