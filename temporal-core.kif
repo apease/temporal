@@ -43,6 +43,7 @@ the following month, and so on in either direction.")
 ?MIN) means that hour ?H (0 through 23) of a &%Day begins ?MIN minutes after
 midnight, i.e. ?MIN = 60 * ?H.")
 (termFormat EnglishWrittenLanguage hourBeginsAtMinute "hour begins at minute")
+(format EnglishWrittenLanguage hourBeginsAtMinute "hour %1 of a day begins at minute %2")
 
 (instance minuteOfDayDecomposition QuaternaryPredicate)
 (domain minuteOfDayDecomposition 1 Integer)
@@ -55,6 +56,7 @@ midnight that starts some day is minute ?MIN of hour ?H on the day ?DAYS days
 later: ?T = 1440 * ?DAYS + 60 * ?H + ?MIN with 0 <= ?H < 24 and 0 <= ?MIN < 60
 (Euclidean mixed-radix decomposition; ?T and ?DAYS may be negative).")
 (termFormat EnglishWrittenLanguage minuteOfDayDecomposition "minute of day decomposition")
+(format EnglishWrittenLanguage minuteOfDayDecomposition "minute %1 is minute %3 of hour %2 on day %4")
 
 (instance clockTimeAddition QuintaryPredicate)
 (domainSubclass clockTimeAddition 1 Minute)
@@ -93,6 +95,7 @@ original).")
 that ?S and ?T are Zeller weekday codes (0 through 6) and ?O = (?T - ?S) mod 7 is
 the number of days from a day with code ?S forward to the next day with code ?T.")
 (termFormat EnglishWrittenLanguage weekdayOffset "weekday offset")
+(format EnglishWrittenLanguage weekdayOffset "the next day with weekday code %2 is %3 days after one with code %1")
 
 (instance nthWeekdayOfMonth QuaternaryPredicate)
 (domain nthWeekdayOfMonth 1 Integer)
@@ -124,6 +127,7 @@ that ?L is the number of Gregorian leap years from year 1 up to, but not
 including, positive year ?Y, i.e. ?L = floor((?Y-1)/4) - floor((?Y-1)/100) +
 floor((?Y-1)/400).")
 (termFormat EnglishWrittenLanguage leapDaysBefore "leap days before")
+(format EnglishWrittenLanguage leapDaysBefore "there are %2 leap years before year %1")
 
 (instance gregorianYearSpanDays TernaryPredicate)
 (domain gregorianYearSpanDays 1 Integer)

@@ -117,6 +117,7 @@ number within month ?M of year ?Y, i.e. (&%DayFn ?D (&%MonthFn ?MONTH (&%YearFn
 day ?D of the shifted month ?ZM (3 through 14) of the shifted year ?ZY.  January
 and February are months 13 and 14 of the preceding year.")
 (termFormat EnglishWrittenLanguage zellerCongruence "Zeller congruence")
+(format EnglishWrittenLanguage zellerCongruence "day %3 of shifted month %2 of shifted year %1 has Zeller weekday code %4")
 
 (instance dayOfWeek BinaryPredicate)
 (domainSubclass dayOfWeek 1 Day)
