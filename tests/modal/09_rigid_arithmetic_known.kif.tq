@@ -1,0 +1,28 @@
+;; Modal + arithmetic test 09 (rigid_arithmetic_known), the SUO-KIF form of corpus group C
+;; of the THF-arithmetic plan (~/workspace/THAVamp/PLAN.md, Phase 6.5).
+;; Arithmetic is known without any epistemic premise: its symbols are rigid.
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --lang thf --thf-arith true --backend subprocess --vampire <THF-arith Vampire>
+(note modal_09_rigid_arithmetic_known)
+(category ModalArithmetic)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+
+;; minute of the day of a clock time, and a day index for December 2026
+(instance minuteOfDayFn UnaryFunction)
+(domain minuteOfDayFn 1 TimePosition)
+(range minuteOfDayFn Integer)
+(equal (minuteOfDayFn (MinuteFn ?M (HourFn ?H ?D))) (AdditionFn (MultiplicationFn 60 ?H) ?M))
+(instance dayIndexFn UnaryFunction)
+(domain dayIndexFn 1 TimePosition)
+(range dayIndexFn Integer)
+(equal (dayIndexFn (DayFn ?D (MonthFn December (YearFn 2026)))) (AdditionFn 20787 ?D))
+
+(instance Sue Human)
+
+(query
+  (knows Sue (and (lessThan 3 4) (equal (minuteOfDayFn (MinuteFn 0 (HourFn 15 (DayFn 21 (MonthFn December (YearFn 2026)))))) 900))))
+(answer yes)

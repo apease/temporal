@@ -1,0 +1,42 @@
+;; Modal + arithmetic test 06 (knows_holdsDuring_arithmetic_control), the SUO-KIF form of corpus group C
+;; of the THF-arithmetic plan (~/workspace/THAVamp/PLAN.md, Phase 6.5).
+;; Control: she does not know it is going on at 16:00.
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --lang thf --thf-arith true --backend subprocess --vampire <THF-arith Vampire>
+(note modal_06_knows_holdsDuring_arithmetic_control)
+(category ModalArithmetic)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+
+;; minute of the day of a clock time, and a day index for December 2026
+(instance minuteOfDayFn UnaryFunction)
+(domain minuteOfDayFn 1 TimePosition)
+(range minuteOfDayFn Integer)
+(equal (minuteOfDayFn (MinuteFn ?M (HourFn ?H ?D))) (AdditionFn (MultiplicationFn 60 ?H) ?M))
+(instance dayIndexFn UnaryFunction)
+(domain dayIndexFn 1 TimePosition)
+(range dayIndexFn Integer)
+(equal (dayIndexFn (DayFn ?D (MonthFn December (YearFn 2026)))) (AdditionFn 20787 ?D))
+
+(instance Meeting1 Meeting)
+(instance Sue Human)
+(instance meetingBegins Predicate)
+(valence meetingBegins 1)
+(domain meetingBegins 1 Process)
+(instance meetingOngoing Predicate)
+(valence meetingOngoing 1)
+(domain meetingOngoing 1 Process)
+;; A meeting runs for ninety minutes after it begins.
+(=> (and (holdsDuring ?T1 (meetingBegins ?MT))
+         (lessThanOrEqualTo (minuteOfDayFn ?T1) (minuteOfDayFn ?T2))
+         (lessThan (minuteOfDayFn ?T2) (AdditionFn (minuteOfDayFn ?T1) 90)))
+    (holdsDuring ?T2 (meetingOngoing ?MT)))
+;; Sue knows the meeting begins at 14:30.
+(knows Sue (holdsDuring (MinuteFn 30 (HourFn 14 (DayFn 21 (MonthFn December (YearFn 2026))))) (meetingBegins Meeting1)))
+
+(query
+  (knows Sue (holdsDuring (MinuteFn 0 (HourFn 16 (DayFn 21 (MonthFn December (YearFn 2026))))) (meetingOngoing Meeting1))))
+(answer no)

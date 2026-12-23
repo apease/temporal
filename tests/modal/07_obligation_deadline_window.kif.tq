@@ -1,0 +1,33 @@
+;; Modal + arithmetic test 07 (obligation_deadline_window), the SUO-KIF form of corpus group C
+;; of the THF-arithmetic plan (~/workspace/THAVamp/PLAN.md, Phase 6.5).
+;; John is obliged to send the reminder on 2026-12-21, three days before the 24th.
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --lang thf --thf-arith true --backend subprocess --vampire <THF-arith Vampire>
+(note modal_07_obligation_deadline_window)
+(category ModalArithmetic)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+
+;; minute of the day of a clock time, and a day index for December 2026
+(instance minuteOfDayFn UnaryFunction)
+(domain minuteOfDayFn 1 TimePosition)
+(range minuteOfDayFn Integer)
+(equal (minuteOfDayFn (MinuteFn ?M (HourFn ?H ?D))) (AdditionFn (MultiplicationFn 60 ?H) ?M))
+(instance dayIndexFn UnaryFunction)
+(domain dayIndexFn 1 TimePosition)
+(range dayIndexFn Integer)
+(equal (dayIndexFn (DayFn ?D (MonthFn December (YearFn 2026)))) (AdditionFn 20787 ?D))
+
+(instance John Human)
+(instance Reminding1 Communication)
+;; John must send the reminder within the three days before December 24.
+(=> (and (lessThanOrEqualTo (SubtractionFn (dayIndexFn (DayFn 24 (MonthFn December (YearFn 2026)))) 3) (dayIndexFn ?T))
+         (lessThanOrEqualTo (dayIndexFn ?T) (dayIndexFn (DayFn 24 (MonthFn December (YearFn 2026))))))
+    (holdsDuring ?T (modalAttribute (agent Reminding1 John) Obligation)))
+
+(query
+  (holdsDuring (DayFn 21 (MonthFn December (YearFn 2026))) (modalAttribute (agent Reminding1 John) Obligation)))
+(answer yes)
