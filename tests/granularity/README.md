@@ -50,8 +50,8 @@ the 5 controls proved.
 | G13 | a divided flatworm continues as two worms, consistently | proved | proved, 4 s |
 | G14 | the two halves are the same worm | control | not proved |
 | G15 | a flatworm can possibly divide (`Possibility`) | proved | proved, 4 s |
-| G16 | Old English is continuous with American and British English | proved | proved, 4 s |
-| G17 | Middle English (1100-1499) was French-influenced, so English was in 1390 (calendar arithmetic) | proved | proved, 11 s |
+| G16 | Old English is continuous with American and British English | proved | proved, 2 s |
+| G17 | Middle English (1100-1499, a `TimeIntervalFn` span) was French-influenced, so English was in 1390 (calendar arithmetic) | proved | proved, 7 s |
 | G18 | same VIN, legal criterion: the garage car is the 1967 Mustang | proved | proved, 6 s |
 | G19 | the same without an adopted criterion | control | not proved |
 

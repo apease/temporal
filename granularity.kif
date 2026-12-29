@@ -15,8 +15,9 @@
 ;;    closure), sameObject (persistent identity), sameObjectUnder (identity
 ;;    under an IdentityCriterion), adoptedIdentityCriterion and
 ;;    nonBranchingIdentity.
-;; 4. Calendar: a year lies within a span of years (YearSpanFn), so
-;;    holdsDuring facts about historical periods reach single years.
+;; 4. Calendar: a year lies within a span of years given with Merge.kif's
+;;    TimeIntervalFn, so holdsDuring facts about historical periods reach
+;;    single years.
 ;;
 ;; The modal content (holdsDuring, knows, believes, and modalAttribute with
 ;; Necessity and Possibility) needs Sigma-rs's possible-worlds THF
@@ -491,40 +492,25 @@ organism from each piece when divided, so one worm can become two.")
 ;; 4. Calendar: spans of years
 ;; ----------------------------------------------------------------------------
 
-(instance YearSpanFn BinaryFunction)
-(domain YearSpanFn 1 Integer)
-(domain YearSpanFn 2 Integer)
-(range YearSpanFn TimeInterval)
-(documentation YearSpanFn EnglishWrittenLanguage "(&%YearSpanFn ?Y1 ?Y2) is
-the &%TimeInterval from the beginning of the &%Year ?Y1 to the end of the
-&%Year ?Y2, such as the period of Middle English, 1100 to 1500.  Every year
-from ?Y1 to ?Y2 is a &%temporalPart of it.")
-(termFormat EnglishWrittenLanguage YearSpanFn "year span")
-
-(=>
-  (instance ?YEAR
-    (YearFn ?Y1))
-  (equal
-    (BeginFn
-      (YearSpanFn ?Y1 ?Y2))
-    (BeginFn ?YEAR)))
-
-(=>
-  (instance ?YEAR
-    (YearFn ?Y2))
-  (equal
-    (EndFn
-      (YearSpanFn ?Y1 ?Y2))
-    (EndFn ?YEAR)))
+;; A span of years is Merge.kif's (TimeIntervalFn (BeginFn ?YEAR1) (EndFn
+;; ?YEAR2)) for instances ?YEAR1 and ?YEAR2 of YearFn classes; the period of
+;; Middle English, 1100 to 1499, runs from the beginning of 1100 to the end
+;; of 1499.  A year whose number lies between theirs is part of it.
 
 (=>
   (and
     (instance ?YEAR
       (YearFn ?Y))
+    (instance ?YEAR1
+      (YearFn ?Y1))
+    (instance ?YEAR2
+      (YearFn ?Y2))
     (lessThanOrEqualTo ?Y1 ?Y)
     (lessThanOrEqualTo ?Y ?Y2))
   (temporalPart ?YEAR
-    (YearSpanFn ?Y1 ?Y2)))
+    (TimeIntervalFn
+      (BeginFn ?YEAR1)
+      (EndFn ?YEAR2))))
 
 (=>
   (and
