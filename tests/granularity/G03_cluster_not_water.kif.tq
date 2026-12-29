@@ -1,0 +1,22 @@
+;; Granularity and identity test 03 (cluster_not_water), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; A cluster of 21 water molecules is not, as such, a quantity of water.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_03_cluster_not_water)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Elements&Molecules.kif)
+(file granularity.kif)
+
+(instance Cluster21 WaterCluster)
+(memberCount Cluster21 21)
+
+(query
+  (not (instance Cluster21 WaterSolution)))
+(answer yes)

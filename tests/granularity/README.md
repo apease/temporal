@@ -1,0 +1,83 @@
+# Granularity and identity tests
+
+Tests for `../../granularity.kif`, a SUMO formalization of Pease and Rose,
+"Substances, Objects, Granularity, and Identity" (2026): substance and
+process granularity (`substanceCorpuscle`, `processCorpuscle`,
+`temporalGrain`), and identity through time (`ObjectStage`, `stageOf`,
+`stageTime`, `continuesAs`, `historicallyContinuous`, `sameObject`,
+`sameObjectUnder`, `adoptedIdentityCriterion`, `nonBranchingIdentity`).
+
+`gen.py` writes the `G*.kif.tq` files: edit it, not the tests.  Every test
+uses `(holUseModals true)`, so it needs Sigma-rs's possible-worlds THF
+translation, and the clock and calendar tests need THF arithmetic and
+THA-Vampire.
+
+## Running
+
+```bash
+K=~/workspace/sumo
+sumo --db gran.lmdb load -f $K/Merge.kif -f $K/Mid-level-ontology.kif \
+  -f "$K/Elements&Molecules.kif" -f $K/Languages.kif -f $K/Transportation.kif \
+  -f ~/workspace/temporal/granularity.kif
+SIGMA_PINNED_OWNERSHIP_DISABLE=1 sumo --db gran.lmdb test --backend tha \
+  --thf-arith true --modal true --timeout 60 tests/granularity/G*.kif.tq
+```
+
+`SIGMA_PINNED_OWNERSHIP_DISABLE=1` is needed: with pinned-owner SInE
+selection on, the `temporalGrain` axioms are left out and G04 and G07 fail.
+
+## Results (2026-12-29)
+
+`sumo` 2.4.5 (`caacf76`, branch `feat/thf-arith`), THA-Vampire
+(`~/.sigmakee/bin/vampire-tha`), 60 s per test.  **18 of 19 pass**: 13 of
+14 theorems proved, every proof using the negated conjecture, and none of
+the 5 controls proved.
+
+| test | shows | expected | result |
+|---|---|---|---|
+| G01 | a molecule of a water sample is not water | proved | proved, 4 s |
+| G02 | every water sample has a water molecule part | proved | proved, 3 s |
+| G03 | a 21-molecule cluster is not, as such, water | proved | proved, 5 s |
+| G04 | 14:02-14:07 of a 14:00-14:10 walk is walking (clock arithmetic) | proved | proved, 14 s |
+| G05 | a one-second step of the walk is walking | control | not proved |
+| G06 | every walk has a step (`processCorpuscle`) | proved | proved, 3 s |
+| G07 | half a search is searching; no proper part of finding is finding | proved | proved, 15 s |
+| G08 | Ship of Theseus, continuity criterion: the new plank is part of the ship in 1700 (`holdsDuring`) | proved | proved, 15 s |
+| G09 | the ship rebuilt from the old planks is the original | control | not proved |
+| G10 | Alice (continuity) believes the repaired ship is the original (`believes`) | proved | proved, 7 s |
+| G11 | Bob (material) believes the repaired ship is the original | control | not proved |
+| G12 | two stages of Jane in 2026 that are both Jane are one stage (`Necessity`) | proved | **timeout** |
+| G13 | a divided flatworm continues as two worms, consistently | proved | proved, 4 s |
+| G14 | the two halves are the same worm | control | not proved |
+| G15 | a flatworm can possibly divide (`Possibility`) | proved | proved, 4 s |
+| G16 | Old English is continuous with American and British English | proved | proved, 4 s |
+| G17 | Middle English (1100-1499) was French-influenced, so English was in 1390 (calendar arithmetic) | proved | proved, 11 s |
+| G18 | same VIN, legal criterion: the garage car is the 1967 Mustang | proved | proved, 6 s |
+| G19 | the same without an adopted criterion | control | not proved |
+
+**G12** fails because SInE never selects the fact `(nonBranchingIdentity
+Mammal)` from `granularity.kif`, although it selects the rule that uses it
+(the fact is there with `--full-kb`, and `--scope` does not change the
+selection).  With the fact repeated in the test, G12 is proved in 6 s.  This
+is a Sigma-rs selection gap, not a fault in the axioms; it is fixed by
+ontologyportal/sigma-rs#317, with which G12 is proved in 6.7 s.
+
+## Notes on the formalization
+
+- SUMO's clock and calendar functions (`YearFn`, `DayFn`, `HourFn`,
+  `MinuteFn`, `SecondFn`) denote classes of intervals, so the tests name a
+  year with `(instance Year1700 (YearFn 1700))`, and `processClockSpan` and
+  `SecondOfDayFn` take the classes.
+- Durations follow Merge.kif's idiom: a variable equal to the `MeasureFn`
+  term, not the term itself as an argument.
+- Two kinds of axiom are restated first-order because the modal THF
+  translation drops or struggles with their general forms:
+  `SingleValuedRelation` for `stageOf` and `stageTime` (Merge.kif states it
+  with row variables, which the translation leaves out; G18 needs it), and
+  the stage-to-object bridge for every `temporalPart` of a stage's time
+  (Merge.kif's rule quantifies over formulas; without the first-order form
+  G17 times out even at 180 s).
+- The modal systems are Sigma-rs's defaults: `Necessity` is T, `believes` is
+  D, `holdsDuring` is K.  A test's facts hold only in the actual world, so a
+  belief about the Ship of Theseus has to include the facts the believer
+  relies on (G10, G11).

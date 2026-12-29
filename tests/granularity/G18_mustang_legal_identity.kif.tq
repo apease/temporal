@@ -1,0 +1,34 @@
+;; Granularity and identity test 18 (mustang_legal_identity), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; Under the legal criterion the car in the garage is the 1967 Mustang, because the VIN is the same.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_18_mustang_legal_identity)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Transportation.kif)
+(file granularity.kif)
+
+(instance Mustang1967 Automobile)
+(instance GarageCar Automobile)
+(instance Year1970 (YearFn 1970))
+(instance Year2026 (YearFn 2026))
+(instance CarStage1970 ObjectStage)
+(instance CarStage2026 ObjectStage)
+(stageOf CarStage1970 Mustang1967)
+(stageOf CarStage2026 GarageCar)
+(stageTime CarStage1970 Year1970)
+(stageTime CarStage2026 Year2026)
+;; Engine and body have been exchanged, but the VIN is the same.
+(holdsDuring Year1970 (uniqueIdentifier "7R01C123456" Mustang1967))
+(holdsDuring Year2026 (uniqueIdentifier "7R01C123456" GarageCar))
+(adoptedIdentityCriterion Automobile LegalCriterion)
+
+(query
+  (equal GarageCar Mustang1967))
+(answer yes)

@@ -1,0 +1,47 @@
+;; Granularity and identity test 08 (theseus_continuity), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; Under the continuity criterion the repaired ship is the Ship of Theseus, so its new plank is part of that ship in 1700.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_08_theseus_continuity)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file granularity.kif)
+
+(instance ShipOfTheseus Ship)
+(instance Year1600 (YearFn 1600))
+(instance Year1650 (YearFn 1650))
+(instance Year1700 (YearFn 1700))
+(instance ShipStage1 ObjectStage)
+(instance ShipStage2 ObjectStage)
+(instance ShipStage3 ObjectStage)
+(stageOf ShipStage1 ShipOfTheseus)
+(stageTime ShipStage1 Year1600)
+(stageTime ShipStage2 Year1650)
+(stageTime ShipStage3 Year1700)
+(continuesAs ShipStage1 ShipStage2)
+(continuesAs ShipStage2 ShipStage3)
+;; Boards are replaced between the stages; by 1700 none of the original remain.
+(instance OldPlank1 CorpuscularObject)
+(material Wood OldPlank1)
+(part OldPlank1 ShipStage1)
+(instance NewPlank1 CorpuscularObject)
+(material Wood NewPlank1)
+(part NewPlank1 ShipStage3)
+;; The old planks are rebuilt into a second ship.
+(instance RebuiltStage ObjectStage)
+(stageTime RebuiltStage Year1700)
+(part OldPlank1 RebuiltStage)
+(adoptedIdentityCriterion Ship ContinuityCriterion)
+(sameObjectUnder ShipStage1 ShipStage2 ContinuityCriterion)
+(sameObjectUnder ShipStage2 ShipStage3 ContinuityCriterion)
+(sameObjectUnder ShipStage1 RebuiltStage MaterialCriterion)
+
+(query
+  (holdsDuring Year1700 (part NewPlank1 ShipOfTheseus)))
+(answer yes)

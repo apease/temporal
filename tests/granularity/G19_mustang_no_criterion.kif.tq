@@ -1,0 +1,33 @@
+;; Granularity and identity test 19 (mustang_no_criterion), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; Without an adopted criterion, the same VIN makes the cars the same only under the legal criterion.
+;; Expected: not proved (control)
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_19_mustang_no_criterion)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Transportation.kif)
+(file granularity.kif)
+
+(instance Mustang1967 Automobile)
+(instance GarageCar Automobile)
+(instance Year1970 (YearFn 1970))
+(instance Year2026 (YearFn 2026))
+(instance CarStage1970 ObjectStage)
+(instance CarStage2026 ObjectStage)
+(stageOf CarStage1970 Mustang1967)
+(stageOf CarStage2026 GarageCar)
+(stageTime CarStage1970 Year1970)
+(stageTime CarStage2026 Year2026)
+;; Engine and body have been exchanged, but the VIN is the same.
+(holdsDuring Year1970 (uniqueIdentifier "7R01C123456" Mustang1967))
+(holdsDuring Year2026 (uniqueIdentifier "7R01C123456" GarageCar))
+
+(query
+  (equal GarageCar Mustang1967))
+(answer no)

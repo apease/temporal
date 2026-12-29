@@ -1,0 +1,38 @@
+;; Granularity and identity test 16 (english_branches), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; Old English is historically continuous with both American and British English.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_16_english_branches)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Languages.kif)
+(file granularity.kif)
+
+(instance OldEnglishStage ObjectStage)
+(instance MiddleEnglishStage ObjectStage)
+(instance EarlyModernEnglishStage ObjectStage)
+(instance LateModernEnglishStage ObjectStage)
+(instance AmericanEnglishStage ObjectStage)
+(instance BritishEnglishStage ObjectStage)
+(stageOf MiddleEnglishStage EnglishLanguage)
+(stageTime OldEnglishStage (YearSpanFn 450 1099))
+(stageTime MiddleEnglishStage (YearSpanFn 1100 1499))
+(stageTime EarlyModernEnglishStage (YearSpanFn 1500 1699))
+(stageTime LateModernEnglishStage (YearSpanFn 1700 1899))
+(stageTime AmericanEnglishStage (YearSpanFn 1900 2026))
+(stageTime BritishEnglishStage (YearSpanFn 1900 2026))
+(continuesAs OldEnglishStage MiddleEnglishStage)
+(continuesAs MiddleEnglishStage EarlyModernEnglishStage)
+(continuesAs EarlyModernEnglishStage LateModernEnglishStage)
+(continuesAs LateModernEnglishStage AmericanEnglishStage)
+(continuesAs LateModernEnglishStage BritishEnglishStage)
+
+(query
+  (and (historicallyContinuous OldEnglishStage AmericanEnglishStage) (historicallyContinuous OldEnglishStage BritishEnglishStage)))
+(answer yes)

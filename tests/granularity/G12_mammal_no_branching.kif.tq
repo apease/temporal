@@ -1,0 +1,31 @@
+;; Granularity and identity test 12 (mammal_no_branching), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; Two stages of Jane in 2026 that are both the same person as Jane in 2006 are one stage.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_12_mammal_no_branching)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file granularity.kif)
+
+(instance Jane Human)
+(instance Year2006 (YearFn 2006))
+(instance Year2026 (YearFn 2026))
+(instance JaneStage2006 ObjectStage)
+(instance JaneStageA ObjectStage)
+(instance JaneStageB ObjectStage)
+(stageOf JaneStage2006 Jane)
+(stageTime JaneStage2006 Year2006)
+(stageTime JaneStageA Year2026)
+(stageTime JaneStageB Year2026)
+(sameObject JaneStage2006 JaneStageA)
+(sameObject JaneStage2006 JaneStageB)
+
+(query
+  (equal JaneStageA JaneStageB))
+(answer yes)

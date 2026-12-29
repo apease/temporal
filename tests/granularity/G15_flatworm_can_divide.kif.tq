@@ -1,0 +1,20 @@
+;; Granularity and identity test 15 (flatworm_can_divide), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; A flatworm can possibly reproduce by dividing.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_15_flatworm_can_divide)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file granularity.kif)
+
+(instance Worm1 Flatworm)
+
+(query
+  (modalAttribute (exists (?D) (and (instance ?D AsexualReproduction) (patient ?D Worm1))) Possibility))
+(answer yes)

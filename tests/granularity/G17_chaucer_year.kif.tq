@@ -1,0 +1,41 @@
+;; Granularity and identity test 17 (chaucer_year), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; Middle English was French-influenced from 1100 to 1499, so English was during 1390, Chaucer's time.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_17_chaucer_year)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Languages.kif)
+(file granularity.kif)
+
+(instance OldEnglishStage ObjectStage)
+(instance MiddleEnglishStage ObjectStage)
+(instance EarlyModernEnglishStage ObjectStage)
+(instance LateModernEnglishStage ObjectStage)
+(instance AmericanEnglishStage ObjectStage)
+(instance BritishEnglishStage ObjectStage)
+(stageOf MiddleEnglishStage EnglishLanguage)
+(stageTime OldEnglishStage (YearSpanFn 450 1099))
+(stageTime MiddleEnglishStage (YearSpanFn 1100 1499))
+(stageTime EarlyModernEnglishStage (YearSpanFn 1500 1699))
+(stageTime LateModernEnglishStage (YearSpanFn 1700 1899))
+(stageTime AmericanEnglishStage (YearSpanFn 1900 2026))
+(stageTime BritishEnglishStage (YearSpanFn 1900 2026))
+(continuesAs OldEnglishStage MiddleEnglishStage)
+(continuesAs MiddleEnglishStage EarlyModernEnglishStage)
+(continuesAs EarlyModernEnglishStage LateModernEnglishStage)
+(continuesAs LateModernEnglishStage AmericanEnglishStage)
+(continuesAs LateModernEnglishStage BritishEnglishStage)
+(instance FrenchInfluenced RelationalAttribute)
+(attribute MiddleEnglishStage FrenchInfluenced)
+(instance Year1390 (YearFn 1390))
+
+(query
+  (holdsDuring Year1390 (attribute EnglishLanguage FrenchInfluenced)))
+(answer yes)

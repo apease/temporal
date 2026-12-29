@@ -1,0 +1,33 @@
+;; Granularity and identity test 13 (flatworm_branches_consistently), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; A divided flatworm continues as two distinct worms; both descend from it, and nothing contradicts their distinctness.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_13_flatworm_branches_consistently)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file granularity.kif)
+
+(instance Worm1 Flatworm)
+(instance Year2025 (YearFn 2025))
+(instance Year2026 (YearFn 2026))
+(instance WormStage1 ObjectStage)
+(instance WormStage2 ObjectStage)
+(instance WormStage3 ObjectStage)
+(stageOf WormStage1 Worm1)
+(stageTime WormStage1 Year2025)
+(stageTime WormStage2 Year2026)
+(stageTime WormStage3 Year2026)
+;; The worm is cut in two and both halves regenerate.
+(continuesAs WormStage1 WormStage2)
+(continuesAs WormStage1 WormStage3)
+(not (equal WormStage2 WormStage3))
+
+(query
+  (and (historicallyContinuous WormStage1 WormStage2) (historicallyContinuous WormStage1 WormStage3) (earlier Year2025 Year2026)))
+(answer yes)

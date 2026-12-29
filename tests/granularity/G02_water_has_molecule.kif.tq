@@ -1,0 +1,21 @@
+;; Granularity and identity test 02 (water_has_molecule), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; Every quantity of water has a water molecule as a part (substanceCorpuscle).
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_02_water_has_molecule)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Elements&Molecules.kif)
+(file granularity.kif)
+
+(instance WaterSample1 WaterSolution)
+
+(query
+  (exists (?M) (and (instance ?M WaterMolecule) (part ?M WaterSample1))))
+(answer yes)

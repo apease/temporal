@@ -1,0 +1,536 @@
+;; ============================================================================
+;; granularity.kif
+;;
+;; Granularity and identity for SUMO: a formalization of Pease and Rose,
+;; "Substances, Objects, Granularity, and Identity" (2026).
+;;
+;; 1. Substance granularity: substanceCorpuscle (Merge.kif) for water and
+;;    its molecules, and WaterCluster for intermediate granularity.
+;; 2. Process granularity: processCorpuscle, temporalGrain (a process class
+;;    whose long enough subprocesses keep its class), clock-time durations
+;;    (processClockSpan, SecondOfDayFn), and Discovering as a process with no
+;;    proper subprocess of its own class.
+;; 3. Identity through time: ObjectStage, stageOf, stageTime, continuesAs
+;;    (non-transitive continuation), historicallyContinuous (its transitive
+;;    closure), sameObject (persistent identity), sameObjectUnder (identity
+;;    under an IdentityCriterion), adoptedIdentityCriterion and
+;;    nonBranchingIdentity.
+;; 4. Calendar: a year lies within a span of years (YearSpanFn), so
+;;    holdsDuring facts about historical periods reach single years.
+;;
+;; The modal content (holdsDuring, knows, believes, and modalAttribute with
+;; Necessity and Possibility) needs Sigma-rs's possible-worlds THF
+;; translation, and the clock and calendar arithmetic needs THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+;; Requires Merge.kif and Mid-level-ontology.kif; the water examples use
+;; Elements&Molecules.kif and the language examples Languages.kif.
+;; ============================================================================
+
+;; ----------------------------------------------------------------------------
+;; 1. Substance granularity
+;; ----------------------------------------------------------------------------
+
+(subclass WaterCluster Collection)
+(documentation WaterCluster EnglishWrittenLanguage "A &%Collection of two or
+more &%WaterMolecules held together by hydrogen bonds.  A &%WaterCluster lies
+between a single &%WaterMolecule and a bulk quantity of &%WaterSolution in
+granularity: a cluster may show some of the properties of liquid water (a
+cluster of 21 molecules reproduces certain of its vibrational
+characteristics) without showing others (viscosity, surface tension), so a
+&%WaterCluster is not as such an instance of &%WaterSolution.")
+(termFormat EnglishWrittenLanguage WaterCluster "water cluster")
+
+(=>
+  (and
+    (instance ?CLUSTER WaterCluster)
+    (member ?M ?CLUSTER))
+  (instance ?M WaterMolecule))
+
+(=>
+  (instance ?CLUSTER WaterCluster)
+  (exists (?N)
+    (and
+      (memberCount ?CLUSTER ?N)
+      (greaterThan ?N 1))))
+
+;; ----------------------------------------------------------------------------
+;; 2. Process granularity
+;; ----------------------------------------------------------------------------
+
+(instance processCorpuscle BinaryPredicate)
+(domainSubclass processCorpuscle 1 Process)
+(domainSubclass processCorpuscle 2 Process)
+(documentation processCorpuscle EnglishWrittenLanguage "A relation between a
+class of &%Process and a class of finer-grained &%Process that constitutes
+it.  (&%processCorpuscle ?PROCESS ?CORPUSCLE) means that every instance of
+?PROCESS has an instance of ?CORPUSCLE as a &%subProcess.  It is the process
+analogue of &%substanceCorpuscle and, like it, non-exhaustive: ?CORPUSCLE
+need not account for the whole of ?PROCESS, and an instance of ?CORPUSCLE is
+not thereby an instance of ?PROCESS (a step is part of walking without being
+a walk).")
+(termFormat EnglishWrittenLanguage processCorpuscle "process corpuscle")
+(format EnglishWrittenLanguage processCorpuscle "%2 is %n a constituent process of %1")
+
+(=>
+  (processCorpuscle ?PROCESS ?CORPUSCLE)
+  (=>
+    (instance ?P ?PROCESS)
+    (exists (?C)
+      (and
+        (instance ?C ?CORPUSCLE)
+        (subProcess ?C ?P)))))
+
+(processCorpuscle Walking Stepping)
+
+(instance temporalGrain BinaryPredicate)
+(domainSubclass temporalGrain 1 Process)
+(domain temporalGrain 2 TimeDuration)
+(documentation temporalGrain EnglishWrittenLanguage "(&%temporalGrain ?CLASS
+?DURATION) means that ?CLASS is temporally divisible down to ?DURATION: a
+&%subProcess of an instance of ?CLASS that has the same &%agent and lasts at
+least ?DURATION is itself an instance of ?CLASS.  Below ?DURATION nothing
+follows: ten seconds of a walk are walking, but a tenth of a second may hold
+only the movement of a leg.")
+(termFormat EnglishWrittenLanguage temporalGrain "temporal grain")
+(format EnglishWrittenLanguage temporalGrain "%1 is %n temporally divisible down to %2")
+
+(=>
+  (and
+    (temporalGrain ?CLASS ?GRAIN)
+    (equal ?GRAIN
+      (MeasureFn ?G SecondDuration))
+    (instance ?P ?CLASS)
+    (agent ?P ?AGENT)
+    (subProcess ?S ?P)
+    (agent ?S ?AGENT)
+    (duration
+      (WhenFn ?S) ?DURATION)
+    (equal ?DURATION
+      (MeasureFn ?N SecondDuration))
+    (greaterThanOrEqualTo ?N ?G))
+  (instance ?S ?CLASS))
+
+(=>
+  (equal ?GRAIN
+    (MeasureFn 2 SecondDuration))
+  (temporalGrain Walking ?GRAIN))
+
+(=>
+  (equal ?GRAIN
+    (MeasureFn 1 SecondDuration))
+  (temporalGrain Searching ?GRAIN))
+
+(=>
+  (and
+    (instance ?D Discovering)
+    (subProcess ?S ?D)
+    (not
+      (equal ?S ?D)))
+  (not
+    (instance ?S Discovering)))
+
+(instance SecondOfDayFn UnaryFunction)
+(domainSubclass SecondOfDayFn 1 TimeInterval)
+(range SecondOfDayFn NonnegativeInteger)
+(documentation SecondOfDayFn EnglishWrittenLanguage "(&%SecondOfDayFn ?CLOCK)
+is the number of seconds from the beginning of a &%Day to the beginning of
+the clock interval ?CLOCK on that day, where ?CLOCK is a class of clock
+intervals given by &%HourFn, &%MinuteFn or &%SecondFn.  &%SecondFn numbers
+seconds from 1, so second ?S of a minute begins ?S - 1 seconds into it.")
+(termFormat EnglishWrittenLanguage SecondOfDayFn "second of the day")
+
+(equal
+  (SecondOfDayFn
+    (HourFn ?H ?DAY))
+  (MultiplicationFn 3600 ?H))
+
+(equal
+  (SecondOfDayFn
+    (MinuteFn ?M
+      (HourFn ?H ?DAY)))
+  (AdditionFn
+    (MultiplicationFn 3600 ?H)
+    (MultiplicationFn 60 ?M)))
+
+(equal
+  (SecondOfDayFn
+    (SecondFn ?S
+      (MinuteFn ?M
+        (HourFn ?H ?DAY))))
+  (AdditionFn
+    (AdditionFn
+      (MultiplicationFn 3600 ?H)
+      (MultiplicationFn 60 ?M))
+    (SubtractionFn ?S 1)))
+
+(instance processClockSpan TernaryPredicate)
+(domain processClockSpan 1 Process)
+(domainSubclass processClockSpan 2 TimeInterval)
+(domainSubclass processClockSpan 3 TimeInterval)
+(documentation processClockSpan EnglishWrittenLanguage "(&%processClockSpan
+?PROCESS ?START ?END) means that ?PROCESS begins when the clock interval
+?START begins and ends when the clock interval ?END begins, on the same
+&%Day.  ?START and ?END are classes of clock intervals given by &%HourFn,
+&%MinuteFn or &%SecondFn, and the &%duration of ?PROCESS follows from them
+in seconds.")
+(termFormat EnglishWrittenLanguage processClockSpan "process clock span")
+(format EnglishWrittenLanguage processClockSpan "%1 %n runs from the beginning of %2 to the beginning of %3")
+
+(=>
+  (and
+    (processClockSpan ?P ?START ?END)
+    (instance ?I ?START))
+  (equal
+    (BeginFn
+      (WhenFn ?P))
+    (BeginFn ?I)))
+
+(=>
+  (and
+    (processClockSpan ?P ?START ?END)
+    (instance ?I ?END))
+  (equal
+    (EndFn
+      (WhenFn ?P))
+    (BeginFn ?I)))
+
+(=>
+  (and
+    (processClockSpan ?P ?START ?END)
+    (equal ?DURATION
+      (MeasureFn
+        (SubtractionFn
+          (SecondOfDayFn ?END)
+          (SecondOfDayFn ?START))
+        SecondDuration)))
+  (duration
+    (WhenFn ?P) ?DURATION))
+
+;; ----------------------------------------------------------------------------
+;; 3. Identity through time
+;; ----------------------------------------------------------------------------
+
+(subclass ObjectStage Object)
+(documentation ObjectStage EnglishWrittenLanguage "A temporally bounded state
+of an &%Object: the whole of the object as it is during one &%TimePosition,
+its &%stageTime.  Stages let an ontology say that an object changed its
+parts or attributes without contradiction, and separate continuity between
+successive states (&%continuesAs) from persistent identity (&%sameObject).")
+(termFormat EnglishWrittenLanguage ObjectStage "object stage")
+
+(instance stageOf BinaryPredicate)
+(instance stageOf SingleValuedRelation)
+(domain stageOf 1 ObjectStage)
+(domain stageOf 2 Object)
+(documentation stageOf EnglishWrittenLanguage "(&%stageOf ?STAGE ?OBJECT)
+means that ?STAGE is a temporal stage of the persisting ?OBJECT.  Whatever
+is &%part of ?STAGE, and every &%attribute of ?STAGE, holds of ?OBJECT during
+the &%stageTime of ?STAGE.")
+(termFormat EnglishWrittenLanguage stageOf "stage of")
+(format EnglishWrittenLanguage stageOf "%1 is %n a stage of %2")
+
+(instance stageTime BinaryPredicate)
+(instance stageTime SingleValuedRelation)
+(domain stageTime 1 ObjectStage)
+(domain stageTime 2 TimePosition)
+(documentation stageTime EnglishWrittenLanguage "(&%stageTime ?STAGE ?TIME)
+means that ?TIME is the &%TimePosition during which the &%ObjectStage
+?STAGE exists.")
+(termFormat EnglishWrittenLanguage stageTime "stage time")
+(format EnglishWrittenLanguage stageTime "the time of %1 is %n %2")
+
+;; SingleValuedRelation, stated without row variables so that the modal
+;; THF translation, which leaves out row-variable axioms, keeps it.
+(=>
+  (and
+    (stageOf ?STAGE ?OBJ1)
+    (stageOf ?STAGE ?OBJ2))
+  (equal ?OBJ1 ?OBJ2))
+
+(=>
+  (and
+    (stageTime ?STAGE ?TIME1)
+    (stageTime ?STAGE ?TIME2))
+  (equal ?TIME1 ?TIME2))
+
+(=>
+  (and
+    (stageOf ?STAGE ?OBJ)
+    (stageTime ?STAGE ?TIME)
+    (part ?PART ?STAGE))
+  (holdsDuring ?TIME
+    (part ?PART ?OBJ)))
+
+(=>
+  (and
+    (stageOf ?STAGE ?OBJ)
+    (stageTime ?STAGE ?TIME)
+    (attribute ?STAGE ?ATTR))
+  (holdsDuring ?TIME
+    (attribute ?OBJ ?ATTR)))
+
+;; The same for every temporalPart of the stage's time.  These follow from
+;; the two rules above and Merge.kif's rule that what holds during a time
+;; holds during its parts, but that rule quantifies over formulas; stated
+;; first-order, the inference needs no higher-order unification.
+(=>
+  (and
+    (stageOf ?STAGE ?OBJ)
+    (stageTime ?STAGE ?TIME)
+    (temporalPart ?SUBTIME ?TIME)
+    (part ?PART ?STAGE))
+  (holdsDuring ?SUBTIME
+    (part ?PART ?OBJ)))
+
+(=>
+  (and
+    (stageOf ?STAGE ?OBJ)
+    (stageTime ?STAGE ?TIME)
+    (temporalPart ?SUBTIME ?TIME)
+    (attribute ?STAGE ?ATTR))
+  (holdsDuring ?SUBTIME
+    (attribute ?OBJ ?ATTR)))
+
+(instance continuesAs BinaryPredicate)
+(instance continuesAs IrreflexiveRelation)
+(instance continuesAs AsymmetricRelation)
+(domain continuesAs 1 ObjectStage)
+(domain continuesAs 2 ObjectStage)
+(documentation continuesAs EnglishWrittenLanguage "(&%continuesAs ?STAGE1
+?STAGE2) means that ?STAGE2 is an immediate continuation of ?STAGE1.
+Continuation is not identity: a &%Flatworm that divides continues as two
+distinct worms, and a language continues as several.  Nor is it transitive;
+a chain of continuations is &%historicallyContinuous.")
+(termFormat EnglishWrittenLanguage continuesAs "continues as")
+(format EnglishWrittenLanguage continuesAs "%1 %n continues as %2")
+
+(=>
+  (and
+    (continuesAs ?STAGE1 ?STAGE2)
+    (stageTime ?STAGE1 ?T1)
+    (stageTime ?STAGE2 ?T2))
+  (earlier ?T1 ?T2))
+
+(instance historicallyContinuous BinaryPredicate)
+(instance historicallyContinuous TransitiveRelation)
+(domain historicallyContinuous 1 ObjectStage)
+(domain historicallyContinuous 2 ObjectStage)
+(documentation historicallyContinuous EnglishWrittenLanguage
+"(&%historicallyContinuous ?STAGE1 ?STAGE2) means that an unbroken chain of
+&%continuesAs relations leads from ?STAGE1 to ?STAGE2.  It may branch: Old
+English is historically continuous with both American and British
+English.")
+(termFormat EnglishWrittenLanguage historicallyContinuous "historically continuous")
+(format EnglishWrittenLanguage historicallyContinuous "%1 is %n historically continuous with %2")
+
+(subrelation continuesAs historicallyContinuous)
+
+(instance sameObject BinaryPredicate)
+(instance sameObject TransitiveRelation)
+(instance sameObject SymmetricRelation)
+(domain sameObject 1 ObjectStage)
+(domain sameObject 2 ObjectStage)
+(documentation sameObject EnglishWrittenLanguage "(&%sameObject ?STAGE1
+?STAGE2) means that ?STAGE1 and ?STAGE2 are stages of one persisting
+&%Object.  It is persistent identity, not logical &%equal: the two stages
+may differ in their parts and attributes.  Unlike &%continuesAs it is
+transitive, and for classes with &%nonBranchingIdentity two stages of one
+object at one time are the same stage.")
+(termFormat EnglishWrittenLanguage sameObject "same object")
+(format EnglishWrittenLanguage sameObject "%1 and %2 are %n stages of the same object")
+
+(=>
+  (and
+    (sameObject ?STAGE1 ?STAGE2)
+    (stageOf ?STAGE1 ?OBJ))
+  (stageOf ?STAGE2 ?OBJ))
+
+(=>
+  (and
+    (stageOf ?STAGE1 ?OBJ)
+    (stageOf ?STAGE2 ?OBJ))
+  (sameObject ?STAGE1 ?STAGE2))
+
+(subclass IdentityCriterion RelationalAttribute)
+(documentation IdentityCriterion EnglishWrittenLanguage "A criterion by which
+stages are judged to belong to the same thing: continuity through time, the
+preservation of material, a legal identifier, or a shared history.
+Different criteria may give different, individually consistent answers, as
+in the Ship of Theseus.")
+(termFormat EnglishWrittenLanguage IdentityCriterion "identity criterion")
+
+(instance ContinuityCriterion IdentityCriterion)
+(documentation ContinuityCriterion EnglishWrittenLanguage "Identity through an
+unbroken, unbranching chain of continuations, whatever the changes in
+material.")
+(termFormat EnglishWrittenLanguage ContinuityCriterion "continuity criterion")
+
+(instance MaterialCriterion IdentityCriterion)
+(documentation MaterialCriterion EnglishWrittenLanguage "Identity through the
+preservation of the original material components.")
+(termFormat EnglishWrittenLanguage MaterialCriterion "material criterion")
+
+(instance LegalCriterion IdentityCriterion)
+(documentation LegalCriterion EnglishWrittenLanguage "Identity through a
+legally assigned &%uniqueIdentifier, such as a vehicle identification
+number.")
+(termFormat EnglishWrittenLanguage LegalCriterion "legal criterion")
+
+(instance HistoricalCriterion IdentityCriterion)
+(documentation HistoricalCriterion EnglishWrittenLanguage "Identity through a
+shared history, which may branch, as with languages and cultural
+identities.")
+(termFormat EnglishWrittenLanguage HistoricalCriterion "historical criterion")
+
+(instance sameObjectUnder TernaryPredicate)
+(domain sameObjectUnder 1 ObjectStage)
+(domain sameObjectUnder 2 ObjectStage)
+(domain sameObjectUnder 3 IdentityCriterion)
+(documentation sameObjectUnder EnglishWrittenLanguage "(&%sameObjectUnder
+?STAGE1 ?STAGE2 ?CRITERION) means that ?STAGE1 and ?STAGE2 belong to the same
+thing under the &%IdentityCriterion ?CRITERION.  Judgments under different
+criteria are independent: the repaired Ship of Theseus is the original under
+&%ContinuityCriterion, the ship rebuilt from its old planks under
+&%MaterialCriterion.  Only a criterion adopted for a class
+(&%adoptedIdentityCriterion) yields &%sameObject.")
+(termFormat EnglishWrittenLanguage sameObjectUnder "same object under")
+(format EnglishWrittenLanguage sameObjectUnder "%1 and %2 are %n the same thing under %3")
+
+(=>
+  (sameObjectUnder ?STAGE1 ?STAGE2 ?CRITERION)
+  (sameObjectUnder ?STAGE2 ?STAGE1 ?CRITERION))
+
+(=>
+  (and
+    (sameObjectUnder ?STAGE1 ?STAGE2 ?CRITERION)
+    (sameObjectUnder ?STAGE2 ?STAGE3 ?CRITERION))
+  (sameObjectUnder ?STAGE1 ?STAGE3 ?CRITERION))
+
+(=>
+  (and
+    (stageOf ?STAGE1 ?OBJ1)
+    (stageOf ?STAGE2 ?OBJ2)
+    (stageTime ?STAGE1 ?T1)
+    (stageTime ?STAGE2 ?T2)
+    (holdsDuring ?T1
+      (uniqueIdentifier ?ID ?OBJ1))
+    (holdsDuring ?T2
+      (uniqueIdentifier ?ID ?OBJ2)))
+  (sameObjectUnder ?STAGE1 ?STAGE2 LegalCriterion))
+
+(instance adoptedIdentityCriterion BinaryPredicate)
+(domainSubclass adoptedIdentityCriterion 1 Object)
+(domain adoptedIdentityCriterion 2 IdentityCriterion)
+(documentation adoptedIdentityCriterion EnglishWrittenLanguage
+"(&%adoptedIdentityCriterion ?CLASS ?CRITERION) means that persistent
+identity (&%sameObject) for instances of ?CLASS is decided by ?CRITERION:
+stages of an instance that are the same under ?CRITERION are stages of that
+instance.")
+(termFormat EnglishWrittenLanguage adoptedIdentityCriterion "adopted identity criterion")
+(format EnglishWrittenLanguage adoptedIdentityCriterion "identity of %1 is %n decided by %2")
+
+(=>
+  (and
+    (adoptedIdentityCriterion ?CLASS ?CRITERION)
+    (stageOf ?STAGE1 ?OBJ)
+    (instance ?OBJ ?CLASS)
+    (sameObjectUnder ?STAGE1 ?STAGE2 ?CRITERION))
+  (sameObject ?STAGE1 ?STAGE2))
+
+(instance nonBranchingIdentity Predicate)
+(valence nonBranchingIdentity 1)
+(domainSubclass nonBranchingIdentity 1 Object)
+(documentation nonBranchingIdentity EnglishWrittenLanguage
+"(&%nonBranchingIdentity ?CLASS) means that an instance of ?CLASS necessarily
+has at most one stage at any time: it cannot divide into two things that
+both keep its identity.  Mammals have non-branching identity; &%Flatworms,
+which can regenerate into two worms, and languages do not.")
+(termFormat EnglishWrittenLanguage nonBranchingIdentity "non-branching identity")
+(format EnglishWrittenLanguage nonBranchingIdentity "%1 %n has non-branching identity")
+
+(=>
+  (nonBranchingIdentity ?CLASS)
+  (modalAttribute
+    (forall (?STAGE1 ?STAGE2 ?STAGE3 ?OBJ ?TIME)
+      (=>
+        (and
+          (stageOf ?STAGE1 ?OBJ)
+          (instance ?OBJ ?CLASS)
+          (sameObject ?STAGE1 ?STAGE2)
+          (sameObject ?STAGE1 ?STAGE3)
+          (stageTime ?STAGE2 ?TIME)
+          (stageTime ?STAGE3 ?TIME))
+        (equal ?STAGE2 ?STAGE3)))
+    Necessity))
+
+(nonBranchingIdentity Mammal)
+
+(subclass Flatworm Worm)
+(documentation Flatworm EnglishWrittenLanguage "A soft-bodied, unsegmented,
+bilaterally symmetric &%Worm of the phylum Platyhelminthes.  Many
+free-living flatworms, such as planarians, can regenerate a complete
+organism from each piece when divided, so one worm can become two.")
+(termFormat EnglishWrittenLanguage Flatworm "flatworm")
+
+(=>
+  (instance ?WORM Flatworm)
+  (modalAttribute
+    (exists (?DIVIDE ?WORM1 ?WORM2)
+      (and
+        (instance ?DIVIDE AsexualReproduction)
+        (patient ?DIVIDE ?WORM)
+        (result ?DIVIDE ?WORM1)
+        (result ?DIVIDE ?WORM2)
+        (instance ?WORM1 Flatworm)
+        (instance ?WORM2 Flatworm)
+        (not
+          (equal ?WORM1 ?WORM2))))
+    Possibility))
+
+;; ----------------------------------------------------------------------------
+;; 4. Calendar: spans of years
+;; ----------------------------------------------------------------------------
+
+(instance YearSpanFn BinaryFunction)
+(domain YearSpanFn 1 Integer)
+(domain YearSpanFn 2 Integer)
+(range YearSpanFn TimeInterval)
+(documentation YearSpanFn EnglishWrittenLanguage "(&%YearSpanFn ?Y1 ?Y2) is
+the &%TimeInterval from the beginning of the &%Year ?Y1 to the end of the
+&%Year ?Y2, such as the period of Middle English, 1100 to 1500.  Every year
+from ?Y1 to ?Y2 is a &%temporalPart of it.")
+(termFormat EnglishWrittenLanguage YearSpanFn "year span")
+
+(=>
+  (instance ?YEAR
+    (YearFn ?Y1))
+  (equal
+    (BeginFn
+      (YearSpanFn ?Y1 ?Y2))
+    (BeginFn ?YEAR)))
+
+(=>
+  (instance ?YEAR
+    (YearFn ?Y2))
+  (equal
+    (EndFn
+      (YearSpanFn ?Y1 ?Y2))
+    (EndFn ?YEAR)))
+
+(=>
+  (and
+    (instance ?YEAR
+      (YearFn ?Y))
+    (lessThanOrEqualTo ?Y1 ?Y)
+    (lessThanOrEqualTo ?Y ?Y2))
+  (temporalPart ?YEAR
+    (YearSpanFn ?Y1 ?Y2)))
+
+(=>
+  (and
+    (instance ?YEAR1
+      (YearFn ?Y1))
+    (instance ?YEAR2
+      (YearFn ?Y2))
+    (lessThan ?Y1 ?Y2))
+  (earlier ?YEAR1 ?YEAR2))

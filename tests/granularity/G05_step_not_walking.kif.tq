@@ -1,0 +1,28 @@
+;; Granularity and identity test 05 (step_not_walking), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; A one-second step of the walk is not thereby walking (below the grain).
+;; Expected: not proved (control)
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_05_step_not_walking)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file granularity.kif)
+
+(instance John Human)
+(instance Walking1 Walking)
+(agent Walking1 John)
+;; John walks from 14:00 to 14:10.
+(processClockSpan Walking1 (MinuteFn 0 (HourFn 14 (DayFn 21 (MonthFn December (YearFn 2026))))) (MinuteFn 10 (HourFn 14 (DayFn 21 (MonthFn December (YearFn 2026))))))
+(instance Step1 Stepping)
+(subProcess Step1 Walking1)
+(agent Step1 John)
+(processClockSpan Step1 (SecondFn 1 (MinuteFn 3 (HourFn 14 (DayFn 21 (MonthFn December (YearFn 2026)))))) (SecondFn 2 (MinuteFn 3 (HourFn 14 (DayFn 21 (MonthFn December (YearFn 2026)))))))
+
+(query
+  (instance Step1 Walking))
+(answer no)

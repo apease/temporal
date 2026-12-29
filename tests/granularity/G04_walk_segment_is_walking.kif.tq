@@ -1,0 +1,27 @@
+;; Granularity and identity test 04 (walk_segment_is_walking), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; Five minutes (14:02 to 14:07) of John's ten-minute walk are themselves walking.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_04_walk_segment_is_walking)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file granularity.kif)
+
+(instance John Human)
+(instance Walking1 Walking)
+(agent Walking1 John)
+;; John walks from 14:00 to 14:10.
+(processClockSpan Walking1 (MinuteFn 0 (HourFn 14 (DayFn 21 (MonthFn December (YearFn 2026))))) (MinuteFn 10 (HourFn 14 (DayFn 21 (MonthFn December (YearFn 2026))))))
+(subProcess Segment1 Walking1)
+(agent Segment1 John)
+(processClockSpan Segment1 (MinuteFn 2 (HourFn 14 (DayFn 21 (MonthFn December (YearFn 2026))))) (MinuteFn 7 (HourFn 14 (DayFn 21 (MonthFn December (YearFn 2026))))))
+
+(query
+  (instance Segment1 Walking))
+(answer yes)

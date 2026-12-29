@@ -1,0 +1,30 @@
+;; Granularity and identity test 07 (search_divisible_finding_not), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; The first five minutes of a ten-minute search are searching, but no proper part of finding is finding.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_07_search_divisible_finding_not)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file granularity.kif)
+
+(instance Mary Human)
+(instance Search1 Searching)
+(agent Search1 Mary)
+(processClockSpan Search1 (MinuteFn 0 (HourFn 9 (DayFn 21 (MonthFn December (YearFn 2026))))) (MinuteFn 10 (HourFn 9 (DayFn 21 (MonthFn December (YearFn 2026))))))
+(subProcess SearchStart1 Search1)
+(agent SearchStart1 Mary)
+(processClockSpan SearchStart1 (MinuteFn 0 (HourFn 9 (DayFn 21 (MonthFn December (YearFn 2026))))) (MinuteFn 5 (HourFn 9 (DayFn 21 (MonthFn December (YearFn 2026))))))
+(instance Finding1 Discovering)
+(subProcess Finding1 Search1)
+(subProcess FindingPart1 Finding1)
+(not (equal FindingPart1 Finding1))
+
+(query
+  (and (instance SearchStart1 Searching) (not (instance FindingPart1 Discovering))))
+(answer yes)

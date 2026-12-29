@@ -1,0 +1,23 @@
+;; Granularity and identity test 01 (molecule_not_water), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; A molecule that is part of a water sample is not itself water.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_01_molecule_not_water)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Elements&Molecules.kif)
+(file granularity.kif)
+
+(instance WaterSample1 WaterSolution)
+(instance Molecule1 WaterMolecule)
+(part Molecule1 WaterSample1)
+
+(query
+  (not (instance Molecule1 WaterSolution)))
+(answer yes)

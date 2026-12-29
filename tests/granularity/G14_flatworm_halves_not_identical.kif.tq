@@ -1,0 +1,33 @@
+;; Granularity and identity test 14 (flatworm_halves_not_identical), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; Continuity alone does not make the two halves of a divided flatworm the same worm.
+;; Expected: not proved (control)
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_14_flatworm_halves_not_identical)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file granularity.kif)
+
+(instance Worm1 Flatworm)
+(instance Year2025 (YearFn 2025))
+(instance Year2026 (YearFn 2026))
+(instance WormStage1 ObjectStage)
+(instance WormStage2 ObjectStage)
+(instance WormStage3 ObjectStage)
+(stageOf WormStage1 Worm1)
+(stageTime WormStage1 Year2025)
+(stageTime WormStage2 Year2026)
+(stageTime WormStage3 Year2026)
+;; The worm is cut in two and both halves regenerate.
+(continuesAs WormStage1 WormStage2)
+(continuesAs WormStage1 WormStage3)
+(not (equal WormStage2 WormStage3))
+
+(query
+  (sameObject WormStage2 WormStage3))
+(answer no)

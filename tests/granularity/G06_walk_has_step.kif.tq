@@ -1,0 +1,24 @@
+;; Granularity and identity test 06 (walk_has_step), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; Every walk has a step as a subprocess (processCorpuscle Walking Stepping).
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_06_walk_has_step)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file granularity.kif)
+
+(instance John Human)
+(instance Walking1 Walking)
+(agent Walking1 John)
+;; John walks from 14:00 to 14:10.
+(processClockSpan Walking1 (MinuteFn 0 (HourFn 14 (DayFn 21 (MonthFn December (YearFn 2026))))) (MinuteFn 10 (HourFn 14 (DayFn 21 (MonthFn December (YearFn 2026))))))
+
+(query
+  (exists (?S) (and (instance ?S Stepping) (subProcess ?S Walking1))))
+(answer yes)
