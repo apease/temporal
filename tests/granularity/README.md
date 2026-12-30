@@ -5,7 +5,11 @@ Tests for `../../granularity.kif`, a SUMO formalization of Pease and Rose,
 process granularity (`substanceCorpuscle`, `processCorpuscle`,
 `temporalGrain`), and identity through time (`ObjectStage`, `stageOf`,
 `stageTime`, `continuesAs`, `historicallyContinuous`, `sameObject`,
-`sameObjectUnder`, `adoptedIdentityCriterion`, `nonBranchingIdentity`).
+`sameObjectUnder`, `adoptedIdentityCriterion`, `NonBranchingObject`).
+
+G20-G25 test `../../process-granularity.kif`, the survey of every SUMO
+Process class as substance-like or object-like with its `processCorpuscle`
+(see `../../process-granularity.md`); they need all of SUMO loaded.
 
 `gen.py` writes the `G*.kif.tq` files: edit it, not the tests.  Every test
 uses `(holUseModals true)`, so it needs Sigma-rs's possible-worlds THF
@@ -22,6 +26,9 @@ sumo --db gran.lmdb load -f $K/Merge.kif -f $K/Mid-level-ontology.kif \
 SIGMA_PINNED_OWNERSHIP_DISABLE=1 sumo --db gran.lmdb test --backend tha \
   --thf-arith true --modal true --timeout 60 tests/granularity/G*.kif.tq
 ```
+
+For G20-G25, load every SUMO file (except tinySUMO.kif and
+tinyIntSUMO.kif) with `granularity.kif` and `process-granularity.kif`.
 
 `SIGMA_PINNED_OWNERSHIP_DISABLE=1` is needed: with pinned-owner SInE
 selection on, the `temporalGrain` axioms are left out and G04 and G07 fail.
@@ -55,8 +62,8 @@ the 5 controls proved.
 | G18 | same VIN, legal criterion: the garage car is the 1967 Mustang | proved | proved, 6 s |
 | G19 | the same without an adopted criterion | control | not proved |
 
-**G12** fails because SInE never selects the fact `(nonBranchingIdentity
-Mammal)` from `granularity.kif`, although it selects the rule that uses it
+**G12** failed because SInE never selected the fact `(nonBranchingIdentity
+Mammal)` (now `(subclass Mammal NonBranchingObject)`) from `granularity.kif`, although it selects the rule that uses it
 (the fact is there with `--full-kb`, and `--scope` does not change the
 selection).  With the fact repeated in the test, G12 is proved in 6 s.  This
 is a Sigma-rs selection gap, not a fault in the axioms; it is fixed by
@@ -81,3 +88,41 @@ ontologyportal/sigma-rs#317, with which G12 is proved in 6.7 s.
   D, `holdsDuring` is K.  A test's facts hold only in the actual world, so a
   belief about the Ship of Theseus has to include the facts the believer
   relies on (G10, G11).
+
+## Results with the process survey (2026-12-29, evening)
+
+`SubstanceLikeProcess` and `ObjectLikeProcess` are classes: the survey states
+`(subclass Walking SubstanceLikeProcess)`, and non-branching identity is the
+class `NonBranchingObject`.  The machine was heavily loaded by other jobs
+(load average 15-23), so timeouts vary from run to run.
+
+| test | small KB (G01-G19) | all of SUMO + survey |
+|---|---|---|
+| G02, G06, G10, G13, G15, G16, G18 | proved | proved |
+| G01, G03, G17 | proved | timeout |
+| G12 | proved in one run, timeout in another | proved |
+| G04, G08 | proved in one run, timeout in another | timeout |
+| G07 | timeout | timeout |
+| G05, G09, G11, G14, G19 (controls) | not proved | not proved |
+| G20, G25 | - | proved |
+| G21 | - | timeout at 60 s, proved in 50 s at 120 s |
+| G22 | - | timeout (its problem has 4187 axioms) |
+| G23, G24 (controls) | - | not proved |
+
+Every proof uses the negated conjecture, and none uses the inconsistent
+`increasesLikelihood` axioms (below).
+
+- **G12** now passes on all of SUMO: SInE reaches
+  `(subclass Mammal NonBranchingObject)` through `Mammal`, where it never
+  reached the unary fact `(nonBranchingIdentity Mammal)`.
+- **G07** fails because SInE selects `(subclass Discovering ObjectLikeProcess)`
+  and `(processCorpuscle Discovering Perception)` but not the
+  `ObjectLikeProcess` rule.
+- **G14**, with the earlier version of the survey, was once proved on all of
+  SUMO from a contradiction in the axioms, not from the theory.
+  `increasesLikelihood` is irreflexive, and WMD.kif:850 relates two formulas
+  by it.  The modal translation treats `increasesLikelihood` as an ordinary
+  relation on `$o`, so under THF's Boolean extensionality two formulas with
+  the same truth value are one, and the irreflexivity axiom is refuted.  The
+  fix belongs in Sigma-rs: give `increasesLikelihood` neighborhood semantics,
+  as `Likely` and `doubts` have.

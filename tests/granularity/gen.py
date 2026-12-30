@@ -288,6 +288,71 @@ test("19", "mustang_no_criterion",
      MUSTANG,
      "(equal GarageCar Mustang1967)", "no", ("Transportation.kif",))
 
+
+# --- kinds of process (process-granularity.kif) --------------------------------
+PG = ("process-granularity.kif",)
+STEPS = """(instance John Human)
+(instance Walking1 Walking)
+(agent Walking1 John)
+(instance Stretch1 Process)
+(subProcess Stretch1 Walking1)
+(instance Step1 Stepping)
+(instance Step2 Stepping)
+(subProcess Step1 Stretch1)
+(subProcess Step2 Stretch1)"""
+
+test("20", "two_steps_are_walking",
+     "A stretch of a walk that contains two distinct steps is walking (substance-like, corpuscle Stepping).",
+     STEPS + "\n(not (equal Step1 Step2))",
+     "(instance Stretch1 Walking)", "yes", PG)
+
+test("21", "half_step_not_walking",
+     "Half of a step is not walking: no proper part of the corpuscle keeps the class.",
+     STEPS + """
+(instance HalfStep1 Process)
+(subProcess HalfStep1 Step1)
+(not (equal HalfStep1 Step1))""",
+     "(not (instance HalfStep1 Walking))", "yes", PG)
+
+test("22", "part_of_selecting_not_selecting",
+     "No proper part of a selecting is a selecting (object-like).",
+     """(instance Mary Human)
+(instance Selecting1 Selecting)
+(agent Selecting1 Mary)
+(instance Comparing1 Comparing)
+(subProcess Comparing1 Selecting1)
+(not (equal Comparing1 Selecting1))""",
+     "(not (instance Comparing1 Selecting))", "yes", PG)
+
+test("23", "one_step_not_enough",
+     "A stretch of a walk with only one known step is not thereby walking.",
+     """(instance John Human)
+(instance Walking1 Walking)
+(agent Walking1 John)
+(instance Stretch1 Process)
+(subProcess Stretch1 Walking1)
+(instance Step1 Stepping)
+(subProcess Step1 Stretch1)""",
+     "(instance Stretch1 Walking)", "no", PG)
+
+test("24", "group_arrest_consistent",
+     "Arresting a group is made of arrests of its members (Mid-level-ontology.kif), so PlacingUnderArrest is substance-like; the control asks for a falsehood only an inconsistent knowledge base would prove.",
+     """(instance Arrest1 PlacingUnderArrest)
+(instance Gang1 GroupOfPeople)
+(instance Suspect1 Human)
+(member Suspect1 Gang1)
+(arrested Arrest1 Gang1)
+(instance Officer1 Human)
+(attribute Officer1 PoliceOfficer)
+(agent Arrest1 Officer1)""",
+     "(equal Officer1 Suspect1)", "no", PG)
+
+test("25", "hurricane_has_wind",
+     "Every hurricane has wind as a subprocess (object-like, corpuscle Wind).",
+     "(instance Hurricane1 Hurricane)",
+     "(exists (?W) (and (instance ?W Wind) (subProcess ?W Hurricane1)))", "yes",
+     ("Weather.kif",) + PG)
+
 for num, slug, desc, body, query, answer, files in TESTS:
     expect = "proved" if answer == "yes" else "not proved (control)"
     head = HEADER.format(num=num, slug=slug, desc=desc, expect=expect,

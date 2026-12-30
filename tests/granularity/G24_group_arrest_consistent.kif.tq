@@ -1,0 +1,28 @@
+;; Granularity and identity test 24 (group_arrest_consistent), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; Arresting a group is made of arrests of its members (Mid-level-ontology.kif), so PlacingUnderArrest is substance-like; the control asks for a falsehood only an inconsistent knowledge base would prove.
+;; Expected: not proved (control)
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_24_group_arrest_consistent)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file process-granularity.kif)
+(file granularity.kif)
+
+(instance Arrest1 PlacingUnderArrest)
+(instance Gang1 GroupOfPeople)
+(instance Suspect1 Human)
+(member Suspect1 Gang1)
+(arrested Arrest1 Gang1)
+(instance Officer1 Human)
+(attribute Officer1 PoliceOfficer)
+(agent Arrest1 Officer1)
+
+(query
+  (equal Officer1 Suspect1))
+(answer no)

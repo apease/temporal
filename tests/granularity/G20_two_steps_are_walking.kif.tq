@@ -1,0 +1,30 @@
+;; Granularity and identity test 20 (two_steps_are_walking), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; A stretch of a walk that contains two distinct steps is walking (substance-like, corpuscle Stepping).
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_20_two_steps_are_walking)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file process-granularity.kif)
+(file granularity.kif)
+
+(instance John Human)
+(instance Walking1 Walking)
+(agent Walking1 John)
+(instance Stretch1 Process)
+(subProcess Stretch1 Walking1)
+(instance Step1 Stepping)
+(instance Step2 Stepping)
+(subProcess Step1 Stretch1)
+(subProcess Step2 Stretch1)
+(not (equal Step1 Step2))
+
+(query
+  (instance Stretch1 Walking))
+(answer yes)

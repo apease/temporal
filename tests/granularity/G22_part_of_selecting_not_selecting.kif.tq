@@ -1,0 +1,26 @@
+;; Granularity and identity test 22 (part_of_selecting_not_selecting), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; No proper part of a selecting is a selecting (object-like).
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_22_part_of_selecting_not_selecting)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file process-granularity.kif)
+(file granularity.kif)
+
+(instance Mary Human)
+(instance Selecting1 Selecting)
+(agent Selecting1 Mary)
+(instance Comparing1 Comparing)
+(subProcess Comparing1 Selecting1)
+(not (equal Comparing1 Selecting1))
+
+(query
+  (not (instance Comparing1 Selecting)))
+(answer yes)

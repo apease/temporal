@@ -1,0 +1,22 @@
+;; Granularity and identity test 25 (hurricane_has_wind), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; Every hurricane has wind as a subprocess (object-like, corpuscle Wind).
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_25_hurricane_has_wind)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Weather.kif)
+(file process-granularity.kif)
+(file granularity.kif)
+
+(instance Hurricane1 Hurricane)
+
+(query
+  (exists (?W) (and (instance ?W Wind) (subProcess ?W Hurricane1))))
+(answer yes)

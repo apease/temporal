@@ -8,13 +8,16 @@
 ;;    its molecules, and WaterCluster for intermediate granularity.
 ;; 2. Process granularity: processCorpuscle, temporalGrain (a process class
 ;;    whose long enough subprocesses keep its class), clock-time durations
-;;    (processClockSpan, SecondOfDayFn), and Discovering as a process with no
-;;    proper subprocess of its own class.
+;;    (processClockSpan, SecondOfDayFn), and the two kinds of process:
+;;    SubstanceLikeProcess (divisible down to its processCorpuscle, like
+;;    Walking) and ObjectLikeProcess (no proper subprocess of its own class,
+;;    like Discovering).  process-granularity.kif classifies every Process
+;;    subclass in SUMO this way.
 ;; 3. Identity through time: ObjectStage, stageOf, stageTime, continuesAs
 ;;    (non-transitive continuation), historicallyContinuous (its transitive
 ;;    closure), sameObject (persistent identity), sameObjectUnder (identity
 ;;    under an IdentityCriterion), adoptedIdentityCriterion and
-;;    nonBranchingIdentity.
+;;    NonBranchingObject.
 ;; 4. Calendar: a year lies within a span of years given with Merge.kif's
 ;;    TimeIntervalFn, so holdsDuring facts about historical periods reach
 ;;    single years.
@@ -121,14 +124,160 @@ only the movement of a leg.")
     (MeasureFn 1 SecondDuration))
   (temporalGrain Searching ?GRAIN))
 
+;; Membership in these classes is inherited, so a class is a subclass of
+;; SubstanceLikeProcess only when none of its subclasses is object-like; an
+;; umbrella such as Communication, whose subclasses include Stating, is a
+;; subclass of neither, and its subclasses are classified one by one.  The
+;; axioms apply to classes with a stated processCorpuscle, which leaves out
+;; the two classes themselves.
+
+(subclass SubstanceLikeProcess Process)
+(documentation SubstanceLikeProcess EnglishWrittenLanguage "A &%Process of a
+class that is divisible like a &%Substance down to its &%processCorpuscle: a
+&%subProcess of an instance that contains two distinct instances of a
+corpuscle of the class is itself an instance of the class, and no proper
+&%subProcess of a corpuscle is.  Two steps of a walk are walking, but half
+a step is not.  A subclass of &%SubstanceLikeProcess with no stated
+corpuscle is divisible without a known lower bound.  Every subclass of a
+substance-like class is substance-like.  Compare &%ObjectLikeProcess.")
+(termFormat EnglishWrittenLanguage SubstanceLikeProcess "substance-like process")
+
 (=>
   (and
-    (instance ?D Discovering)
-    (subProcess ?S ?D)
+    (subclass ?CLASS SubstanceLikeProcess)
+    (processCorpuscle ?CLASS ?CORPUSCLE)
+    (instance ?P ?CLASS)
+    (subProcess ?S ?P)
+    (instance ?C1 ?CORPUSCLE)
+    (instance ?C2 ?CORPUSCLE)
+    (subProcess ?C1 ?S)
+    (subProcess ?C2 ?S)
     (not
-      (equal ?S ?D)))
+      (equal ?C1 ?C2)))
+  (instance ?S ?CLASS))
+
+(=>
+  (and
+    (subclass ?CLASS SubstanceLikeProcess)
+    (processCorpuscle ?CLASS ?CORPUSCLE)
+    (instance ?C ?CORPUSCLE)
+    (subProcess ?S ?C)
+    (not
+      (equal ?S ?C)))
   (not
-    (instance ?S Discovering)))
+    (instance ?S ?CLASS)))
+
+(subclass ObjectLikeProcess Process)
+(disjoint SubstanceLikeProcess ObjectLikeProcess)
+(documentation ObjectLikeProcess EnglishWrittenLanguage "A &%Process of a
+class that is individuated like an &%Object: no proper &%subProcess of an
+instance of the class is an instance of the same class.  Part of finding
+one's glasses is not a finding, as part of a chair is not a chair.  Every
+subclass of an object-like class is object-like.  Compare
+&%SubstanceLikeProcess.")
+(termFormat EnglishWrittenLanguage ObjectLikeProcess "object-like process")
+
+(=>
+  (and
+    (subclass ?CLASS ObjectLikeProcess)
+    (processCorpuscle ?CLASS ?CORPUSCLE)
+    (instance ?P ?CLASS)
+    (subProcess ?S ?P)
+    (not
+      (equal ?S ?P)))
+  (not
+    (instance ?S ?CLASS)))
+
+(subclass Discovering ObjectLikeProcess)
+(processCorpuscle Discovering Perception)
+
+;; Corpuscle classes SUMO lacks.  process-granularity.kif states the kind and
+;; corpuscle of every Process subclass in SUMO in terms of these.
+
+(subclass Uttering Vocalizing)
+(documentation Uttering EnglishWrittenLanguage "The &%Vocalizing of a single
+word or uninterrupted phrase: the smallest unit of speech.  &%Speaking is
+made of utterances, and no proper part of an utterance is speaking.")
+(termFormat EnglishWrittenLanguage Uttering "uttering")
+
+(=>
+  (instance ?U Uttering)
+  (exists (?C)
+    (and
+      (instance ?C MuscularContraction)
+      (subProcess ?C ?U))))
+
+(subclass ElementaryChemicalReaction ChemicalProcess)
+(documentation ElementaryChemicalReaction EnglishWrittenLanguage "A
+&%ChemicalProcess in which one set of reactant molecules becomes one set of
+product molecules in a single step, with no intermediate.  Bulk chemical
+processes such as &%Combustion and &%Oxidation are made of elementary
+reactions, as &%WaterSolution is made of &%WaterMolecules.")
+(termFormat EnglishWrittenLanguage ElementaryChemicalReaction "elementary chemical reaction")
+
+(=>
+  (instance ?R ElementaryChemicalReaction)
+  (exists (?M)
+    (and
+      (instance ?M Molecule)
+      (patient ?R ?M))))
+
+(subclass Inferring Reasoning)
+(documentation Inferring EnglishWrittenLanguage "A single step of
+&%Reasoning, in which one conclusion is drawn from premises.  A chain of
+inferences is reasoning; no proper part of one inference is.")
+(termFormat EnglishWrittenLanguage Inferring "inferring")
+
+(=>
+  (instance ?I Inferring)
+  (exists (?P)
+    (and
+      (instance ?P Proposition)
+      (patient ?I ?P))))
+
+(subclass ToolStroke BodyMotion)
+(documentation ToolStroke EnglishWrittenLanguage "A single stroke of a
+hand-held tool: one pass of a brush, pen, broom, saw or oar, one thrust of a
+shovel or needle, one cut of a knife.  Painting, writing, digging, sewing,
+sweeping and rowing are made of strokes.")
+(termFormat EnglishWrittenLanguage ToolStroke "tool stroke")
+
+(=>
+  (instance ?S ToolStroke)
+  (exists (?T)
+    (and
+      (instance ?T Device)
+      (instrument ?S ?T))))
+
+(subclass CommunicativeAct Communication)
+(documentation CommunicativeAct EnglishWrittenLanguage "A &%Communication
+that has no proper part that is a &%Communication: one utterance, gesture,
+written sentence or signal.  Longer communications, such as conversations,
+lectures and broadcasts, are made of communicative acts.")
+(termFormat EnglishWrittenLanguage CommunicativeAct "communicative act")
+
+(=>
+  (and
+    (instance ?A CommunicativeAct)
+    (subProcess ?S ?A)
+    (not
+      (equal ?S ?A)))
+  (not
+    (instance ?S Communication)))
+
+(subclass ExerciseRepetition BodyMotion)
+(documentation ExerciseRepetition EnglishWrittenLanguage "One complete
+movement of an exercise or physical activity, returning to its starting
+position: one curl, one squat, one swimming stroke, one stride of a skater
+or skier.  A set or session of an exercise is made of repetitions.")
+(termFormat EnglishWrittenLanguage ExerciseRepetition "exercise repetition")
+
+(=>
+  (instance ?R ExerciseRepetition)
+  (exists (?C)
+    (and
+      (instance ?C MuscularContraction)
+      (subProcess ?C ?R))))
 
 (instance SecondOfDayFn UnaryFunction)
 (domainSubclass SecondOfDayFn 1 TimeInterval)
@@ -335,7 +484,7 @@ English.")
 ?STAGE2) means that ?STAGE1 and ?STAGE2 are stages of one persisting
 &%Object.  It is persistent identity, not logical &%equal: the two stages
 may differ in their parts and attributes.  Unlike &%continuesAs it is
-transitive, and for classes with &%nonBranchingIdentity two stages of one
+transitive, and for a &%NonBranchingObject two stages of one
 object at one time are the same stage.")
 (termFormat EnglishWrittenLanguage sameObject "same object")
 (format EnglishWrittenLanguage sameObject "%1 and %2 are %n stages of the same object")
@@ -438,25 +587,20 @@ instance.")
     (sameObjectUnder ?STAGE1 ?STAGE2 ?CRITERION))
   (sameObject ?STAGE1 ?STAGE2))
 
-(instance nonBranchingIdentity Predicate)
-(valence nonBranchingIdentity 1)
-(domainSubclass nonBranchingIdentity 1 Object)
-(documentation nonBranchingIdentity EnglishWrittenLanguage
-"(&%nonBranchingIdentity ?CLASS) means that an instance of ?CLASS necessarily
-has at most one stage at any time: it cannot divide into two things that
-both keep its identity.  Mammals have non-branching identity; &%Flatworms,
-which can regenerate into two worms, and languages do not.")
-(termFormat EnglishWrittenLanguage nonBranchingIdentity "non-branching identity")
-(format EnglishWrittenLanguage nonBranchingIdentity "%1 %n has non-branching identity")
+(subclass NonBranchingObject Object)
+(documentation NonBranchingObject EnglishWrittenLanguage "An &%Object that
+necessarily has at most one stage at any time: it cannot divide into two
+things that both keep its identity.  Mammals are non-branching objects;
+&%Flatworms, which can regenerate into two worms, and languages are not.")
+(termFormat EnglishWrittenLanguage NonBranchingObject "non-branching object")
 
 (=>
-  (nonBranchingIdentity ?CLASS)
+  (instance ?OBJ NonBranchingObject)
   (modalAttribute
-    (forall (?STAGE1 ?STAGE2 ?STAGE3 ?OBJ ?TIME)
+    (forall (?STAGE1 ?STAGE2 ?STAGE3 ?TIME)
       (=>
         (and
           (stageOf ?STAGE1 ?OBJ)
-          (instance ?OBJ ?CLASS)
           (sameObject ?STAGE1 ?STAGE2)
           (sameObject ?STAGE1 ?STAGE3)
           (stageTime ?STAGE2 ?TIME)
@@ -464,7 +608,7 @@ which can regenerate into two worms, and languages do not.")
         (equal ?STAGE2 ?STAGE3)))
     Necessity))
 
-(nonBranchingIdentity Mammal)
+(subclass Mammal NonBranchingObject)
 
 (subclass Flatworm Worm)
 (documentation Flatworm EnglishWrittenLanguage "A soft-bodied, unsegmented,
