@@ -1,0 +1,22 @@
+;; Granularity and identity test 34 (hydrogen_has_hydrogen_atom), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; A quantity of hydrogen has a HydrogenAtom as a part (Elements&Molecules.kif's class).
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_34_hydrogen_has_hydrogen_atom)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Elements&Molecules.kif)
+(file substance-granularity.kif)
+(file granularity.kif)
+
+(instance Gas1 Hydrogen)
+
+(query
+  (exists (?C) (and (instance ?C HydrogenAtom) (part ?C Gas1))))
+(answer yes)

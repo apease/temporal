@@ -1,0 +1,22 @@
+;; Granularity and identity test 27 (beer_has_ethanol_molecule), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; A quantity of beer has an ethanol molecule as a part (inherited from AlcoholicBeverage).
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_27_beer_has_ethanol_molecule)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Food.kif)
+(file substance-granularity.kif)
+(file granularity.kif)
+
+(instance Beer1 Beer)
+
+(query
+  (exists (?C) (and (instance ?C (MoleculeFn Ethanol)) (part ?C Beer1))))
+(answer yes)

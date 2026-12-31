@@ -1,0 +1,21 @@
+;; Granularity and identity test 28 (ethanol_molecule_not_ethanol), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; An ethanol molecule is not itself a quantity of ethanol.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_28_ethanol_molecule_not_ethanol)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file substance-granularity.kif)
+(file granularity.kif)
+
+(instance Molecule1 (MoleculeFn Ethanol))
+
+(query
+  (not (instance Molecule1 Ethanol)))
+(answer yes)

@@ -353,6 +353,91 @@ test("25", "hurricane_has_wind",
      "(exists (?W) (and (instance ?W Wind) (subProcess ?W Hurricane1)))", "yes",
      ("Weather.kif",) + PG)
 
+
+# --- substance corpuscles (substance-granularity.kif) --------------------------
+SG = ("substance-granularity.kif",)
+
+
+def has_part(cls, whole):
+    return f"(exists (?C) (and (instance ?C {cls}) (part ?C {whole})))"
+
+
+test("26", "gold_has_gold_atom",
+     "A quantity of gold has an atom of gold as a part (AtomFn).",
+     "(instance GoldBar1 Gold)",
+     has_part("(AtomFn Gold)", "GoldBar1"), "yes", SG)
+
+test("27", "beer_has_ethanol_molecule",
+     "A quantity of beer has an ethanol molecule as a part (inherited from AlcoholicBeverage).",
+     "(instance Beer1 Beer)",
+     has_part("(MoleculeFn Ethanol)", "Beer1"), "yes", ("Food.kif",) + SG)
+
+test("28", "ethanol_molecule_not_ethanol",
+     "An ethanol molecule is not itself a quantity of ethanol.",
+     "(instance Molecule1 (MoleculeFn Ethanol))",
+     "(not (instance Molecule1 Ethanol))", "yes", SG)
+
+test("29", "steel_has_iron_atom",
+     "A quantity of steel has an iron atom as a part.",
+     "(instance Girder1 Steel)",
+     has_part("(AtomFn Iron)", "Girder1"), "yes", SG)
+
+test("30", "beef_has_cell",
+     "A steak has a cell as a part.",
+     "(instance Steak1 Beef)",
+     has_part("Cell", "Steak1"), "yes", ("Food.kif",) + SG)
+
+test("31", "cell_of_beef_not_beef",
+     "A cell of a steak is not itself beef.",
+     """(instance Steak1 Beef)
+(instance Cell1 Cell)
+(part Cell1 Steak1)""",
+     "(not (instance Cell1 Beef))", "yes", ("Food.kif",) + SG)
+
+test("32", "co2_molecule_two_elements",
+     "A carbon dioxide molecule has atoms of two different elements (MoleculeFn of a compound).",
+     "(instance Molecule1 (MoleculeFn CarbonDioxide))",
+     "(exists (?A1 ?A2 ?E1 ?E2) (and (instance ?A1 (AtomFn ?E1)) (instance ?A2 (AtomFn ?E2)) "
+     "(part ?A1 Molecule1) (part ?A2 Molecule1) (not (equal ?E1 ?E2))))", "yes", SG)
+
+test("33", "salt_has_chlorine_atom",
+     "A quantity of sodium chloride has a chlorine atom as a part.",
+     "(instance Salt1 SodiumChloride)",
+     has_part("(AtomFn Chlorine)", "Salt1"), "yes", SG)
+
+test("34", "hydrogen_has_hydrogen_atom",
+     "A quantity of hydrogen has a HydrogenAtom as a part (Elements&Molecules.kif's class).",
+     "(instance Gas1 Hydrogen)",
+     has_part("HydrogenAtom", "Gas1"), "yes", ("Elements&Molecules.kif",) + SG)
+
+test("35", "gold_no_silver_atom",
+     "Nothing says a quantity of gold has a silver atom.",
+     "(instance GoldBar1 Gold)",
+     has_part("(AtomFn Silver)", "GoldBar1"), "no", SG)
+
+test("36", "air_no_water_molecule",
+     "Nothing says a quantity of air has a water molecule (its stated corpuscles are nitrogen and oxygen molecules).",
+     "(instance AirSample1 Air)",
+     has_part("WaterMolecule", "AirSample1"), "no", SG)
+
+test("37", "blood_has_blood_cell",
+     "A quantity of blood has a blood cell as a part.",
+     "(instance BloodSample1 Blood)",
+     has_part("BloodCell", "BloodSample1"), "yes", SG)
+
+test("38", "substances_consistent",
+     "Many surveyed substances together; the control asks for a falsehood only an inconsistent knowledge base would prove.",
+     """(instance GoldBar1 Gold)
+(instance Beer1 Beer)
+(instance Girder1 Steel)
+(instance Steak1 Beef)
+(instance Salt1 SodiumChloride)
+(instance BloodSample1 Blood)
+(instance AirSample1 Air)
+(instance Board1 PineWood)
+(instance Pill1 Aspirin)""",
+     "(equal GoldBar1 Beer1)", "no", ("Food.kif",) + SG)
+
 for num, slug, desc, body, query, answer, files in TESTS:
     expect = "proved" if answer == "yes" else "not proved (control)"
     head = HEADER.format(num=num, slug=slug, desc=desc, expect=expect,

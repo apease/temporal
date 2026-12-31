@@ -1,0 +1,21 @@
+;; Granularity and identity test 36 (air_no_water_molecule), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; Nothing says a quantity of air has a water molecule (its stated corpuscles are nitrogen and oxygen molecules).
+;; Expected: not proved (control)
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_36_air_no_water_molecule)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file substance-granularity.kif)
+(file granularity.kif)
+
+(instance AirSample1 Air)
+
+(query
+  (exists (?C) (and (instance ?C WaterMolecule) (part ?C AirSample1))))
+(answer no)

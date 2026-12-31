@@ -1,0 +1,21 @@
+;; Granularity and identity test 37 (blood_has_blood_cell), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; A quantity of blood has a blood cell as a part.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_37_blood_has_blood_cell)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file substance-granularity.kif)
+(file granularity.kif)
+
+(instance BloodSample1 Blood)
+
+(query
+  (exists (?C) (and (instance ?C BloodCell) (part ?C BloodSample1))))
+(answer yes)

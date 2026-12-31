@@ -1,0 +1,24 @@
+;; Granularity and identity test 31 (cell_of_beef_not_beef), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; A cell of a steak is not itself beef.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_31_cell_of_beef_not_beef)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Food.kif)
+(file substance-granularity.kif)
+(file granularity.kif)
+
+(instance Steak1 Beef)
+(instance Cell1 Cell)
+(part Cell1 Steak1)
+
+(query
+  (not (instance Cell1 Beef)))
+(answer yes)

@@ -1,0 +1,998 @@
+# class	corpuscles (separated by ;) or - for none
+# Generated once from rules, then reviewed; edit this table, not substance-granularity.kif.
+ACEInhibitor	(MoleculeFn ACEInhibitor)
+ATPSynthase	(MoleculeFn ATPSynthase)
+AbaloneMeat	Cell
+Abatacept	(MoleculeFn Abatacept)
+AbrinToxin	(MoleculeFn AbrinToxin)
+Absolut	WaterMolecule
+Acetaldehyde	(MoleculeFn Acetaldehyde)
+Acetaminophen	(MoleculeFn Acetaminophen)
+AceticAcid	(MoleculeFn AceticAcid)
+AcetylCoenzymeA	(MoleculeFn AcetylCoenzymeA)
+AcetylLCarnitine	(MoleculeFn AcetylLCarnitine)
+Acetylcholine	(MoleculeFn Acetylcholine)
+Actinium	(AtomFn Actinium)
+Adalimumab	(MoleculeFn Adalimumab)
+Adderall	(MoleculeFn Amphetamine)
+AdenosineDiphosphate	(MoleculeFn AdenosineDiphosphate)
+AdenosineTriphosphate	(MoleculeFn AdenosineTriphosphate)
+Adrenaline	(MoleculeFn Adrenaline)
+Aerius	(MoleculeFn Desloratadine)
+Aerosal	Molecule
+Aerosol	Molecule
+AerosolizedBacillusAnthracis	BacillusAnthracis
+Aflatoxin	(MoleculeFn Aflatoxin)
+Aioli	(MoleculeFn Triglyceride)
+Air	(MoleculeFn Nitrogen);(MoleculeFn Oxygen)
+AirMass	(MoleculeFn Nitrogen);(MoleculeFn Oxygen)
+AirStream	(MoleculeFn Nitrogen);(MoleculeFn Oxygen)
+Albumen	WaterMolecule
+Albumin	(MoleculeFn Albumin)
+Alcohol	(MoleculeFn Alcohol)
+AlcoholDehydrogenase	(MoleculeFn AlcoholDehydrogenase)
+AlcoholicBeverage	WaterMolecule;(MoleculeFn Ethanol)
+Aldehyde	(MoleculeFn Aldehyde)
+AldehydeDehydrogenase	(MoleculeFn AldehydeDehydrogenase)
+Aldosterone	(MoleculeFn Aldosterone)
+Alkaloid	(MoleculeFn Alkaloid)
+Allegra	(MoleculeFn Fexofenadine)
+AloeveraGel	WaterMolecule
+AloveraGel	WaterMolecule
+AlphaKetoglutarate	(MoleculeFn AlphaKetoglutarate)
+Alumina	(AtomFn Aluminum)
+Aluminum	(AtomFn Aluminum)
+Amaretto	WaterMolecule
+Americano	WaterMolecule;CaffeineMolecule
+Americium	(AtomFn Americium)
+Amide	(MoleculeFn Amide)
+AmideGroup	(MoleculeFn AmideGroup)
+Amine	(MoleculeFn Amine)
+AminoAcid	(MoleculeFn AminoAcid)
+AminoGroup	(MoleculeFn AminoGroup)
+Aminopenicillin	(MoleculeFn Aminopenicillin)
+Amiodarone	(MoleculeFn Amiodarone)
+Ammonia	(MoleculeFn Ammonia)
+AmnioticFluid	WaterMolecule
+Amphetamine	(MoleculeFn Amphetamine)
+Amyloid	(MoleculeFn Amyloid)
+Analgesic	(MoleculeFn Analgesic)
+Androgen	(MoleculeFn Androgen)
+Anesthesia	(MoleculeFn Anesthesia)
+AngiotensinConvertingEnzyme	(MoleculeFn AngiotensinConvertingEnzyme)
+AngiotensinII	(MoleculeFn AngiotensinII)
+AnimalFat	(MoleculeFn Triglyceride)
+AnimalSubstance	-
+Antacid	-
+AnthraxToxin	(MoleculeFn AnthraxToxin)
+AntiInflammatory	(MoleculeFn AntiInflammatory)
+AntiParasitic	(MoleculeFn AntiParasitic)
+AntiViralMedicine	(MoleculeFn AntiViralMedicine)
+Antiarrhythmic	(MoleculeFn Antiarrhythmic)
+Antibiotic	-
+Antibody	(MoleculeFn Antibody)
+Anticoagulant	(MoleculeFn Anticoagulant)
+Antidepressant	(MoleculeFn Antidepressant)
+AntidiabeticMedicine	(MoleculeFn AntidiabeticMedicine)
+Antidiuretic	-
+Antifreeze	Molecule
+Antifungal	(MoleculeFn Antifungal)
+Antigen	Molecule
+AntigenA	(MoleculeFn AntigenA)
+AntigenB	(MoleculeFn AntigenB)
+Antihistamine	-
+Antimony	(AtomFn Antimony)
+Antiparasitic	-
+Antiplatelet	(MoleculeFn Antiplatelet)
+Antipsychotic	(MoleculeFn Antipsychotic)
+Antiseizure	(MoleculeFn Antiseizure)
+Aperitif	WaterMolecule
+ArachidonicAcid	(MoleculeFn ArachidonicAcid)
+Argon	(AtomFn Argon)
+AromaticCompound	(MoleculeFn AromaticCompound)
+AromaticRing	(MoleculeFn AromaticRing)
+Arsenic	(AtomFn Arsenic)
+Arsine	(MoleculeFn Arsine)
+Asbestos	(AtomFn Silicon)
+Asphalt	(MoleculeFn Hydrocarbon)
+Aspirin	(MoleculeFn Aspirin)
+Astatine	(AtomFn Astatine)
+AtomicGroup	Atom
+AtomicNucleus	-
+Atorvastatin	(MoleculeFn Atorvastatin)
+Atropine	(MoleculeFn Atropine)
+AvocadoOil	(MoleculeFn Triglyceride)
+Axid	(MoleculeFn Nizatidine)
+AzoleAntifungal	(MoleculeFn AzoleAntifungal)
+Azulfidine	(MoleculeFn Sulfasalazine)
+BZGas	(MoleculeFn BZGas)
+Bacardi	WaterMolecule
+Bacitracin	(MoleculeFn Bacitracin)
+Bacon	Cell
+Bagel	(MoleculeFn Starch)
+Baileys	WaterMolecule
+BalsaWood	EukaryoticCell
+Barite	(AtomFn Barium)
+Barium	(AtomFn Barium)
+BasementMembrane	(MoleculeFn Collagen)
+Basil	EukaryoticCell
+Batrachotoxin	(MoleculeFn Batrachotoxin)
+Bauxite	(AtomFn Aluminum)
+BeechWood	EukaryoticCell
+Beef	Cell
+Beer	WaterMolecule
+Benelysta	(MoleculeFn Benelysta)
+Benzene	(MoleculeFn Benzene)
+Benzodiazepine	(MoleculeFn Benzodiazepine)
+Berkelium	(AtomFn Berkelium)
+Beryllium	(AtomFn Beryllium)
+BetaBlocker	(MoleculeFn BetaBlocker)
+Beverage	WaterMolecule
+Bile	WaterMolecule
+Bilirubin	(MoleculeFn Bilirubin)
+BiochemicalAgent	-
+BiologicalAgent	-
+BiologicallyActiveSubstance	-
+BirchWood	EukaryoticCell
+Bismuth	(AtomFn Bismuth)
+BlackPepper	EukaryoticCell
+Blanket	-
+BlisterAgent	(MoleculeFn BlisterAgent)
+Blood	BloodCell
+BloodAgent	(MoleculeFn BloodAgent)
+BloodPlasma	WaterMolecule
+BloodTypeA	BloodCell
+BloodTypeAB	BloodCell
+BloodTypeB	BloodCell
+BloodTypeO	BloodCell
+BlueCheese	(MoleculeFn Protein)
+BodySubstance	-
+BoneMarrow	Cell
+BoneTissue	BoneCell
+Boron	(AtomFn Boron)
+BotulinumToxin	(MoleculeFn BotulinumToxin)
+Boulder	Atom
+BrackishWater	WaterMolecule
+Brandy	WaterMolecule
+Brass	(AtomFn Copper);(AtomFn Zinc)
+BreadOrBiscuit	(MoleculeFn Starch)
+Brie	(MoleculeFn Protein)
+Brine	WaterMolecule
+Bromine	(AtomFn Bromine)
+BrownCoal	(AtomFn Carbon)
+Bupropion	(MoleculeFn Bupropion)
+Butter	(MoleculeFn Triglyceride)
+ButterFat	(MoleculeFn Triglyceride)
+Buttermilk	WaterMolecule
+CFTRProtein	(MoleculeFn CFTRProtein)
+COVIDAntibody	(MoleculeFn COVIDAntibody)
+CSGas	(MoleculeFn CSGas)
+CYP1A2	(MoleculeFn CYP1A2)
+CYP2C19	(MoleculeFn CYP2C19)
+CYP2C9	(MoleculeFn CYP2C9)
+CYP2D6	(MoleculeFn CYP2D6)
+CYP3A4	(MoleculeFn CYP3A4)
+Cadmium	(AtomFn Cadmium)
+Caesium	(AtomFn Caesium)
+CaffeinateFreeTea	WaterMolecule
+Caffeine	(MoleculeFn Caffeine)
+Calamari	Cell
+Calcium	(AtomFn Calcium)
+CalciumChloride	(AtomFn Calcium);(AtomFn Chlorine)
+Californium	(AtomFn Californium)
+Campari	WaterMolecule
+Cannabis	EukaryoticCell
+CanolaOil	(MoleculeFn Triglyceride)
+Cappuccino	WaterMolecule;CaffeineMolecule
+Carbamazepine	(MoleculeFn Carbamazepine)
+CarbapenemAntibiotic	(MoleculeFn CarbapenemAntibiotic)
+Carbohydrate	(MoleculeFn Carbohydrate)
+Carbon	(AtomFn Carbon)
+CarbonDioxide	(MoleculeFn CarbonDioxide)
+CarbonMonoxide	(MoleculeFn CarbonMonoxide)
+CarbonylGroup	(MoleculeFn CarbonylGroup)
+CarboxylGroup	(MoleculeFn CarboxylGroup)
+CarboxylicAcid	(MoleculeFn CarboxylicAcid)
+Cardamom	EukaryoticCell
+Carnitine	(MoleculeFn Carnitine)
+Cartilage	Cell
+CedarWood	EukaryoticCell
+Cefotetan	(MoleculeFn Cefotetan)
+CellCept	(MoleculeFn MycophenolicAcid)
+Cellulose	Polymer
+Cement	(AtomFn Calcium)
+Cephalosporin	(MoleculeFn Cephalosporin)
+Ceramic	Atom
+CerebrospinalFluid	WaterMolecule
+Cereulide	(MoleculeFn Cereulide)
+Cerium	(AtomFn Cerium)
+Cetirizine	(MoleculeFn Cetirizine)
+Chambord	WaterMolecule
+Champagne	WaterMolecule
+Charcoal	(AtomFn Carbon)
+CheddarCheese	(MoleculeFn Protein)
+Cheese	(MoleculeFn Protein)
+ChemicalAcid	(MoleculeFn ChemicalAcid)
+ChemicalAgent	(MoleculeFn ChemicalAgent)
+ChemicalBase	(MoleculeFn ChemicalBase)
+ChemicalProduct	-
+ChemicalSalt	Atom
+CherryWood	EukaryoticCell
+ChickenMeat	Cell
+Chlordiazepoxide	(MoleculeFn Chlordiazepoxide)
+Chlorine	(AtomFn Chlorine)
+ChlorineGas	(MoleculeFn ChlorineGas)
+Chlorofluorocarbon	(MoleculeFn Chlorofluorocarbon)
+Chloropicrin	(MoleculeFn Chloropicrin)
+Chlorpheniramine	(MoleculeFn Chlorpheniramine)
+Chocolate	(MoleculeFn Triglyceride);(MoleculeFn Sugar)
+ChocolateCandy	(MoleculeFn Triglyceride);(MoleculeFn Sugar)
+ChokingAgent	(MoleculeFn ChokingAgent)
+CholeraToxin	(MoleculeFn CholeraToxin)
+Cholesterol	(MoleculeFn Cholesterol)
+Chromite	(AtomFn Chromium)
+Chromium	(AtomFn Chromium)
+Cilantro	EukaryoticCell
+Cinnamon	EukaryoticCell
+Cipralex	(MoleculeFn Escitalopram)
+Ciprofloxacin	(MoleculeFn Ciprofloxacin)
+Citrate	(MoleculeFn Citrate)
+CitrateSynthase	(MoleculeFn CitrateSynthase)
+CitricAcidCycleIntermediate	(MoleculeFn CitricAcidCycleIntermediate)
+ClamMeat	Cell
+Clarinex	(MoleculeFn Desloratadine)
+Clarithromycin	(MoleculeFn Clarithromycin)
+Claritin	(MoleculeFn Loratadine)
+Clay	(AtomFn Aluminum)
+Clonazepam	(MoleculeFn Clonazepam)
+Clopidogrel	(MoleculeFn Clopidogrel)
+ClostridiumPerfringensEnterotoxin	(MoleculeFn ClostridiumPerfringensEnterotoxin)
+ClottingFactor	(MoleculeFn ClottingFactor)
+Cloud	Molecule
+Clove	EukaryoticCell
+Coal	(AtomFn Carbon)
+CoalDust	(AtomFn Carbon)
+CoarseParticulateMatter	-
+Cobalt	(AtomFn Cobalt)
+Cobble	Atom
+CocaCola	WaterMolecule
+Cocaine	(MoleculeFn Cocaine)
+CocoaButter	(MoleculeFn Triglyceride)
+CocoaLiquor	(MoleculeFn Triglyceride)
+CocoaSolid	Molecule
+CoconutOil	(MoleculeFn Triglyceride)
+Codeine	(MoleculeFn Codeine)
+Coenzyme	(MoleculeFn Coenzyme)
+CoenzymeA	(MoleculeFn CoenzymeA)
+Coffee	WaterMolecule;CaffeineMolecule
+Cointreau	WaterMolecule
+Collagen	(MoleculeFn Collagen)
+Colloid	-
+CommonWheatFlour	(MoleculeFn Starch)
+CompoundSubstance	Molecule
+ConchMeat	Cell
+Concrete	(AtomFn Calcium)
+ConductorSubstance	-
+ConjugatedSubstance	Molecule
+ConnectiveTissue	Cell
+Conotoxin	(MoleculeFn Conotoxin)
+CookedDish	-
+Copper	(AtomFn Copper)
+CopperOre	(AtomFn Copper)
+Corlanor	(MoleculeFn Ivabradine)
+CornFlour	(MoleculeFn Starch)
+Cortisol	(MoleculeFn Cortisol)
+Cotton	EukaryoticCell
+CottonFabric	EukaryoticCell
+CottonSeedOil	(MoleculeFn Triglyceride)
+Coumadin	(MoleculeFn Warfarin)
+Couscous	(MoleculeFn Starch)
+CowMilk	WaterMolecule
+CrabMeat	Cell
+CrayfishMeat	Cell
+Cream	WaterMolecule;(MoleculeFn Triglyceride)
+Creatinine	(MoleculeFn Creatinine)
+Crisaborole	(MoleculeFn Crisaborole)
+Crystal	Atom
+CulinaryHerb	EukaryoticCell
+Curd	(MoleculeFn Protein)
+CuredMeat	Cell
+Curium	(AtomFn Curium)
+Curtain	-
+CuttlefishMeat	Cell
+CyanogenChloride	(MoleculeFn CyanogenChloride)
+Cyclooxygenase	(MoleculeFn Cyclooxygenase)
+CytochromeP450	(MoleculeFn CytochromeP450)
+DDT	(MoleculeFn DDT)
+DNAPolymerase	(MoleculeFn DNAPolymerase)
+DairyArtifact	-
+Daxas	(MoleculeFn Roflumilast)
+Defoliant	Molecule
+Dehydrogenase	(MoleculeFn Dehydrogenase)
+DentalPlaque	Bacterium
+Dentin	(AtomFn Calcium)
+Depressant	-
+DepressantDrug	-
+Desloratadine	(MoleculeFn Desloratadine)
+Detergent	Molecule
+Diacetoxyscirpenol	(MoleculeFn Diacetoxyscirpenol)
+Diamond	(AtomFn Carbon)
+Diazepam	(MoleculeFn Diazepam)
+DieselFuel	(MoleculeFn Hydrocarbon)
+Dimercaprol	(MoleculeFn Dimercaprol)
+Diphosgene	(MoleculeFn Diphosgene)
+DiphtheriaToxin	(MoleculeFn DiphtheriaToxin)
+DistilledAlcoholicBeverage	WaterMolecule
+Disulfiram	(MoleculeFn Disulfiram)
+Diuretic	-
+Dopamine	(MoleculeFn Dopamine)
+Dough	(MoleculeFn Starch)
+Doxycycline	(MoleculeFn Doxycycline)
+DrinkingWater	WaterMolecule
+Droplet	Molecule
+DuckMeat	Cell
+DurumWheatFlour	(MoleculeFn Starch)
+Dysprosium	(AtomFn Dysprosium)
+Effluent	WaterMolecule
+EggYolkPlasma	WaterMolecule
+Einsteinium	(AtomFn Einsteinium)
+ElectricBlanket	-
+Electricity	-
+Electrolyte	-
+Electron	-
+ElementalSubstance	Atom
+Emulsion	-
+EndometrialTissue	Cell
+Enterotoxin	(MoleculeFn Enterotoxin)
+Enzyme	(MoleculeFn Enzyme)
+EpithelialTissue	EpithelialCell
+Epithelium	EpithelialCell
+EpsilonToxin	(MoleculeFn EpsilonToxin)
+Erbium	(AtomFn Erbium)
+Ertapenem	(MoleculeFn Ertapenem)
+Erythromycin	(MoleculeFn Erythromycin)
+EscherichiaColiEnterotoxin	(MoleculeFn EscherichiaColiEnterotoxin)
+Escitalopram	(MoleculeFn Escitalopram)
+Espresso	WaterMolecule;CaffeineMolecule
+Ester	(MoleculeFn Ester)
+EsterGroup	(MoleculeFn EsterGroup)
+Estrogen	(MoleculeFn Estrogen)
+Ethanol	(MoleculeFn Ethanol)
+Eucrisa	(MoleculeFn Crisaborole)
+Europium	(AtomFn Europium)
+Excrement	WaterMolecule
+Exhaust	(MoleculeFn CarbonDioxide)
+ExplosiveSubstance	Molecule
+FADH2	(MoleculeFn FADH2)
+Fabric	-
+FactorIX	(MoleculeFn FactorIX)
+FactorVIII	(MoleculeFn FactorVIII)
+Fallout	Atom
+Famotidine	(MoleculeFn Famotidine)
+Fascia	Cell
+FatTissue	Cell
+FattyAcid	(MoleculeFn FattyAcid)
+Feces	WaterMolecule;Bacterium
+Fentanyl	(MoleculeFn Fentanyl)
+FermentedFood	-
+FermentedMilkProduct	WaterMolecule
+Fermium	(AtomFn Fermium)
+Ferritin	(MoleculeFn Ferritin)
+Fertilizer	-
+Feta	(MoleculeFn Protein)
+Fexofenadine	(MoleculeFn Fexofenadine)
+FineParticulateMatter	-
+FirWood	EukaryoticCell
+FirmCheese	(MoleculeFn Protein)
+FishMeat	Cell
+FlatWhite	WaterMolecule;CaffeineMolecule
+FlavinAdenineDinucleotide	(MoleculeFn FlavinAdenineDinucleotide)
+FleshOrPulp	EukaryoticCell
+Flour	(MoleculeFn Starch)
+Fluconazole	(MoleculeFn Fluconazole)
+Fluorine	(AtomFn Fluorine)
+Fluoxetine	(MoleculeFn Fluoxetine)
+Fog	WaterMolecule
+FossilFuel	(MoleculeFn Hydrocarbon)
+Francium	(AtomFn Francium)
+Freon12	(MoleculeFn Freon12)
+FreshCheese	(MoleculeFn Protein)
+FreshWater	WaterMolecule
+FruitPuree	EukaryoticCell;WaterMolecule
+Fuel	-
+FuelVapor	(MoleculeFn Hydrocarbon)
+Fumarate	(MoleculeFn Fumarate)
+FunctionalGroup	Atom
+Furanocoumarin	(MoleculeFn Furanocoumarin)
+GF	(MoleculeFn GF)
+GSeriesNerveAgent	(MoleculeFn GSeriesNerveAgent)
+Gadolinium	(AtomFn Gadolinium)
+Galactose	(MoleculeFn Galactose)
+Gallium	(AtomFn Gallium)
+GarlicPulp	EukaryoticCell
+GasMixture	-
+Gasoline	(MoleculeFn Hydrocarbon)
+GastricAcid	WaterMolecule
+Gel	WaterMolecule
+Gemstone	Atom
+GeneRegulatoryProtein	(MoleculeFn GeneRegulatoryProtein)
+Germanium	(AtomFn Germanium)
+Glass	(AtomFn Silicon)
+Glucose	(MoleculeFn Glucose)
+GlucuronicAcid	(MoleculeFn GlucuronicAcid)
+Glue	Molecule
+Gluten	(MoleculeFn Gluten)
+Glycerol	(MoleculeFn Glycerol)
+Glycogen	Polymer
+GoatMeat	Cell
+GoatMilk	WaterMolecule
+Gold	(AtomFn Gold)
+GooseMeat	Cell
+Gouda	(MoleculeFn Protein)
+GrandMarnier	WaterMolecule
+GrapeSeedOil	(MoleculeFn Triglyceride)
+GrapefruitJuice	WaterMolecule
+Gravel	Atom
+Grease	(MoleculeFn Hydrocarbon)
+GroundGinger	EukaryoticCell
+GroundnutOil	(MoleculeFn Triglyceride)
+GrowthHormone	(MoleculeFn GrowthHormone)
+GuanosineTriphosphate	(MoleculeFn GuanosineTriphosphate)
+GumArabic	Polymer
+GunPowder	(AtomFn Sulfur)
+GymTowel	-
+HMGCoAReductase	(MoleculeFn HMGCoAReductase)
+HMGCoenzymeA	(MoleculeFn HMGCoenzymeA)
+Hafnium	(AtomFn Hafnium)
+Hallucinogen	-
+Hardwood	EukaryoticCell
+Hashish	Molecule
+Hay	EukaryoticCell
+Helium	(AtomFn Helium)
+Hemoglobin	(MoleculeFn Hemoglobin)
+Heparin	(MoleculeFn Heparin)
+Heroin	(MoleculeFn Heroin)
+Hexokinase	(MoleculeFn Hexokinase)
+Histone	(MoleculeFn Histone)
+Holmium	(AtomFn Holmium)
+Honey	(MoleculeFn Sugar)
+Hormone	(MoleculeFn Hormone)
+Humira	(MoleculeFn Adalimumab)
+Humus	Molecule
+HydraulicFluid	Molecule
+Hydrocarbon	(MoleculeFn Hydrocarbon)
+Hydrogen	HydrogenAtom
+HydrogenCyanide	(MoleculeFn HydrogenCyanide)
+Hydrolase	(MoleculeFn Hydrolase)
+HydrophilicLipidHead	Atom
+HydrophobicLipidTail	Atom
+Hydroxychloroquine	(MoleculeFn Hydroxychloroquine)
+HydroxylGroup	(MoleculeFn HydroxylGroup)
+Ibuprofen	(MoleculeFn Ibuprofen)
+Immunosuppressive	(MoleculeFn Immunosuppressive)
+IncapacitatingAgent	(MoleculeFn IncapacitatingAgent)
+Inderal	(MoleculeFn Propranolol)
+Indium	(AtomFn Indium)
+Inhalant	Molecule
+InitiatorProtein	(MoleculeFn InitiatorProtein)
+InjectedAntibiotic	(MoleculeFn InjectedAntibiotic)
+InstantCoffee	WaterMolecule;CaffeineMolecule
+InsulatorSubstance	-
+Insulin	(MoleculeFn Insulin)
+Interleukin	(MoleculeFn Interleukin)
+Iodine	(AtomFn Iodine)
+Iridium	(AtomFn Iridium)
+Iron	(AtomFn Iron)
+IronOre	(AtomFn Iron)
+IronOxide	(AtomFn Iron)
+Isocitrate	(MoleculeFn Isocitrate)
+Itraconazole	(MoleculeFn Itraconazole)
+Ivabradine	(MoleculeFn Ivabradine)
+Ivermectin	(MoleculeFn Ivermectin)
+Jam	WaterMolecule;(MoleculeFn Sugar)
+JamesonsWhiskey	WaterMolecule
+JetStream	(MoleculeFn Nitrogen);(MoleculeFn Oxygen)
+Juice	WaterMolecule
+Kahlua	WaterMolecule
+Keflex	(MoleculeFn Keflex)
+Keratin	(MoleculeFn Keratin)
+Ketchup	WaterMolecule
+Ketoconazole	(MoleculeFn Ketoconazole)
+Ketone	(MoleculeFn Ketone)
+Kevzara	(MoleculeFn Sarilumab)
+Kinase	(MoleculeFn Kinase)
+Klonopin	(MoleculeFn Clonazepam)
+Krypton	(AtomFn Krypton)
+Lactase	(MoleculeFn Lactase)
+LactateDehydrogenase	(MoleculeFn LactateDehydrogenase)
+LacticAcid	(MoleculeFn LacticAcid)
+Lactose	(MoleculeFn Lactose)
+LambMeat	Cell
+Lamotrigine	(MoleculeFn Lamotrigine)
+Lanthanum	(AtomFn Lanthanum)
+LarchWood	EukaryoticCell
+Lard	(MoleculeFn Triglyceride)
+Latex	Polymer
+Latte	WaterMolecule;CaffeineMolecule
+Lawrencium	(AtomFn Lawrencium)
+Lead	(AtomFn Lead)
+LeadOre	(AtomFn Lead)
+Leather	(MoleculeFn Collagen)
+Levocetirizine	(MoleculeFn Levocetirizine)
+Levothyroxine	(MoleculeFn Levothyroxine)
+Lewisite	(MoleculeFn Lewisite)
+Lexapro	(MoleculeFn Escitalopram)
+Librium	(MoleculeFn Chlordiazepoxide)
+Ligament	Cell
+Linguine	(MoleculeFn Starch)
+Lipid	(MoleculeFn Lipid)
+Lipoprotein	(MoleculeFn Lipoprotein)
+LiquefiedPetroleumGas	(MoleculeFn Hydrocarbon)
+Liqueur	WaterMolecule
+LiquidBodySubstance	WaterMolecule
+LiquidDrop	Molecule
+LiquidMixture	-
+Lisdexamfetamine	(MoleculeFn Lisdexamfetamine)
+Lisinopril	(MoleculeFn Lisinopril)
+Lithium	(AtomFn Lithium)
+Loam	Atom
+LobsterMeat	Cell
+LocoMeat	Cell
+LongBlack	WaterMolecule;CaffeineMolecule
+Loratadine	(MoleculeFn Loratadine)
+Lubricant	Molecule
+LungEpithelium	EpithelialCell
+Lungo	WaterMolecule;CaffeineMolecule
+Lutetium	(AtomFn Lutetium)
+Lyrica	(MoleculeFn Pregabalin)
+Mace	EukaryoticCell
+MacrolideAntibiotic	(MoleculeFn MacrolideAntibiotic)
+Magnesium	(AtomFn Magnesium)
+Malate	(MoleculeFn Malate)
+Manganese	(AtomFn Manganese)
+Manilo	WaterMolecule;CaffeineMolecule
+MapleWood	EukaryoticCell
+Marble	(AtomFn Calcium)
+Marijuana	EukaryoticCell
+Mayonnaise	(MoleculeFn Triglyceride)
+Meat	Cell
+Meconium	WaterMolecule
+Medicine	-
+Meitnerium	(AtomFn Meitnerium)
+Melanin	Polymer
+Mendelevium	(AtomFn Mendelevium)
+Meniscus	Cell
+Mercury	(AtomFn Mercury)
+Mesothelium	MesothelialCell
+Metal	(AtomFn Metal)
+MetallicAlloy	Atom
+Meteorite	Atom
+Metformin	(MoleculeFn Metformin)
+Methamphetamine	(MoleculeFn Methamphetamine)
+Methanol	(MoleculeFn Methanol)
+Methemoglobin	(MoleculeFn Methemoglobin)
+Mevalonate	(MoleculeFn Mevalonate)
+Milk	WaterMolecule
+MilkFoam	WaterMolecule
+Mineral	Atom
+MineralocorticoidReceptor	(MoleculeFn MineralocorticoidReceptor)
+Mint	EukaryoticCell
+Mixture	-
+MolluskMeat	Cell
+Molybdenum	(AtomFn Molybdenum)
+MonoamineOxidase	(MoleculeFn MonoamineOxidase)
+MonoamineOxidaseInhibitor	(MoleculeFn MonoamineOxidaseInhibitor)
+MonoclonalAntibody	(MoleculeFn MonoclonalAntibody)
+MoodStabilizer	-
+Morphine	(MoleculeFn Morphine)
+MotorOil	(MoleculeFn Hydrocarbon)
+MotorProtein	(MoleculeFn MotorProtein)
+Mozzarella	(MoleculeFn Protein)
+Mucus	WaterMolecule
+MuscleTissue	Cell
+MusselMeat	Cell
+Mustard	EukaryoticCell
+MustardGas	(MoleculeFn MustardGas)
+Mutton	Cell
+MycophenolicAcid	(MoleculeFn MycophenolicAcid)
+Mycotoxin	(MoleculeFn Mycotoxin)
+Myelin	(MoleculeFn Lipid)
+NADH	(MoleculeFn NADH)
+NADPH	(MoleculeFn NADPH)
+NADPlus	(MoleculeFn NADPlus)
+NSAID	(MoleculeFn NSAID)
+Naloxone	(MoleculeFn Naloxone)
+Narcotic	-
+NaturalGas	Molecule
+NaturalMagnet	(AtomFn Iron)
+NaturalSubstance	-
+Nectar	(MoleculeFn Sugar)
+Neodymium	(AtomFn Neodymium)
+Neon	(AtomFn Neon)
+Neptunium	(AtomFn Neptunium)
+NerveAgent	(MoleculeFn NerveAgent)
+NervousTissue	NerveCell
+Neurotransmitter	(MoleculeFn Neurotransmitter)
+Neutron	-
+Nickel	(AtomFn Nickel)
+NickelOre	(AtomFn Nickel)
+NicotinamideAdenineDinucleotide	(MoleculeFn NicotinamideAdenineDinucleotide)
+Nicotine	(MoleculeFn Nicotine)
+Niobium	(AtomFn Niobium)
+NitricOxide	(MoleculeFn NitricOxide)
+Nitrogen	(AtomFn Nitrogen)
+NitrogenDioxide	(MoleculeFn NitrogenDioxide)
+NitrogenMustardGas	(MoleculeFn NitrogenMustardGas)
+Nizatidine	(MoleculeFn Nizatidine)
+Nobelium	(AtomFn Nobelium)
+NoxiousSubstance	-
+Nutmeg	EukaryoticCell
+Nutrient	-
+OctopusMeat	Cell
+Oil	Molecule
+OilFromPlant	(MoleculeFn Triglyceride)
+OilPaint	Molecule
+OkoumeWood	EukaryoticCell
+OliveOil	(MoleculeFn Triglyceride)
+Omelette	(MoleculeFn Protein)
+Omeprazole	(MoleculeFn Omeprazole)
+Ondansetron	(MoleculeFn Ondansetron)
+OnePercentMilk	WaterMolecule
+Opioid	(MoleculeFn Opioid)
+OpioidAntagonist	(MoleculeFn OpioidAntagonist)
+OpioidReceptor	(MoleculeFn OpioidReceptor)
+Opium	(MoleculeFn Morphine)
+OralAntibiotic	(MoleculeFn OralAntibiotic)
+Orencia	(MoleculeFn Abatacept)
+OrganicCompound	(MoleculeFn OrganicCompound)
+OrganicDust	-
+Osmium	(AtomFn Osmium)
+Oxaloacetate	(MoleculeFn Oxaloacetate)
+Oxidoreductase	(MoleculeFn Oxidoreductase)
+Oxygen	OxygenAtom
+OysterMeat	Cell
+Paint	Molecule
+Palladium	(AtomFn Palladium)
+PalmOil	(MoleculeFn Triglyceride)
+Pancake	(MoleculeFn Starch)
+PancreaticJuice	WaterMolecule
+PaperMaterial	(MoleculeFn Cellulose)
+ParathyroidHormone	(MoleculeFn ParathyroidHormone)
+ParmesanCheese	(MoleculeFn Protein)
+Parsley	EukaryoticCell
+ParticulateMatter	-
+Pasta	(MoleculeFn Starch)
+PatronTequila	WaterMolecule
+Pebble	Atom
+Pedialyte	WaterMolecule
+PeelOrRind	EukaryoticCell
+Penicillin	(MoleculeFn Penicillin)
+Penne	(MoleculeFn Starch)
+Pepcid	(MoleculeFn Famotidine)
+PertussisToxin	(MoleculeFn PertussisToxin)
+Petroleum	(MoleculeFn Hydrocarbon)
+PetroleumLubricant	(MoleculeFn Hydrocarbon)
+PetroleumProduct	(MoleculeFn Hydrocarbon)
+Phenelzine	(MoleculeFn Phenelzine)
+Phenylalanine	(MoleculeFn Phenylalanine)
+PhenylalanineHydroxylase	(MoleculeFn PhenylalanineHydroxylase)
+Phlegm	WaterMolecule
+Phosgene	(MoleculeFn Phosgene)
+PhosgeneOxime	(MoleculeFn PhosgeneOxime)
+Phosphate	(AtomFn Phosphorus)
+PhosphateGroup	(MoleculeFn PhosphateGroup)
+PhosphoricAcid	(MoleculeFn PhosphoricAcid)
+Phosphorus	(AtomFn Phosphorus)
+Pickle	EukaryoticCell
+Pill	Molecule
+PineWood	EukaryoticCell
+PlantSubstance	-
+PlantWicker	EukaryoticCell
+Plaquenil	(MoleculeFn Hydroxychloroquine)
+Plastic	Polymer
+Platinum	(AtomFn Platinum)
+Plutonium	(AtomFn Plutonium)
+Pocket	-
+Poison	-
+Polonium	(AtomFn Polonium)
+Polypropylene	Polymer
+Polystyrene	Polymer
+PoplarWood	EukaryoticCell
+Pork	Cell
+Potash	(AtomFn Potassium)
+Potassium	(AtomFn Potassium)
+PotassiumChloride	(AtomFn Potassium);(AtomFn Chlorine)
+PotassiumSparingDiuretic	(MoleculeFn PotassiumSparingDiuretic)
+PoultryMeat	Cell
+Praseodymium	(AtomFn Praseodymium)
+PrawnMeat	Cell
+PrayerMat	-
+PreciousGemstone	Atom
+Pregabalin	(MoleculeFn Pregabalin)
+PreparedFood	-
+Prion	(MoleculeFn Prion)
+ProcessedGoatMilk	WaterMolecule
+ProcessedMilk	WaterMolecule
+Procoralan	(MoleculeFn Ivabradine)
+Prodrug	(MoleculeFn Prodrug)
+Promethium	(AtomFn Promethium)
+Propranolol	(MoleculeFn Propranolol)
+Prostaglandin	(MoleculeFn Prostaglandin)
+Protactinium	(AtomFn Protactinium)
+Protein	(MoleculeFn Protein)
+Proton	-
+ProtonPumpInhibitor	(MoleculeFn ProtonPumpInhibitor)
+Provolone	(MoleculeFn Protein)
+Pseudoephedrine	(MoleculeFn Pseudoephedrine)
+PsychoactiveSubstance	-
+PureSubstance	-
+PurifiedWater	WaterMolecule
+Pyrethrum	Molecule
+PyridostigmineBromide	(MoleculeFn PyridostigmineBromide)
+PyruvateDehydrogenaseComplex	(MoleculeFn PyruvateDehydrogenaseComplex)
+PyruvicAcid	(MoleculeFn PyruvicAcid)
+QuailMeat	Cell
+RNAProcessingEnzyme	(MoleculeFn RNAProcessingEnzyme)
+Radium	(AtomFn Radium)
+Radon	(AtomFn Radon)
+Rain	WaterMolecule
+Raindrop	WaterMolecule
+Raisin	EukaryoticCell
+RapeseedOil	(MoleculeFn Triglyceride)
+ReadyMixConcrete	(AtomFn Calcium)
+ReceptorProtein	(MoleculeFn ReceptorProtein)
+RedOakWood	EukaryoticCell
+RefinedPetroleumProduct	(MoleculeFn Hydrocarbon)
+Remdesivir	(MoleculeFn Remdesivir)
+Rhenium	(AtomFn Rhenium)
+Rhodium	(AtomFn Rhodium)
+RiceFlour	(MoleculeFn Starch)
+RicinToxin	(MoleculeFn RicinToxin)
+RicottaCheese	(MoleculeFn Protein)
+Rifampin	(MoleculeFn Rifampin)
+RingersLactate	WaterMolecule
+Rinvoq	(MoleculeFn Upadacitinib)
+Rock	Atom
+Roflumilast	(MoleculeFn Roflumilast)
+Rubber	Polymer
+Rubidium	(AtomFn Rubidium)
+Rug	-
+Rum	WaterMolecule
+Rust	(AtomFn Iron)
+Ruthenium	(AtomFn Ruthenium)
+RyeFlour	(MoleculeFn Starch)
+SSRIDrug	(MoleculeFn SSRIDrug)
+SafflowerOil	(MoleculeFn Triglyceride)
+Sake	WaterMolecule
+SalineSolution	WaterMolecule
+Saliva	WaterMolecule
+SalmonMeat	Cell
+Samarium	(AtomFn Samarium)
+Sand	(AtomFn Silicon)
+Sandwich	-
+SapeleWood	EukaryoticCell
+Sarilumab	(MoleculeFn Sarilumab)
+Sarin	(MoleculeFn Sarin)
+Sauce	WaterMolecule
+Saxitoxin	(MoleculeFn Saxitoxin)
+ScallopMeat	Cell
+Scandium	(AtomFn Scandium)
+Schnapps	WaterMolecule
+SeaWater	WaterMolecule
+Seafood	Cell
+Sebum	(MoleculeFn Lipid)
+Sedative	(MoleculeFn Sedative)
+Selenium	(AtomFn Selenium)
+Semen	WaterMolecule;GermCell
+SemiFirmCheese	(MoleculeFn Protein)
+SemiSkimmedMilk	WaterMolecule
+SemiconductorSubstance	-
+SemipreciousGemstone	Atom
+SemolinaFlour	(MoleculeFn Starch)
+Serotonin	(MoleculeFn Serotonin)
+Sertraline	(MoleculeFn Sertraline)
+Serum	WaterMolecule
+Sewage	WaterMolecule;Bacterium
+SheepMilk	WaterMolecule
+Shellfish	Cell
+ShigaToxin	(MoleculeFn ShigaToxin)
+SickleHemoglobin	(MoleculeFn SickleHemoglobin)
+SignalingProtein	(MoleculeFn SignalingProtein)
+Silica	(AtomFn Silicon)
+Silicon	(AtomFn Silicon)
+Silk	(MoleculeFn Protein)
+Silt	Atom
+Silver	(AtomFn Silver)
+Simvastatin	(MoleculeFn Simvastatin)
+Singulair	(MoleculeFn Singulair)
+SkimmedMilk	WaterMolecule
+Smoke	Molecule
+SmoothMuscle	Cell
+Snowflake	WaterMolecule
+Soap	Molecule
+Soda	WaterMolecule
+Sodium	(AtomFn Sodium)
+SodiumChloride	(AtomFn Sodium);(AtomFn Chlorine)
+SodiumLactate	(AtomFn Sodium)
+SoftRipenedCheese	(MoleculeFn Protein)
+SoftTissue	Cell
+Softwood	EukaryoticCell
+Soil	Atom
+SoilSolution	WaterMolecule
+SolMixture	-
+Solution	-
+Soman	(MoleculeFn Soman)
+Sorbet	WaterMolecule
+Soup	WaterMolecule
+SoupStock	WaterMolecule
+SoyMilk	WaterMolecule
+SoybeanOil	(MoleculeFn Triglyceride)
+Spaghetti	(MoleculeFn Starch)
+SpecialPurposeProtein	(MoleculeFn SpecialPurposeProtein)
+SpeltFlour	(MoleculeFn Starch)
+Spice	EukaryoticCell
+SpicePepper	EukaryoticCell
+Spironolactone	(MoleculeFn Spironolactone)
+SpruceWood	EukaryoticCell
+SquidMeat	Cell
+StaphylococcalEnterotoxin	(MoleculeFn StaphylococcalEnterotoxin)
+StaphylococcalEnterotoxinB	(MoleculeFn StaphylococcalEnterotoxinB)
+Starch	Polymer
+Statin	(MoleculeFn Statin)
+Steak	Cell
+Steel	(AtomFn Iron)
+Steroid	(MoleculeFn Steroid)
+Stimulant	-
+StimulantDrug	-
+Stolichnoya	WaterMolecule
+Stone	Atom
+StorageProtein	(MoleculeFn StorageProtein)
+StreptococcalPyrogenicExotoxin	(MoleculeFn StreptococcalPyrogenicExotoxin)
+Strontium	(AtomFn Strontium)
+StructuralProtein	(MoleculeFn StructuralProtein)
+SubatomicParticle	-
+SubcutaneousTissue	Cell
+Succinate	(MoleculeFn Succinate)
+SuccinylCoenzymeA	(MoleculeFn SuccinylCoenzymeA)
+Suet	(MoleculeFn Triglyceride)
+Sugar	(MoleculeFn Sugar)
+Sulfasalazine	(MoleculeFn Sulfasalazine)
+SulfhydrylGroup	(MoleculeFn SulfhydrylGroup)
+Sulfur	(AtomFn Sulfur)
+SulfurDioxide	(MoleculeFn SulfurDioxide)
+SulfurMustardGas	(MoleculeFn SulfurMustardGas)
+SulfuricAcid	(MoleculeFn SulfuricAcid)
+SunFlowerOil	(MoleculeFn Triglyceride)
+Surfactant	Molecule
+Suspension	-
+Sweat	WaterMolecule
+SynovialFluid	WaterMolecule
+SyntheticSubstance	-
+SyntheticWicker	Polymer
+T2Toxin	(MoleculeFn T2Toxin)
+Tabun	(MoleculeFn Tabun)
+Talc	(AtomFn Magnesium)
+Tallow	(MoleculeFn Triglyceride)
+Tantalum	(AtomFn Tantalum)
+TapiocaStarch	(MoleculeFn Starch)
+Tazac	(MoleculeFn Nizatidine)
+Tea	WaterMolecule
+TeaTreeOil	Molecule
+TearSubstance	WaterMolecule
+Technetium	(AtomFn Technetium)
+Tellurium	(AtomFn Tellurium)
+Tendon	Cell
+Tequila	WaterMolecule
+Terbium	(AtomFn Terbium)
+Testosterone	(MoleculeFn Testosterone)
+Tetanospasmin	(MoleculeFn Tetanospasmin)
+Tetrodotoxin	(MoleculeFn Tetrodotoxin)
+Thallium	(AtomFn Thallium)
+Thorium	(AtomFn Thorium)
+Thulium	(AtomFn Thulium)
+ThyroidHormone	(MoleculeFn ThyroidHormone)
+ThyroidStimulatingHormone	(MoleculeFn ThyroidStimulatingHormone)
+Thyroxine	(MoleculeFn Thyroxine)
+Tin	(AtomFn Tin)
+Tirosint	(MoleculeFn Levothyroxine)
+Tissue	Cell
+Titanium	(AtomFn Titanium)
+TobaccoSmoke	(MoleculeFn Nicotine)
+Tofu	WaterMolecule
+TomatoPuree	EukaryoticCell;WaterMolecule
+ToothEnamel	(AtomFn Calcium)
+TopicalAntibiotic	(MoleculeFn TopicalAntibiotic)
+Towel	-
+Toxin	(MoleculeFn Toxin)
+TranexamicAcid	(MoleculeFn TranexamicAcid)
+Transferase	(MoleculeFn Transferase)
+TransportProtein	(MoleculeFn TransportProtein)
+Triglyceride	(MoleculeFn Triglyceride)
+Troponin	(MoleculeFn Troponin)
+Tungsten	(AtomFn Tungsten)
+TurkeyMeat	Cell
+TurkishCoffee	WaterMolecule;CaffeineMolecule
+Turmeric	EukaryoticCell
+TwoPercentMilk	WaterMolecule
+Tyramine	(MoleculeFn Tyramine)
+Tyrosinase	(MoleculeFn Tyrosinase)
+Tyrosine	(MoleculeFn Tyrosine)
+UDPGlucuronosyltransferase	(MoleculeFn UDPGlucuronosyltransferase)
+Unnildecium	(AtomFn Unnildecium)
+Unnilhexium	(AtomFn Unnilhexium)
+Unniloctium	(AtomFn Unniloctium)
+Unnilpentium	(AtomFn Unnilpentium)
+Unnilquadium	(AtomFn Unnilquadium)
+Unnilseptium	(AtomFn Unnilseptium)
+Upadacitinib	(MoleculeFn Upadacitinib)
+Uranium	(AtomFn Uranium)
+Urea	(MoleculeFn Urea)
+UricAcid	(MoleculeFn UricAcid)
+Urine	WaterMolecule
+VSeriesNerveAgent	(MoleculeFn VSeriesNerveAgent)
+VX	(MoleculeFn VX)
+Vaccine	Molecule
+Valium	(MoleculeFn Diazepam)
+Vanadium	(AtomFn Vanadium)
+Vanilla	EukaryoticCell
+Veal	Cell
+VegetableOil	(MoleculeFn Triglyceride)
+VietnameseCoffee	WaterMolecule;CaffeineMolecule
+Vinegar	WaterMolecule;(MoleculeFn AceticAcid)
+VirionEnzyme	(MoleculeFn VirionEnzyme)
+VitF2Protein	(MoleculeFn VitF2Protein)
+Vitamin	(MoleculeFn Vitamin)
+VitaminA	(MoleculeFn VitaminA)
+VitaminB1	(MoleculeFn VitaminB1)
+VitaminB12	(MoleculeFn VitaminB12)
+VitaminB2	(MoleculeFn VitaminB2)
+VitaminB3	(MoleculeFn VitaminB3)
+VitaminB5	(MoleculeFn VitaminB5)
+VitaminB6	(MoleculeFn VitaminB6)
+VitaminB7	(MoleculeFn VitaminB7)
+VitaminB9	(MoleculeFn VitaminB9)
+VitaminBComplex	(MoleculeFn VitaminBComplex)
+VitaminC	(MoleculeFn VitaminC)
+VitaminD	(MoleculeFn VitaminD)
+VitaminE	(MoleculeFn VitaminE)
+VitaminK	(MoleculeFn VitaminK)
+VitaminKAntagonist	(MoleculeFn VitaminKAntagonist)
+VitaminKDependentClottingFactor	(MoleculeFn VitaminKDependentClottingFactor)
+VitaminKEpoxideReductase	(MoleculeFn VitaminKEpoxideReductase)
+Vodka	WaterMolecule
+Vollum1B	BacillusAnthracis
+Vomit	WaterMolecule
+Vyvanse	(MoleculeFn Vyvanse)
+WalnutWood	EukaryoticCell
+Warfarin	(MoleculeFn Warfarin)
+WaterBuffaloMeat	Cell
+WaterBuffaloMilk	WaterMolecule
+WaterCloud	WaterMolecule
+WaterSnailMeat	Cell
+WaterSolution	WaterMolecule
+WatercolorPaint	WaterMolecule
+Wax	(MoleculeFn Wax)
+Wellbutrin	(MoleculeFn Bupropion)
+WheatFlour	(MoleculeFn Starch)
+Whey	WaterMolecule
+Whiskey	WaterMolecule
+WhiteOakWood	EukaryoticCell
+WholeMilk	WaterMolecule
+Wicker	-
+WindFlow	(MoleculeFn Nitrogen);(MoleculeFn Oxygen)
+Wine	WaterMolecule
+Wood	EukaryoticCell
+Wool	(MoleculeFn Keratin)
+Xenon	(AtomFn Xenon)
+Xyzal	(MoleculeFn Levocetirizine)
+YakMilk	WaterMolecule
+Yogurt	WaterMolecule
+Ytterbium	(AtomFn Ytterbium)
+Yttrium	(AtomFn Yttrium)
+Zinc	(AtomFn Zinc)
+ZincOre	(AtomFn Zinc)
+Zirconium	(AtomFn Zirconium)
+Ziti	(MoleculeFn Starch)
+Zofran	(MoleculeFn Ondansetron)
+Zyban	(MoleculeFn Bupropion)
+Zyrtec	(MoleculeFn Zyrtec)

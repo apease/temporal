@@ -5,7 +5,10 @@
 ;; "Substances, Objects, Granularity, and Identity" (2026).
 ;;
 ;; 1. Substance granularity: substanceCorpuscle (Merge.kif) for water and
-;;    its molecules, and WaterCluster for intermediate granularity.
+;;    its molecules, WaterCluster for intermediate granularity, and AtomFn
+;;    and MoleculeFn for the atoms and molecules of any substance.
+;;    substance-granularity.kif gives the corpuscles of every Substance
+;;    subclass in SUMO.
 ;; 2. Process granularity: processCorpuscle, temporalGrain (a process class
 ;;    whose long enough subprocesses keep its class), clock-time durations
 ;;    (processClockSpan, SecondOfDayFn), and the two kinds of process:
@@ -56,6 +59,63 @@ characteristics) without showing others (viscosity, surface tension), so a
     (and
       (memberCount ?CLUSTER ?N)
       (greaterThan ?N 1))))
+
+(instance AtomFn UnaryFunction)
+(domainSubclass AtomFn 1 ElementalSubstance)
+(rangeSubclass AtomFn Atom)
+(documentation AtomFn EnglishWrittenLanguage "(&%AtomFn ?ELEMENT) is the class
+of &%Atoms of the &%ElementalSubstance ?ELEMENT: the corpuscles of which a
+quantity of the element is made, (&%substanceCorpuscle Gold (&%AtomFn
+Gold)), and of which compounds and alloys containing it are partly made.
+An atom of an element is not itself a quantity of the element.")
+(termFormat EnglishWrittenLanguage AtomFn "atom of")
+
+(=>
+  (and
+    (atomicNumber ?ELEMENT ?NUMBER)
+    (instance ?ATOM
+      (AtomFn ?ELEMENT)))
+  (equal ?NUMBER
+    (CardinalityFn
+      (KappaFn ?PROTON
+        (and
+          (part ?PROTON ?ATOM)
+          (instance ?PROTON Proton))))))
+
+(equal
+  (AtomFn Hydrogen) HydrogenAtom)
+
+(equal
+  (AtomFn Oxygen) OxygenAtom)
+
+(instance MoleculeFn UnaryFunction)
+(domainSubclass MoleculeFn 1 Substance)
+(rangeSubclass MoleculeFn Molecule)
+(documentation MoleculeFn EnglishWrittenLanguage "(&%MoleculeFn ?SUBSTANCE) is
+the class of &%Molecules of ?SUBSTANCE: of a &%CompoundSubstance such as
+&%Ethanol, of a class of them such as &%Hydrocarbon or &%Protein, or of a
+molecular element such as &%Nitrogen.  It names the corpuscles of a
+substance, (&%substanceCorpuscle Ethanol (&%MoleculeFn Ethanol)), without
+a separate class for each one; &%WaterMolecule and &%CaffeineMolecule are
+classes of this kind that SUMO names.  A molecule of a substance is not
+itself a quantity of it.")
+(termFormat EnglishWrittenLanguage MoleculeFn "molecule of")
+
+(=>
+  (and
+    (subclass ?SUBSTANCE CompoundSubstance)
+    (instance ?MOLECULE
+      (MoleculeFn ?SUBSTANCE)))
+  (exists (?ATOM1 ?ATOM2 ?ELEMENT1 ?ELEMENT2)
+    (and
+      (instance ?ATOM1
+        (AtomFn ?ELEMENT1))
+      (instance ?ATOM2
+        (AtomFn ?ELEMENT2))
+      (part ?ATOM1 ?MOLECULE)
+      (part ?ATOM2 ?MOLECULE)
+      (not
+        (equal ?ELEMENT1 ?ELEMENT2)))))
 
 ;; ----------------------------------------------------------------------------
 ;; 2. Process granularity

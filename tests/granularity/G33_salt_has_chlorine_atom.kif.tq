@@ -1,0 +1,21 @@
+;; Granularity and identity test 33 (salt_has_chlorine_atom), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; A quantity of sodium chloride has a chlorine atom as a part.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_33_salt_has_chlorine_atom)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file substance-granularity.kif)
+(file granularity.kif)
+
+(instance Salt1 SodiumChloride)
+
+(query
+  (exists (?C) (and (instance ?C (AtomFn Chlorine)) (part ?C Salt1))))
+(answer yes)

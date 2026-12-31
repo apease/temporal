@@ -1,0 +1,22 @@
+;; Granularity and identity test 30 (beef_has_cell), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; A steak has a cell as a part.
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_30_beef_has_cell)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Food.kif)
+(file substance-granularity.kif)
+(file granularity.kif)
+
+(instance Steak1 Beef)
+
+(query
+  (exists (?C) (and (instance ?C Cell) (part ?C Steak1))))
+(answer yes)

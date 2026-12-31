@@ -1,0 +1,21 @@
+;; Granularity and identity test 32 (co2_molecule_two_elements), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; A carbon dioxide molecule has atoms of two different elements (MoleculeFn of a compound).
+;; Expected: proved
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_32_co2_molecule_two_elements)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file substance-granularity.kif)
+(file granularity.kif)
+
+(instance Molecule1 (MoleculeFn CarbonDioxide))
+
+(query
+  (exists (?A1 ?A2 ?E1 ?E2) (and (instance ?A1 (AtomFn ?E1)) (instance ?A2 (AtomFn ?E2)) (part ?A1 Molecule1) (part ?A2 Molecule1) (not (equal ?E1 ?E2)))))
+(answer yes)

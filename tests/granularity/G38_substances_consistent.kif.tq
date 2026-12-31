@@ -1,0 +1,30 @@
+;; Granularity and identity test 38 (substances_consistent), for granularity.kif
+;; (Pease and Rose, "Substances, Objects, Granularity, and Identity").
+;; Many surveyed substances together; the control asks for a falsehood only an inconsistent knowledge base would prove.
+;; Expected: not proved (control)
+;; Needs the modal THF translation with THF arithmetic:
+;;   sumo test --modal true --thf-arith true --backend tha
+(note granularity_38_substances_consistent)
+(category Granularity)
+(minLang thf)
+(holUseModals true)
+(time 60)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file Food.kif)
+(file substance-granularity.kif)
+(file granularity.kif)
+
+(instance GoldBar1 Gold)
+(instance Beer1 Beer)
+(instance Girder1 Steel)
+(instance Steak1 Beef)
+(instance Salt1 SodiumChloride)
+(instance BloodSample1 Blood)
+(instance AirSample1 Air)
+(instance Board1 PineWood)
+(instance Pill1 Aspirin)
+
+(query
+  (equal GoldBar1 Beer1))
+(answer no)
